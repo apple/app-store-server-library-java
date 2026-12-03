@@ -5,6 +5,7 @@ package com.apple.itunes.storekit.model;
 import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
 
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Objects;
 
@@ -35,7 +36,7 @@ public class AdvancedCommerceSubscriptionPriceChangeRequest extends AdvancedComm
             List<AdvancedCommerceSubscriptionPriceChangeItem> items
     ) {
         super(requestInfo);
-        this.items = HelperValidationUtils.validateItems(items);
+        this.items = new ArrayList<>(HelperValidationUtils.validateItems(items));
     }
 
     @Override
@@ -74,7 +75,7 @@ public class AdvancedCommerceSubscriptionPriceChangeRequest extends AdvancedComm
     }
 
     public AdvancedCommerceSubscriptionPriceChangeRequest items(List<AdvancedCommerceSubscriptionPriceChangeItem> items) {
-        this.items = HelperValidationUtils.validateItems(items);
+        this.items = new ArrayList<>(HelperValidationUtils.validateItems(items));
         return this;
     }
 
@@ -95,7 +96,7 @@ public class AdvancedCommerceSubscriptionPriceChangeRequest extends AdvancedComm
     }
 
     public void setItems(List<AdvancedCommerceSubscriptionPriceChangeItem> items) {
-        this.items = HelperValidationUtils.validateItems(items);
+        this.items = new ArrayList<>(HelperValidationUtils.validateItems(items));
     }
 
     public AdvancedCommerceSubscriptionPriceChangeRequest storefront(String storefront) {

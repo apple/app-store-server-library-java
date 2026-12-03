@@ -27,7 +27,7 @@ public class GetCustomerGroupsResponse {
     }
 
     public GetCustomerGroupsResponse groups(List<GroupEntry> groups) {
-        this.groups = groups;
+        this.groups = groups != null ? new ArrayList<>(groups) : null;
         return this;
     }
 
@@ -51,7 +51,7 @@ public class GetCustomerGroupsResponse {
     }
 
     public void setGroups(List<GroupEntry> groups) {
-        this.groups = groups;
+        this.groups = groups != null ? new ArrayList<>(groups) : null;
     }
 
     public GetCustomerGroupsResponse unknownFields(Map<String, Object> unknownFields) {

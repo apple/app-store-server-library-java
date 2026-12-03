@@ -49,7 +49,7 @@ public class SubscriptionGroupIdentifierItem {
     }
 
     public SubscriptionGroupIdentifierItem lastTransactions(List<LastTransactionsItem> lastTransactions) {
-        this.lastTransactions = lastTransactions;
+        this.lastTransactions = lastTransactions != null ? new ArrayList<>(lastTransactions) : null;
         return this;
     }
 
@@ -73,7 +73,7 @@ public class SubscriptionGroupIdentifierItem {
     }
 
     public void setLastTransactions(List<LastTransactionsItem> lastTransactions) {
-        this.lastTransactions = lastTransactions;
+        this.lastTransactions = lastTransactions != null ? new ArrayList<>(lastTransactions) : null;
     }
 
     public SubscriptionGroupIdentifierItem unknownFields(Map<String, Object> unknownFields) {

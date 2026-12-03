@@ -159,7 +159,7 @@ public class Summary {
 
     public Summary storefrontCountryCodes(List<String> storefrontCountryCodes) {
         validateStorefrontCountryCodes(storefrontCountryCodes);
-        this.storefrontCountryCodes = storefrontCountryCodes;
+        this.storefrontCountryCodes = storefrontCountryCodes != null ? new ArrayList<>(storefrontCountryCodes) : null;
         return this;
     }
 
@@ -186,7 +186,7 @@ public class Summary {
     @JsonSetter(SERIALIZED_NAME_STOREFRONT_COUNTRY_CODES)
     public void setStorefrontCountryCodes(List<String> storefrontCountryCodes) {
         validateStorefrontCountryCodes(storefrontCountryCodes);
-        this.storefrontCountryCodes = storefrontCountryCodes;
+        this.storefrontCountryCodes = storefrontCountryCodes != null ? new ArrayList<>(storefrontCountryCodes) : null;
     }
 
     private void validateStorefrontCountryCodes(List<String> storefrontCountryCodes) {

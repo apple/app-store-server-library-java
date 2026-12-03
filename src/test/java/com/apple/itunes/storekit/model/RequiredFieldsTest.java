@@ -200,14 +200,16 @@ public class RequiredFieldsTest {
                 required("models/decodedRealtimeRequest.json", DecodedRealtimeRequestBody.class, "originalTransactionId", "appAppleId", "productId", "userLocale", "requestIdentifier", "signedDate", "environment"),
                 required("models/signedExternalPurchaseTokenNotification.json", ResponseBodyV2DecodedPayload.class,
                         "externalPurchaseToken.externalPurchaseId", "externalPurchaseToken.tokenCreationDate", "externalPurchaseToken.appAppleId", "externalPurchaseToken.bundleId"),
-                required("models/advancedCommerceOffer.json", AdvancedCommerceOffer.class, "price", "period", "periodCount", "reason"),
+                required("models/advancedCommerceOffer.json", AdvancedCommerceOffer.class, "price", "period", "periodCount"),
                 required("models/advancedCommerceDescriptors.json", AdvancedCommerceDescriptors.class, "displayName", "description"),
                 required("models/advancedCommerceRequestRefundResponse.json", AdvancedCommerceRequestRefundResponse.class, "signedTransactionInfo"),
                 required("models/advancedCommerceSubscriptionCancelResponse.json", AdvancedCommerceSubscriptionCancelResponse.class, "signedRenewalInfo", "signedTransactionInfo"),
                 required("models/advancedCommerceSubscriptionChangeMetadataResponse.json", AdvancedCommerceSubscriptionChangeMetadataResponse.class, "signedRenewalInfo", "signedTransactionInfo"),
                 required("models/advancedCommerceSubscriptionMigrateResponse.json", AdvancedCommerceSubscriptionMigrateResponse.class, "signedRenewalInfo", "signedTransactionInfo"),
                 required("models/advancedCommerceSubscriptionPriceChangeResponse.json", AdvancedCommerceSubscriptionPriceChangeResponse.class, "signedRenewalInfo", "signedTransactionInfo"),
-                required("models/advancedCommerceSubscriptionRevokeResponse.json", AdvancedCommerceSubscriptionRevokeResponse.class, "signedRenewalInfo", "signedTransactionInfo")
+                required("models/advancedCommerceSubscriptionRevokeResponse.json", AdvancedCommerceSubscriptionRevokeResponse.class, "signedRenewalInfo", "signedTransactionInfo"),
+                required("models/advancedCommerceTransactionsResponse.json", AdvancedCommerceTransactionsResponse.class, "transactions"),
+                required("models/advancedCommerceBundleItemsDetailsResponse.json", AdvancedCommerceBundleItemsDetailsResponse.class, "items")
         ).flatMap(arguments -> arguments);
     }
 
@@ -254,21 +256,21 @@ public class RequiredFieldsTest {
 
     @Test
     public void testMergedAdvancedCommerceTypesAreRequiredToBuild() {
-        assertEachArgumentRequired(args -> new AdvancedCommerceOffer((AdvancedCommerceOfferPeriod) args[1], (Integer) args[2], (Long) args[0], (AdvancedCommerceOfferReason) args[3]),
-                new Object[]{1000L, AdvancedCommerceOfferPeriod.P1M, 1, AdvancedCommerceOfferReason.ACQUISITION});
-        assertEachArgumentRequired(args -> new AdvancedCommerceOffer((String) args[1], (Integer) args[2], (Long) args[0], (String) args[3]),
-                new Object[]{1000L, "P1M", 1, "ACQUISITION"});
+        assertEachArgumentRequired(args -> new AdvancedCommerceOffer((AdvancedCommerceOfferPeriod) args[1], (Integer) args[2], (Long) args[0]),
+                new Object[]{1000L, AdvancedCommerceOfferPeriod.P1M, 1});
+        assertEachArgumentRequired(args -> new AdvancedCommerceOffer((String) args[1], (Integer) args[2], (Long) args[0]),
+                new Object[]{1000L, "P1M", 1});
         assertEachArgumentRequired(args -> new AdvancedCommerceDescriptors((String) args[0], (String) args[1]),
                 new Object[]{"description", "display name"});
 
-        AdvancedCommerceOffer offer = new AdvancedCommerceOffer(AdvancedCommerceOfferPeriod.P1M, 1, 1000L, AdvancedCommerceOfferReason.ACQUISITION);
+        AdvancedCommerceOffer offer = new AdvancedCommerceOffer(AdvancedCommerceOfferPeriod.P1M, 1, 1000L);
         Assertions.assertThrows(NullPointerException.class, () -> offer.price(null));
-        Assertions.assertThrows(NullPointerException.class, () -> offer.setRawReason(null));
+        Assertions.assertThrows(NullPointerException.class, () -> offer.setRawPeriod(null));
         AdvancedCommerceDescriptors descriptors = new AdvancedCommerceDescriptors("description", "display name");
         Assertions.assertThrows(NullPointerException.class, () -> descriptors.displayName(null));
         Assertions.assertThrows(NullPointerException.class, () -> descriptors.setDescription(null));
 
-        Assertions.assertThrows(IllegalArgumentException.class, () -> new AdvancedCommerceOffer(AdvancedCommerceOfferPeriod.P1M, 13, 1000L, AdvancedCommerceOfferReason.ACQUISITION));
+        Assertions.assertThrows(IllegalArgumentException.class, () -> new AdvancedCommerceOffer(AdvancedCommerceOfferPeriod.P1M, 13, 1000L));
         Assertions.assertThrows(IllegalArgumentException.class, () -> new AdvancedCommerceDescriptors("description", "A".repeat(31)));
     }
 
@@ -276,7 +278,7 @@ public class RequiredFieldsTest {
         return Stream.of("models/signedTransaction.json", "models/signedRenewalInfo.json").flatMap(resource -> Stream.of(
                 Arguments.of(resource, "descriptors.displayName"), Arguments.of(resource, "descriptors.description"),
                 Arguments.of(resource, "offer.price"), Arguments.of(resource, "offer.period"),
-                Arguments.of(resource, "offer.periodCount"), Arguments.of(resource, "offer.reason")));
+                Arguments.of(resource, "offer.periodCount")));
     }
 
     @ParameterizedTest

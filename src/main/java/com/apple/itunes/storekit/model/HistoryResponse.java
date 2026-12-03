@@ -148,7 +148,7 @@ public class HistoryResponse {
     }
 
     public HistoryResponse signedTransactions(List<String> signedTransactions) {
-        this.signedTransactions = signedTransactions;
+        this.signedTransactions = signedTransactions != null ? new ArrayList<>(signedTransactions) : null;
         return this;
     }
 
@@ -172,7 +172,7 @@ public class HistoryResponse {
     }
 
     public void setSignedTransactions(List<String> signedTransactions) {
-        this.signedTransactions = signedTransactions;
+        this.signedTransactions = signedTransactions != null ? new ArrayList<>(signedTransactions) : null;
     }
 
     public HistoryResponse unknownFields(Map<String, Object> unknownFields) {

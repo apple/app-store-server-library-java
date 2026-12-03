@@ -5,6 +5,7 @@ package com.apple.itunes.storekit.model;
 import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
 
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Objects;
 
@@ -16,29 +17,29 @@ import java.util.Objects;
 @JsonInclude(JsonInclude.Include.NON_NULL)
 public class AdvancedCommerceSubscriptionCreateRequest extends AbstractAdvancedCommerceInAppRequest<AdvancedCommerceSubscriptionCreateRequest> {
     private static final String OPERATION = "CREATE_SUBSCRIPTION";
-    private static final String VERSION = "1";
+    private static final String VERSION = "2";
 
     private static final String SERIALIZED_NAME_CURRENCY = "currency";
-    private static final String SERIALIZED_NAME_DESCRIPTORS = "descriptors";
+    private static final String SERIALIZED_NAME_DISPLAY_NAME = "displayName";
     private static final String SERIALIZED_NAME_ITEMS = "items";
     private static final String SERIALIZED_NAME_PERIOD = "period";
-    private static final String SERIALIZED_NAME_PREVIOUS_TRANSACTION_ID = "previousTransactionId";
+    private static final String SERIALIZED_NAME_PRINCIPAL_APP_APPLE_ID = "principalAppAppleId";
     private static final String SERIALIZED_NAME_STOREFRONT = "storefront";
     private static final String SERIALIZED_NAME_TAX_CODE = "taxCode";
 
     @JsonProperty(value = SERIALIZED_NAME_CURRENCY, required = true)
     private String currency;
-    @JsonProperty(value = SERIALIZED_NAME_DESCRIPTORS, required = true)
-    private AdvancedCommerceDescriptors descriptors;
+    @JsonProperty(SERIALIZED_NAME_DISPLAY_NAME)
+    private String displayName;
     @JsonProperty(value = SERIALIZED_NAME_ITEMS, required = true)
     private List<AdvancedCommerceSubscriptionCreateItem> items;
-    @JsonProperty(value = SERIALIZED_NAME_PERIOD, required = true)
+    @JsonProperty(SERIALIZED_NAME_PERIOD)
     private String period;
-    @JsonProperty(SERIALIZED_NAME_PREVIOUS_TRANSACTION_ID)
-    private String previousTransactionId;
+    @JsonProperty(SERIALIZED_NAME_PRINCIPAL_APP_APPLE_ID)
+    private Long principalAppAppleId;
     @JsonProperty(SERIALIZED_NAME_STOREFRONT)
     private String storefront;
-    @JsonProperty(value = SERIALIZED_NAME_TAX_CODE, required = true)
+    @JsonProperty(SERIALIZED_NAME_TAX_CODE)
     private String taxCode;
 
     protected AdvancedCommerceSubscriptionCreateRequest() {
@@ -48,33 +49,11 @@ public class AdvancedCommerceSubscriptionCreateRequest extends AbstractAdvancedC
     public AdvancedCommerceSubscriptionCreateRequest(
             AdvancedCommerceRequestInfo requestInfo,
             String currency,
-            AdvancedCommerceDescriptors descriptors,
-            List<AdvancedCommerceSubscriptionCreateItem> items,
-            AdvancedCommercePeriod period,
-            String taxCode
+            List<AdvancedCommerceSubscriptionCreateItem> items
     ) {
         super(OPERATION, VERSION, requestInfo);
         this.currency = Objects.requireNonNull(currency);
-        this.descriptors = Objects.requireNonNull(descriptors);
-        this.items = HelperValidationUtils.validateItems(items);
-        this.period = Objects.requireNonNull(period).getValue();
-        this.taxCode = Objects.requireNonNull(taxCode);
-    }
-
-    public AdvancedCommerceSubscriptionCreateRequest(
-            AdvancedCommerceRequestInfo requestInfo,
-            String currency,
-            AdvancedCommerceDescriptors descriptors,
-            List<AdvancedCommerceSubscriptionCreateItem> items,
-            String rawPeriod,
-            String taxCode
-    ) {
-        super(OPERATION, VERSION, requestInfo);
-        this.currency = Objects.requireNonNull(currency);
-        this.descriptors = Objects.requireNonNull(descriptors);
-        this.items = HelperValidationUtils.validateItems(items);
-        this.period = Objects.requireNonNull(rawPeriod);
-        this.taxCode = Objects.requireNonNull(taxCode);
+        this.items = new ArrayList<>(HelperValidationUtils.validateItems(items));
     }
 
     @Override
@@ -132,27 +111,27 @@ public class AdvancedCommerceSubscriptionCreateRequest extends AbstractAdvancedC
         this.currency = Objects.requireNonNull(currency);
     }
 
-    public AdvancedCommerceSubscriptionCreateRequest descriptors(AdvancedCommerceDescriptors descriptors) {
-        this.descriptors = Objects.requireNonNull(descriptors);
+    public AdvancedCommerceSubscriptionCreateRequest displayName(String displayName) {
+        this.displayName = displayName == null ? null : HelperValidationUtils.validateDisplayName(displayName);
         return this;
     }
 
     /**
-     * The display name and description of a subscription product.
+     * A string with a product name that you can localize and is suitable for display to customers.
      *
-     * @return descriptors
-     * @see <a href="https://developer.apple.com/documentation/advancedcommerceapi/descriptors">Descriptors</a>
+     * @return displayName
+     * @see <a href="https://developer.apple.com/documentation/advancedcommerceapi/displayname">displayName</a>
      **/
-    public AdvancedCommerceDescriptors getDescriptors() {
-        return descriptors;
+    public String getDisplayName() {
+        return displayName;
     }
 
-    public void setDescriptors(AdvancedCommerceDescriptors descriptors) {
-        this.descriptors = Objects.requireNonNull(descriptors);
+    public void setDisplayName(String displayName) {
+        this.displayName = displayName == null ? null : HelperValidationUtils.validateDisplayName(displayName);
     }
 
     public AdvancedCommerceSubscriptionCreateRequest items(List<AdvancedCommerceSubscriptionCreateItem> items) {
-        this.items = HelperValidationUtils.validateItems(items);
+        this.items = new ArrayList<>(HelperValidationUtils.validateItems(items));
         return this;
     }
 
@@ -173,11 +152,11 @@ public class AdvancedCommerceSubscriptionCreateRequest extends AbstractAdvancedC
     }
 
     public void setItems(List<AdvancedCommerceSubscriptionCreateItem> items) {
-        this.items = HelperValidationUtils.validateItems(items);
+        this.items = new ArrayList<>(HelperValidationUtils.validateItems(items));
     }
 
     public AdvancedCommerceSubscriptionCreateRequest period(AdvancedCommercePeriod period) {
-        this.period = Objects.requireNonNull(period).getValue();
+        this.period = period != null ? period.getValue() : null;
         return this;
     }
 
@@ -199,30 +178,28 @@ public class AdvancedCommerceSubscriptionCreateRequest extends AbstractAdvancedC
     }
 
     public void setPeriod(AdvancedCommercePeriod period) {
-        this.period = Objects.requireNonNull(period).getValue();
+        this.period = period != null ? period.getValue() : null;
     }
 
     public void setRawPeriod(String rawPeriod) {
-        this.period = Objects.requireNonNull(rawPeriod);
+        this.period = rawPeriod;
     }
 
-    public AdvancedCommerceSubscriptionCreateRequest previousTransactionId(String previousTransactionId) {
-        this.previousTransactionId = previousTransactionId;
+    public AdvancedCommerceSubscriptionCreateRequest principalAppAppleId(Long principalAppAppleId) {
+        this.principalAppAppleId = principalAppAppleId;
         return this;
     }
 
     /**
-     * A unique identifier that the App Store generates for a transaction.
-     *
-     * @return previousTransactionId
-     * @see <a href="https://developer.apple.com/documentation/advancedcommerceapi/transactionid">transactionId</a>
+     * @return principalAppAppleId
+     * @see <a href="https://developer.apple.com/documentation/advancedcommerceapi/subscriptioncreaterequest">SubscriptionCreateRequest</a>
      **/
-    public String getPreviousTransactionId() {
-        return previousTransactionId;
+    public Long getPrincipalAppAppleId() {
+        return principalAppAppleId;
     }
 
-    public void setPreviousTransactionId(String previousTransactionId) {
-        this.previousTransactionId = previousTransactionId;
+    public void setPrincipalAppAppleId(Long principalAppAppleId) {
+        this.principalAppAppleId = principalAppAppleId;
     }
 
     public AdvancedCommerceSubscriptionCreateRequest storefront(String storefront) {
@@ -245,7 +222,7 @@ public class AdvancedCommerceSubscriptionCreateRequest extends AbstractAdvancedC
     }
 
     public AdvancedCommerceSubscriptionCreateRequest taxCode(String taxCode) {
-        this.taxCode = Objects.requireNonNull(taxCode);
+        this.taxCode = taxCode;
         return this;
     }
 
@@ -260,7 +237,7 @@ public class AdvancedCommerceSubscriptionCreateRequest extends AbstractAdvancedC
     }
 
     public void setTaxCode(String taxCode) {
-        this.taxCode = Objects.requireNonNull(taxCode);
+        this.taxCode = taxCode;
     }
 
     @Override
@@ -276,17 +253,17 @@ public class AdvancedCommerceSubscriptionCreateRequest extends AbstractAdvancedC
         }
         AdvancedCommerceSubscriptionCreateRequest advancedCommerceSubscriptionCreateRequest = (AdvancedCommerceSubscriptionCreateRequest) o;
         return Objects.equals(this.currency, advancedCommerceSubscriptionCreateRequest.currency) &&
-                Objects.equals(this.descriptors, advancedCommerceSubscriptionCreateRequest.descriptors) &&
+                Objects.equals(this.displayName, advancedCommerceSubscriptionCreateRequest.displayName) &&
                 Objects.equals(this.items, advancedCommerceSubscriptionCreateRequest.items) &&
                 Objects.equals(this.period, advancedCommerceSubscriptionCreateRequest.period) &&
-                Objects.equals(this.previousTransactionId, advancedCommerceSubscriptionCreateRequest.previousTransactionId) &&
+                Objects.equals(this.principalAppAppleId, advancedCommerceSubscriptionCreateRequest.principalAppAppleId) &&
                 Objects.equals(this.storefront, advancedCommerceSubscriptionCreateRequest.storefront) &&
                 Objects.equals(this.taxCode, advancedCommerceSubscriptionCreateRequest.taxCode);
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(super.hashCode(), currency, descriptors, items, period, previousTransactionId, storefront, taxCode);
+        return Objects.hash(super.hashCode(), currency, displayName, items, period, principalAppAppleId, storefront, taxCode);
     }
 
     @Override
@@ -296,10 +273,10 @@ public class AdvancedCommerceSubscriptionCreateRequest extends AbstractAdvancedC
                 ", version='" + getVersion() + '\'' +
                 ", requestInfo=" + getRequestInfo() +
                 ", currency='" + currency + '\'' +
-                ", descriptors=" + descriptors +
+                ", displayName='" + displayName + '\'' +
                 ", items=" + items +
                 ", period='" + period + '\'' +
-                ", previousTransactionId='" + previousTransactionId + '\'' +
+                ", principalAppAppleId=" + principalAppAppleId +
                 ", storefront='" + storefront + '\'' +
                 ", taxCode='" + taxCode + '\'' +
                 '}';

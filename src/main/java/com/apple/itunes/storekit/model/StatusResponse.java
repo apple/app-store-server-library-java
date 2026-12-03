@@ -36,7 +36,7 @@ public class StatusResponse {
     }
 
     public StatusResponse data(List<SubscriptionGroupIdentifierItem> data) {
-        this.data = data;
+        this.data = data != null ? new ArrayList<>(data) : null;
         return this;
     }
 
@@ -60,7 +60,7 @@ public class StatusResponse {
     }
 
     public void setData(List<SubscriptionGroupIdentifierItem> data) {
-        this.data = data;
+        this.data = data != null ? new ArrayList<>(data) : null;
     }
 
     public StatusResponse environment(Environment environment) {

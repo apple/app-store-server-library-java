@@ -16,19 +16,22 @@ import java.util.Objects;
  **/
 @JsonInclude(JsonInclude.Include.NON_NULL)
 public class AdvancedCommerceSubscriptionMigrateRequest extends AdvancedCommerceRequest<AdvancedCommerceSubscriptionMigrateRequest> {
-    private static final String SERIALIZED_NAME_DESCRIPTORS = "descriptors";
+    private static final String SERIALIZED_NAME_DESCRIPTION = "description";
+    private static final String SERIALIZED_NAME_DISPLAY_NAME = "displayName";
     private static final String SERIALIZED_NAME_ITEMS = "items";
     private static final String SERIALIZED_NAME_RENEWAL_ITEMS = "renewalItems";
     private static final String SERIALIZED_NAME_STOREFRONT = "storefront";
     private static final String SERIALIZED_NAME_TARGET_PRODUCT_ID = "targetProductId";
     private static final String SERIALIZED_NAME_TAX_CODE = "taxCode";
 
-    @JsonProperty(value = SERIALIZED_NAME_DESCRIPTORS, required = true)
-    private AdvancedCommerceSubscriptionMigrateDescriptors descriptors;
+    @JsonProperty(SERIALIZED_NAME_DESCRIPTION)
+    private String description;
+    @JsonProperty(SERIALIZED_NAME_DISPLAY_NAME)
+    private String displayName;
     @JsonProperty(value = SERIALIZED_NAME_ITEMS, required = true)
     private List<AdvancedCommerceSubscriptionMigrateItem> items;
     @JsonProperty(SERIALIZED_NAME_RENEWAL_ITEMS)
-    private List<AdvancedCommerceSubscriptionMigrateRenewalItem> renewalItems;
+    private List<AdvancedCommerceSubscriptionMigrateItem> renewalItems;
     @JsonProperty(SERIALIZED_NAME_STOREFRONT)
     private String storefront;
     @JsonProperty(value = SERIALIZED_NAME_TARGET_PRODUCT_ID, required = true)
@@ -42,14 +45,12 @@ public class AdvancedCommerceSubscriptionMigrateRequest extends AdvancedCommerce
 
     public AdvancedCommerceSubscriptionMigrateRequest(
             AdvancedCommerceRequestInfo requestInfo,
-            AdvancedCommerceSubscriptionMigrateDescriptors descriptors,
             List<AdvancedCommerceSubscriptionMigrateItem> items,
             String targetProductId,
             String taxCode
     ) {
         super(requestInfo);
-        this.descriptors = Objects.requireNonNull(descriptors);
-        this.items = HelperValidationUtils.validateItems(items);
+        this.items = new ArrayList<>(HelperValidationUtils.validateItems(items));
         this.targetProductId = Objects.requireNonNull(targetProductId);
         this.taxCode = Objects.requireNonNull(taxCode);
     }
@@ -70,27 +71,46 @@ public class AdvancedCommerceSubscriptionMigrateRequest extends AdvancedCommerce
         return super.getRequestInfo();
     }
 
-    public AdvancedCommerceSubscriptionMigrateRequest descriptors(AdvancedCommerceSubscriptionMigrateDescriptors descriptors) {
-        this.descriptors = Objects.requireNonNull(descriptors);
+    public AdvancedCommerceSubscriptionMigrateRequest description(String description) {
+        this.description = description == null ? null : HelperValidationUtils.validateDescription(description);
         return this;
     }
 
     /**
-     * The description and display name of the subscription to migrate to that you manage.
+     * A string you provide that describes a SKU.
      *
-     * @return descriptors
-     * @see <a href="https://developer.apple.com/documentation/advancedcommerceapi/subscriptionmigratedescriptors">SubscriptionMigrateDescriptors</a>
+     * @return description
+     * @see <a href="https://developer.apple.com/documentation/advancedcommerceapi/description">description</a>
      **/
-    public AdvancedCommerceSubscriptionMigrateDescriptors getDescriptors() {
-        return descriptors;
+    public String getDescription() {
+        return description;
     }
 
-    public void setDescriptors(AdvancedCommerceSubscriptionMigrateDescriptors descriptors) {
-        this.descriptors = Objects.requireNonNull(descriptors);
+    public void setDescription(String description) {
+        this.description = description == null ? null : HelperValidationUtils.validateDescription(description);
+    }
+
+    public AdvancedCommerceSubscriptionMigrateRequest displayName(String displayName) {
+        this.displayName = displayName == null ? null : HelperValidationUtils.validateDisplayName(displayName);
+        return this;
+    }
+
+    /**
+     * A string with a product name that you can localize and is suitable for display to customers.
+     *
+     * @return displayName
+     * @see <a href="https://developer.apple.com/documentation/advancedcommerceapi/displayname">displayName</a>
+     **/
+    public String getDisplayName() {
+        return displayName;
+    }
+
+    public void setDisplayName(String displayName) {
+        this.displayName = displayName == null ? null : HelperValidationUtils.validateDisplayName(displayName);
     }
 
     public AdvancedCommerceSubscriptionMigrateRequest items(List<AdvancedCommerceSubscriptionMigrateItem> items) {
-        this.items = HelperValidationUtils.validateItems(items);
+        this.items = new ArrayList<>(HelperValidationUtils.validateItems(items));
         return this;
     }
 
@@ -111,15 +131,15 @@ public class AdvancedCommerceSubscriptionMigrateRequest extends AdvancedCommerce
     }
 
     public void setItems(List<AdvancedCommerceSubscriptionMigrateItem> items) {
-        this.items = HelperValidationUtils.validateItems(items);
+        this.items = new ArrayList<>(HelperValidationUtils.validateItems(items));
     }
 
-    public AdvancedCommerceSubscriptionMigrateRequest renewalItems(List<AdvancedCommerceSubscriptionMigrateRenewalItem> renewalItems) {
-        this.renewalItems = renewalItems != null ? HelperValidationUtils.validateItems(renewalItems) : null;
+    public AdvancedCommerceSubscriptionMigrateRequest renewalItems(List<AdvancedCommerceSubscriptionMigrateItem> renewalItems) {
+        this.renewalItems = renewalItems != null ? new ArrayList<>(HelperValidationUtils.validateItems(renewalItems)) : null;
         return this;
     }
 
-    public AdvancedCommerceSubscriptionMigrateRequest addRenewalItem(AdvancedCommerceSubscriptionMigrateRenewalItem renewalItem) {
+    public AdvancedCommerceSubscriptionMigrateRequest addRenewalItem(AdvancedCommerceSubscriptionMigrateItem renewalItem) {
         Objects.requireNonNull(renewalItem);
         if (this.renewalItems == null) {
             this.renewalItems = new ArrayList<>();
@@ -132,14 +152,14 @@ public class AdvancedCommerceSubscriptionMigrateRequest extends AdvancedCommerce
      * An optional array of subscription items that represents the items that renew at the next renewal period, if they differ from items.
      *
      * @return renewalItems
-     * @see <a href="https://developer.apple.com/documentation/advancedcommerceapi/subscriptionmigraterenewalitem">SubscriptionMigrateRenewalItem</a>
+     * @see <a href="https://developer.apple.com/documentation/advancedcommerceapi/subscriptionmigrateitem">SubscriptionMigrateItem</a>
      **/
-    public List<AdvancedCommerceSubscriptionMigrateRenewalItem> getRenewalItems() {
+    public List<AdvancedCommerceSubscriptionMigrateItem> getRenewalItems() {
         return renewalItems;
     }
 
-    public void setRenewalItems(List<AdvancedCommerceSubscriptionMigrateRenewalItem> renewalItems) {
-        this.renewalItems = renewalItems != null ? HelperValidationUtils.validateItems(renewalItems) : null;
+    public void setRenewalItems(List<AdvancedCommerceSubscriptionMigrateItem> renewalItems) {
+        this.renewalItems = renewalItems != null ? new ArrayList<>(HelperValidationUtils.validateItems(renewalItems)) : null;
     }
 
     public AdvancedCommerceSubscriptionMigrateRequest storefront(String storefront) {
@@ -211,7 +231,8 @@ public class AdvancedCommerceSubscriptionMigrateRequest extends AdvancedCommerce
             return false;
         }
         AdvancedCommerceSubscriptionMigrateRequest advancedCommerceSubscriptionMigrateRequest = (AdvancedCommerceSubscriptionMigrateRequest) o;
-        return Objects.equals(this.descriptors, advancedCommerceSubscriptionMigrateRequest.descriptors) &&
+        return Objects.equals(this.description, advancedCommerceSubscriptionMigrateRequest.description) &&
+                Objects.equals(this.displayName, advancedCommerceSubscriptionMigrateRequest.displayName) &&
                 Objects.equals(this.items, advancedCommerceSubscriptionMigrateRequest.items) &&
                 Objects.equals(this.renewalItems, advancedCommerceSubscriptionMigrateRequest.renewalItems) &&
                 Objects.equals(this.storefront, advancedCommerceSubscriptionMigrateRequest.storefront) &&
@@ -221,14 +242,15 @@ public class AdvancedCommerceSubscriptionMigrateRequest extends AdvancedCommerce
 
     @Override
     public int hashCode() {
-        return Objects.hash(super.hashCode(), descriptors, items, renewalItems, storefront, targetProductId, taxCode);
+        return Objects.hash(super.hashCode(), description, displayName, items, renewalItems, storefront, targetProductId, taxCode);
     }
 
     @Override
     public String toString() {
         return "AdvancedCommerceSubscriptionMigrateRequest{" +
                 "requestInfo=" + getRequestInfo() +
-                ", descriptors=" + descriptors +
+                ", description='" + description + '\'' +
+                ", displayName='" + displayName + '\'' +
                 ", items=" + items +
                 ", renewalItems=" + renewalItems +
                 ", storefront='" + storefront + '\'' +

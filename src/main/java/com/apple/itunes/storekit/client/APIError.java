@@ -1065,6 +1065,13 @@ public enum APIError {
     TRANSACTION_ID_IS_NOT_ORIGINAL_TRANSACTION_ID(4000187L),
 
     /**
+     * Invalid request. quantity can't be more than one.
+     *
+     * @see <a href="https://developer.apple.com/documentation/advancedcommerceapi/invalidquantityerror">InvalidQuantityError</a>
+     **/
+    INVALID_QUANTITY(4000191L),
+
+    /**
      * Invalid request. dependentSKUs can't be shared between multiple SKUs.
      *
      * @see <a href="https://developer.apple.com/documentation/advancedcommerceapi/dependentskuscannotbesharederror">DependentSKUsCannotBeSharedError</a>
@@ -1226,11 +1233,305 @@ public enum APIError {
     INVALID_ASSIGNED_TRANSACTION_NOT_SUPPORTED(4000227L),
 
     /**
+     * Invalid request. Duplicate SKUs aren't allowed in a single request.
+     *
+     * @see <a href="https://developer.apple.com/documentation/advancedcommerceapi/duplicateskuinrequesterror">DuplicateSKUInRequestError</a>
+     **/
+    DUPLICATE_SKU_IN_REQUEST(4000228L),
+
+    /**
+     * Invalid request. A bundleItem's previousTransactionId must not reference a bundle subscription.
+     *
+     * @see <a href="https://developer.apple.com/documentation/advancedcommerceapi/bundleitemprevioustransactionidisbundleerror">BundleItemPreviousTransactionIdIsBundleError</a>
+     **/
+    BUNDLE_ITEM_PREVIOUS_TRANSACTION_ID_IS_BUNDLE(4000230L),
+
+    /**
+     * Invalid request. The partner information is invalid. Both id and name are required.
+     *
+     * @see <a href="https://developer.apple.com/documentation/advancedcommerceapi/invalidpartnerinfoerror">InvalidPartnerInfoError</a>
+     **/
+    INVALID_PARTNER_INFO(4000231L),
+
+    /**
+     * Invalid request. leaves[] may only be specified for items that reference a bundle subscription.
+     *
+     * @see <a href="https://developer.apple.com/documentation/advancedcommerceapi/bundleitemsonnonbundleparenterror">BundleItemsOnNonBundleParentError</a>
+     **/
+    BUNDLE_ITEMS_ON_NON_BUNDLE_PARENT(4000232L),
+
+    /**
+     * Invalid request. The transactionId on a change item must match an existing item's transactionId.
+     *
+     * @see <a href="https://developer.apple.com/documentation/advancedcommerceapi/invalidtargettransactioniderror">InvalidTargetTransactionIdError</a>
+     **/
+    INVALID_TARGET_TRANSACTION_ID(4000235L),
+
+    /**
+     * Invalid request. Cannot transition between standalone and bundle subscriptions.
+     *
+     * @see <a href="https://developer.apple.com/documentation/advancedcommerceapi/structuralmismatcherror">StructuralMismatchError</a>
+     **/
+    STRUCTURAL_MISMATCH(4000236L),
+
+    /**
+     * Invalid request. A bundleItem SKU cannot equal the root subscription's SKU.
+     *
+     * @see <a href="https://developer.apple.com/documentation/advancedcommerceapi/rootbundleitemskucollisionerror">RootBundleItemSKUCollisionError</a>
+     **/
+    ROOT_BUNDLE_ITEM_SKU_COLLISION(4000237L),
+
+    /**
+     * Invalid request. The previousTransactionId field is only valid on bundle leaves that are new additions, not on leaves that match an existing leaf SKU.
+     *
+     * @see <a href="https://developer.apple.com/documentation/advancedcommerceapi/previoustransactionidonexistingbundleitemerror">PreviousTransactionIdOnExistingBundleItemError</a>
+     **/
+    PREVIOUS_TRANSACTION_ID_ON_EXISTING_BUNDLE_ITEM(4000238L),
+
+    /**
+     * Invalid request. A bundleItem's previousTransactionId cannot reference the subscription being modified.
+     *
+     * @see <a href="https://developer.apple.com/documentation/advancedcommerceapi/selfreferentialprevioustransactioniderror">SelfReferentialPreviousTransactionIdError</a>
+     **/
+    SELF_REFERENTIAL_PREVIOUS_TRANSACTION_ID(4000239L),
+
+    /**
+     * Invalid request. Two or more items or leaves would have the same SKU after the modify (including renames via sku).
+     *
+     * @see <a href="https://developer.apple.com/documentation/advancedcommerceapi/duplicatepoststateskuerror">DuplicatePostStateSKUError</a>
+     **/
+    DUPLICATE_POST_STATE_SKU(4000240L),
+
+    /**
+     * An error that indicates the group subscription endpoint doesn’t support the transaction identifier of a bundle.
+     *
+     * @see <a href="https://developer.apple.com/documentation/appstoreserverapi/bundletransactionidnotsupportederror">BundleTransactionIdNotSupportedError</a>
+     **/
+    BUNDLE_TRANSACTION_ID_NOT_SUPPORTED(4000241L),
+
+    /**
+     * Invalid request. Removing a bundleItem is a downgrade and must be effective at NEXT_BILL_CYCLE; an IMMEDIATELY modify cannot drop existing bundleItems.
+     *
+     * @see <a href="https://developer.apple.com/documentation/advancedcommerceapi/bundleitemremovalrequiresnextbillcycleerror">BundleItemRemovalRequiresNextBillCycleError</a>
+     **/
+    BUNDLE_ITEM_REMOVAL_REQUIRES_NEXT_BILL_CYCLE(4000242L),
+
+    /**
+     * Invalid request. Adding a bundleItem is an upgrade and must be effective IMMEDIATELY; a NEXT_BILL_CYCLE modify cannot introduce new bundleItems.
+     *
+     * @see <a href="https://developer.apple.com/documentation/advancedcommerceapi/bundleitemadditionrequiresimmediatelyerror">BundleItemAdditionRequiresImmediatelyError</a>
+     **/
+    BUNDLE_ITEM_ADDITION_REQUIRES_IMMEDIATELY(4000243L),
+
+    /**
+     * An error that indicates a text field in the request is invalid.
+     *
+     * @see <a href="https://developer.apple.com/documentation/retentionmessaging/badrequestinvalidtextfielderror">BadRequestInvalidTextFieldError</a>
+     **/
+    BAD_REQUEST_INVALID_TEXT_FIELD(4000250L),
+
+    /**
+     * An error that indicates the subscription has no seats available to claim.
+     *
+     * @see <a href="https://developer.apple.com/documentation/appstoreserverapi/noavailableseatserror">NoAvailableSeatsError</a>
+     **/
+    NO_AVAILABLE_SEATS(4000251L),
+
+    /**
+     * An error that indicates the request includes too many volume price tiers.
+     *
+     * @see <a href="https://developer.apple.com/documentation/advancedcommerceapi/toomanyseatpricetierserror">TooManySeatPriceTiersError</a>
+     **/
+    TOO_MANY_SEAT_PRICE_TIERS(4000266L),
+
+    /**
+     * An error that indicates a volume price tier has an invalid maximum seat quantity.
+     *
+     * @see <a href="https://developer.apple.com/documentation/advancedcommerceapi/invalidmaximumseatquantityerror">InvalidMaximumSeatQuantityError</a>
+     **/
+    INVALID_MAXIMUM_SEAT_QUANTITY(4000267L),
+
+    /**
+     * An error that indicates the volume price tiers aren’t in order of decreasing price.
+     *
+     * @see <a href="https://developer.apple.com/documentation/advancedcommerceapi/seatpricetiersnotdecreasingerror">SeatPriceTiersNotDecreasingError</a>
+     **/
+    SEAT_PRICE_TIERS_NOT_DECREASING(4000268L),
+
+    /**
+     * An error that indicates the request includes volume price tiers for a bundle.
+     *
+     * @see <a href="https://developer.apple.com/documentation/advancedcommerceapi/seatpricetiersnotallowedforbundleerror">SeatPriceTiersNotAllowedForBundleError</a>
+     **/
+    SEAT_PRICE_TIERS_NOT_ALLOWED_FOR_BUNDLE(4000269L),
+
+    /**
+     * An error that indicates the request includes both a price and volume price tiers for an item.
+     *
+     * @see <a href="https://developer.apple.com/documentation/advancedcommerceapi/pricenotallowedwithseatpricetierserror">PriceNotAllowedWithSeatPriceTiersError</a>
+     **/
+    PRICE_NOT_ALLOWED_WITH_SEAT_PRICE_TIERS(4000270L),
+
+    /**
+     * An error that indicates the transaction isn’t for a subscription that uses developer-hosted invitations.
+     *
+     * @see <a href="https://developer.apple.com/documentation/appstoreserverapi/transactionnotdevmanagedgrouperror">TransactionNotDevManagedGroupError</a>
+     **/
+    TRANSACTION_NOT_DEV_MANAGED_GROUP(4000273L),
+
+    /**
+     * Invalid request. The principalAppAppleId must match the appAppleId of at least one bundleItem.
+     *
+     * @see <a href="https://developer.apple.com/documentation/advancedcommerceapi/principalappnotinbundleerror">PrincipalAppNotInBundleError</a>
+     **/
+    PRINCIPAL_APP_NOT_IN_BUNDLE(4000274L),
+
+    /**
+     * Invalid request. A bundleItem that sets appAppleId must also set appleProductId.
+     *
+     * @see <a href="https://developer.apple.com/documentation/advancedcommerceapi/appappleidrequiresappleproductiderror">AppAppleIdRequiresAppleProductIdError</a>
+     **/
+    APP_APPLE_ID_REQUIRES_APPLE_PRODUCT_ID(4000275L),
+
+    /**
+     * The required field, principalAppAppleId, is missing for a bundle.
+     *
+     * @see <a href="https://developer.apple.com/documentation/advancedcommerceapi/nullprincipalappappleiderror">NullPrincipalAppAppleIdError</a>
+     **/
+    NULL_PRINCIPAL_APP_APPLE_ID(4000276L),
+
+    /**
+     * An error that indicates the request includes a final quantity or volume price tiers without the other.
+     *
+     * @see <a href="https://developer.apple.com/documentation/advancedcommerceapi/finalquantityandseatpricetiersnotpairederror">FinalQuantityAndSeatPriceTiersNotPairedError</a>
+     **/
+    FINAL_QUANTITY_AND_SEAT_PRICE_TIERS_NOT_PAIRED(4000279L),
+
+    /**
+     * An error that indicates the final number of seats is invalid.
+     *
+     * @see <a href="https://developer.apple.com/documentation/advancedcommerceapi/invalidfinalquantityerror">InvalidFinalQuantityError</a>
+     **/
+    INVALID_FINAL_QUANTITY(4000280L),
+
+    /**
+     * An error that indicates the request would reduce the number of seats.
+     *
+     * @see <a href="https://developer.apple.com/documentation/advancedcommerceapi/seatdecreasenotallowederror">SeatDecreaseNotAllowedError</a>
+     **/
+    SEAT_DECREASE_NOT_ALLOWED(4000281L),
+
+    /**
+     * An error that indicates a request to add seats includes other changes.
+     *
+     * @see <a href="https://developer.apple.com/documentation/advancedcommerceapi/addseatsmustbesolechangeerror">AddSeatsMustBeSoleChangeError</a>
+     **/
+    ADD_SEATS_MUST_BE_SOLE_CHANGE(4000282L),
+
+    /**
+     * An error that indicates a request to add seats doesn’t take effect immediately.
+     *
+     * @see <a href="https://developer.apple.com/documentation/advancedcommerceapi/addseatsrequiresimmediateeffectiveerror">AddSeatsRequiresImmediateEffectiveError</a>
+     **/
+    ADD_SEATS_REQUIRES_IMMEDIATE_EFFECTIVE(4000285L),
+
+    /**
+     * An error that indicates the request doesn’t include volume price tiers for an item that requires them.
+     *
+     * @see <a href="https://developer.apple.com/documentation/advancedcommerceapi/seatpricetiersrequirederror">SeatPriceTiersRequiredError</a>
+     **/
+    SEAT_PRICE_TIERS_REQUIRED(4000287L),
+
+    /**
+     * An error that indicates the request combines a custom refund with a revocation for a multiseat purchase.
+     *
+     * @see <a href="https://developer.apple.com/documentation/advancedcommerceapi/customrefundwithrevokenotallowedformultiseatsubscriptionerror">CustomRefundWithRevokeNotAllowedForMultiSeatSubscriptionError</a>
+     **/
+    CUSTOM_REFUND_WITH_REVOKE_NOT_ALLOWED_FOR_MULTI_SEAT_SUBSCRIPTION(4000288L),
+
+    /**
+     * An error that indicates the number of seats to revoke is invalid.
+     *
+     * @see <a href="https://developer.apple.com/documentation/advancedcommerceapi/invalidrevokeseatquantityerror">InvalidRevokeSeatQuantityError</a>
+     **/
+    INVALID_REVOKE_SEAT_QUANTITY(4000289L),
+
+    /**
+     * An error that indicates the request includes a number of seats to revoke for a subscription that isn’t a multiseat purchase.
+     *
+     * @see <a href="https://developer.apple.com/documentation/advancedcommerceapi/revokeseatquantityrequiresmultiseatsubscriptionerror">RevokeSeatQuantityRequiresMultiSeatSubscriptionError</a>
+     **/
+    REVOKE_SEAT_QUANTITY_REQUIRES_MULTI_SEAT_SUBSCRIPTION(4000290L),
+
+    /**
+     * Invalid request. This endpoint requires a bundle transaction id.
+     *
+     * @see <a href="https://developer.apple.com/documentation/advancedcommerceapi/transactionidmustbebundleerror">TransactionIdMustBeBundleError</a>
+     **/
+    TRANSACTION_ID_MUST_BE_BUNDLE(4000292L),
+
+    /**
+     * Invalid request. A displayName or description change that keeps the same SKU must take effect at the next billing cycle. Submit it as a separate request, or use the Change Metadata endpoint.
+     *
+     * @see <a href="https://developer.apple.com/documentation/advancedcommerceapi/metadatachangerequiresnextbillcycleerror">MetadataChangeRequiresNextBillCycleError</a>
+     **/
+    METADATA_CHANGE_REQUIRES_NEXT_BILL_CYCLE(4000293L),
+
+    /**
+     * Invalid request. A bundle must contain at least two bundleItems.
+     *
+     * @see <a href="https://developer.apple.com/documentation/advancedcommerceapi/toofewbundleitemserror">TooFewBundleItemsError</a>
+     **/
+    TOO_FEW_BUNDLE_ITEMS(4000295L),
+
+    /**
+     * Invalid request. A bundle can contain at most 15 bundleItems.
+     *
+     * @see <a href="https://developer.apple.com/documentation/advancedcommerceapi/toomanybundleitemserror">TooManyBundleItemsError</a>
+     **/
+    TOO_MANY_BUNDLE_ITEMS(4000296L),
+
+    /**
+     * Invalid request. A resubscribe can't change a subscription between a suite and a bundle.
+     *
+     * @see <a href="https://developer.apple.com/documentation/advancedcommerceapi/bundletypechangenotallowederror">BundleTypeChangeNotAllowedError</a>
+     **/
+    BUNDLE_TYPE_CHANGE_NOT_ALLOWED(4000297L),
+
+    /**
+     * An error that indicates the request uses a version of the API that doesn’t support multiseat purchases.
+     *
+     * @see <a href="https://developer.apple.com/documentation/advancedcommerceapi/subsforgroupsrequireslatestversionerror">SubsForGroupsRequiresLatestVersionError</a>
+     **/
+    SUBS_FOR_GROUPS_REQUIRES_LATEST_VERSION(4000298L),
+
+    /**
+     * Invalid request. A bundle migration must keep every existing SKU and add none.
+     *
+     * @see <a href="https://developer.apple.com/documentation/advancedcommerceapi/bundlemigrateskumismatcherror">BundleMigrateSkuMismatchError</a>
+     **/
+    BUNDLE_MIGRATE_SKU_MISMATCH(4000299L),
+
+    /**
+     * Migrating to a bundle is not supported at this time.
+     *
+     * @see <a href="https://developer.apple.com/documentation/advancedcommerceapi/bundlemigratenotsupportederror">BundleMigrateNotSupportedError</a>
+     **/
+    BUNDLE_MIGRATE_NOT_SUPPORTED(4000300L),
+
+    /**
      * Unauthorized.
      *
      * @see <a href="https://developer.apple.com/documentation/advancedcommerceapi/unauthorizederror">UnauthorizedError</a>
      **/
     UNAUTHORIZED(4010000L),
+
+    /**
+     * Forbidden.
+     *
+     * @see <a href="https://developer.apple.com/documentation/advancedcommerceapi/forbiddenerror">ForbiddenError</a>
+     **/
+    FORBIDDEN(4030000L),
 
     /**
      * An error that indicates the subscription doesn’t qualify for a renewal-date extension due to its subscription state.
@@ -1366,7 +1667,7 @@ public enum APIError {
     TRANSACTION_NOT_REFUNDABLE(4030024L),
 
     /**
-     * The transaction can't be refunded; customer can contact Apple Support for assistance.
+     * An error that indicates the App Store can’t refund the transaction.
      *
      * @see <a href="https://developer.apple.com/documentation/advancedcommerceapi/transactioncannotberefundedcontactsupporterror">TransactionCannotBeRefundedContactSupportError</a>
      **/
@@ -1392,6 +1693,76 @@ public enum APIError {
      * @see <a href="https://developer.apple.com/documentation/appstoreserverapi/assignedsubscriptionextensionineligibleerror">AssignedSubscriptionExtensionIneligibleError</a>
      **/
     ASSIGNED_SUBSCRIPTION_EXTENSION_INELIGIBLE(4030028L),
+
+    /**
+     * The subscription was previously migrated and can't be reactivated.
+     *
+     * @see <a href="https://developer.apple.com/documentation/advancedcommerceapi/reactivationofmigratedsubscriptionnotallowederror">ReactivationOfMigratedSubscriptionNotAllowedError</a>
+     **/
+    REACTIVATION_OF_MIGRATED_SUBSCRIPTION_NOT_ALLOWED(4030029L),
+
+    /**
+     * The subscription is part of a bundle and can't be reactivated individually; reactivate the bundle subscription instead.
+     *
+     * @see <a href="https://developer.apple.com/documentation/advancedcommerceapi/reactivationofbundleitemnotallowederror">ReactivationOfBundleItemNotAllowedError</a>
+     **/
+    REACTIVATION_OF_BUNDLE_ITEM_NOT_ALLOWED(4030030L),
+
+    /**
+     * The subscription is part of a bundle and can't be revoked individually; revoke using the bundle transaction ID instead.
+     *
+     * @see <a href="https://developer.apple.com/documentation/advancedcommerceapi/revokeofbundleitemnotallowederror">RevokeOfBundleItemNotAllowedError</a>
+     **/
+    REVOKE_OF_BUNDLE_ITEM_NOT_ALLOWED(4030031L),
+
+    /**
+     * The transaction or SKU is part of a bundle and can't be refunded individually; refund using the bundle transaction ID instead.
+     *
+     * @see <a href="https://developer.apple.com/documentation/advancedcommerceapi/refundofbundleitemnotallowederror">RefundOfBundleItemNotAllowedError</a>
+     **/
+    REFUND_OF_BUNDLE_ITEM_NOT_ALLOWED(4030032L),
+
+    /**
+     * The subscription is part of a bundle and can't be canceled individually; cancel the bundle subscription instead.
+     *
+     * @see <a href="https://developer.apple.com/documentation/advancedcommerceapi/cancelofbundleitemnotallowederror">CancelOfBundleItemNotAllowedError</a>
+     **/
+    CANCEL_OF_BUNDLE_ITEM_NOT_ALLOWED(4030033L),
+
+    /**
+     * The transaction or SKU is part of a bundle and can't have its price changed individually; change the price using the bundle transaction ID instead.
+     *
+     * @see <a href="https://developer.apple.com/documentation/advancedcommerceapi/changepriceofbundleitemnotallowederror">ChangePriceOfBundleItemNotAllowedError</a>
+     **/
+    CHANGE_PRICE_OF_BUNDLE_ITEM_NOT_ALLOWED(4030035L),
+
+    /**
+     * The subscription has already been cancelled.
+     *
+     * @see <a href="https://developer.apple.com/documentation/advancedcommerceapi/subscriptionalreadycancellederror">SubscriptionAlreadyCancelledError</a>
+     **/
+    SUBSCRIPTION_ALREADY_CANCELLED(4030037L),
+
+    /**
+     * An error that indicates the subscription isn’t active.
+     *
+     * @see <a href="https://developer.apple.com/documentation/appstoreserverapi/subscriptionnotactiveerror">SubscriptionNotActiveError</a>
+     **/
+    SUBSCRIPTION_NOT_ACTIVE(4030039L),
+
+    /**
+     * The subscription is part of a bundle and can't have its metadata changed individually; change the metadata using the bundle transaction ID instead.
+     *
+     * @see <a href="https://developer.apple.com/documentation/advancedcommerceapi/changemetadataofbundleitemnotallowederror">ChangeMetadataOfBundleItemNotAllowedError</a>
+     **/
+    CHANGE_METADATA_OF_BUNDLE_ITEM_NOT_ALLOWED(4030040L),
+
+    /**
+     * Not found.
+     *
+     * @see <a href="https://developer.apple.com/documentation/advancedcommerceapi/notfounderror">NotFoundError</a>
+     **/
+    NOT_FOUND(4040000L),
 
     /**
      * An error that indicates the App Store account wasn’t found.
@@ -1518,6 +1889,20 @@ public enum APIError {
      * @see <a href="https://developer.apple.com/documentation/appstoreserverapi/groupnotfounderror">GroupNotFoundError</a>
      **/
     GROUP_NOT_FOUND(4040022L),
+
+    /**
+     * An error that indicates the app transaction identifier wasn’t found.
+     *
+     * @see <a href="https://developer.apple.com/documentation/appstoreserverapi/apptransactionidnotfounderror">AppTransactionIdNotFoundError</a>
+     **/
+    APP_TRANSACTION_ID_NOT_FOUND(4040023L),
+
+    /**
+     * An error that indicates the seat claim identifier wasn’t found.
+     *
+     * @see <a href="https://developer.apple.com/documentation/appstoreserverapi/seatclaimidnotfounderror">SeatClaimIdNotFoundError</a>
+     **/
+    SEAT_CLAIM_ID_NOT_FOUND(4040025L),
 
     /**
      * An error that indicates the image identifier already exists.

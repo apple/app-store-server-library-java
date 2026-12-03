@@ -71,7 +71,7 @@ public class RefundHistoryResponse {
     }
 
     public RefundHistoryResponse signedTransactions(List<String> signedTransactions) {
-        this.signedTransactions = signedTransactions;
+        this.signedTransactions = signedTransactions != null ? new ArrayList<>(signedTransactions) : null;
         return this;
     }
 
@@ -95,7 +95,7 @@ public class RefundHistoryResponse {
     }
 
     public void setSignedTransactions(List<String> signedTransactions) {
-        this.signedTransactions = signedTransactions;
+        this.signedTransactions = signedTransactions != null ? new ArrayList<>(signedTransactions) : null;
     }
 
     public RefundHistoryResponse unknownFields(Map<String, Object> unknownFields) {

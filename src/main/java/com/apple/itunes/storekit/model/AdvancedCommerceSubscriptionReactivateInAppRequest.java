@@ -5,8 +5,6 @@ package com.apple.itunes.storekit.model;
 import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
 
-import java.util.ArrayList;
-import java.util.List;
 import java.util.Objects;
 
 /**
@@ -17,14 +15,11 @@ import java.util.Objects;
 @JsonInclude(JsonInclude.Include.NON_NULL)
 public class AdvancedCommerceSubscriptionReactivateInAppRequest extends AbstractAdvancedCommerceInAppRequest<AdvancedCommerceSubscriptionReactivateInAppRequest> {
     private static final String OPERATION = "REACTIVATE_SUBSCRIPTION";
-    private static final String VERSION = "1";
+    private static final String VERSION = "2";
 
-    private static final String SERIALIZED_NAME_ITEMS = "items";
     private static final String SERIALIZED_NAME_STOREFRONT = "storefront";
     private static final String SERIALIZED_NAME_TRANSACTION_ID = "transactionId";
 
-    @JsonProperty(SERIALIZED_NAME_ITEMS)
-    private List<AdvancedCommerceSubscriptionReactivateItem> items;
     @JsonProperty(SERIALIZED_NAME_STOREFRONT)
     private String storefront;
     @JsonProperty(value = SERIALIZED_NAME_TRANSACTION_ID, required = true)
@@ -78,34 +73,6 @@ public class AdvancedCommerceSubscriptionReactivateInAppRequest extends Abstract
         return super.getRequestInfo();
     }
 
-    public AdvancedCommerceSubscriptionReactivateInAppRequest items(List<AdvancedCommerceSubscriptionReactivateItem> items) {
-        this.items = items != null ? HelperValidationUtils.validateItems(items) : null;
-        return this;
-    }
-
-    public AdvancedCommerceSubscriptionReactivateInAppRequest addItem(AdvancedCommerceSubscriptionReactivateItem item) {
-        Objects.requireNonNull(item);
-        if (this.items == null) {
-            this.items = new ArrayList<>();
-        }
-        this.items.add(item);
-        return this;
-    }
-
-    /**
-     * An item in a subscription to reactivate.
-     *
-     * @return items
-     * @see <a href="https://developer.apple.com/documentation/advancedcommerceapi/subscriptionreactivateitem">SubscriptionReactivateItem</a>
-     **/
-    public List<AdvancedCommerceSubscriptionReactivateItem> getItems() {
-        return items;
-    }
-
-    public void setItems(List<AdvancedCommerceSubscriptionReactivateItem> items) {
-        this.items = items != null ? HelperValidationUtils.validateItems(items) : null;
-    }
-
     public AdvancedCommerceSubscriptionReactivateInAppRequest storefront(String storefront) {
         this.storefront = storefront;
         return this;
@@ -156,14 +123,13 @@ public class AdvancedCommerceSubscriptionReactivateInAppRequest extends Abstract
             return false;
         }
         AdvancedCommerceSubscriptionReactivateInAppRequest advancedCommerceSubscriptionReactivateInAppRequest = (AdvancedCommerceSubscriptionReactivateInAppRequest) o;
-        return Objects.equals(this.items, advancedCommerceSubscriptionReactivateInAppRequest.items) &&
-                Objects.equals(this.storefront, advancedCommerceSubscriptionReactivateInAppRequest.storefront) &&
+        return Objects.equals(this.storefront, advancedCommerceSubscriptionReactivateInAppRequest.storefront) &&
                 Objects.equals(this.transactionId, advancedCommerceSubscriptionReactivateInAppRequest.transactionId);
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(super.hashCode(), items, storefront, transactionId);
+        return Objects.hash(super.hashCode(), storefront, transactionId);
     }
 
     @Override
@@ -172,7 +138,6 @@ public class AdvancedCommerceSubscriptionReactivateInAppRequest extends Abstract
                 "operation='" + getOperation() + '\'' +
                 ", version='" + getVersion() + '\'' +
                 ", requestInfo=" + getRequestInfo() +
-                ", items=" + items +
                 ", storefront='" + storefront + '\'' +
                 ", transactionId='" + transactionId + '\'' +
                 '}';

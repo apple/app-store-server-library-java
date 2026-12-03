@@ -125,6 +125,10 @@ public class SignedDataVerifier {
             bundleId = notification.getAppData().getBundleId();
             appAppleId = notification.getAppData().getAppAppleId();
             notificationEnv = notification.getAppData().getEnvironment();
+        } else if (notification.getUnclaimInfo() != null) {
+            bundleId = notification.getUnclaimInfo().getBundleId();
+            appAppleId = notification.getUnclaimInfo().getAppAppleId();
+            notificationEnv = notification.getUnclaimInfo().getEnvironment();
         } else {
             bundleId = null;
             appAppleId = null;

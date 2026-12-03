@@ -16,26 +16,38 @@ import java.util.Objects;
  **/
 @JsonInclude(JsonInclude.Include.NON_NULL)
 public class AdvancedCommerceSubscriptionChangeMetadataRequest extends AdvancedCommerceRequest<AdvancedCommerceSubscriptionChangeMetadataRequest> {
-    private static final String SERIALIZED_NAME_DESCRIPTORS = "descriptors";
+    private static final String SERIALIZED_NAME_DISPLAY_NAME = "displayName";
+    private static final String SERIALIZED_NAME_EFFECTIVE = "effective";
     private static final String SERIALIZED_NAME_ITEMS = "items";
     private static final String SERIALIZED_NAME_STOREFRONT = "storefront";
-    private static final String SERIALIZED_NAME_TAX_CODE = "taxCode";
 
-    @JsonProperty(SERIALIZED_NAME_DESCRIPTORS)
-    private AdvancedCommerceSubscriptionChangeMetadataDescriptors descriptors;
+    @JsonProperty(SERIALIZED_NAME_DISPLAY_NAME)
+    private String displayName;
+    @JsonProperty(value = SERIALIZED_NAME_EFFECTIVE, required = true)
+    private String effective;
     @JsonProperty(SERIALIZED_NAME_ITEMS)
     private List<AdvancedCommerceSubscriptionChangeMetadataItem> items;
     @JsonProperty(SERIALIZED_NAME_STOREFRONT)
     private String storefront;
-    @JsonProperty(SERIALIZED_NAME_TAX_CODE)
-    private String taxCode;
 
     protected AdvancedCommerceSubscriptionChangeMetadataRequest() {
         super();
     }
 
-    public AdvancedCommerceSubscriptionChangeMetadataRequest(AdvancedCommerceRequestInfo requestInfo) {
+    public AdvancedCommerceSubscriptionChangeMetadataRequest(
+            AdvancedCommerceRequestInfo requestInfo,
+            AdvancedCommerceEffective effective
+    ) {
         super(requestInfo);
+        this.effective = Objects.requireNonNull(effective).getValue();
+    }
+
+    public AdvancedCommerceSubscriptionChangeMetadataRequest(
+            AdvancedCommerceRequestInfo requestInfo,
+            String rawEffective
+    ) {
+        super(requestInfo);
+        this.effective = Objects.requireNonNull(rawEffective);
     }
 
     @Override
@@ -54,27 +66,57 @@ public class AdvancedCommerceSubscriptionChangeMetadataRequest extends AdvancedC
         return super.getRequestInfo();
     }
 
-    public AdvancedCommerceSubscriptionChangeMetadataRequest descriptors(AdvancedCommerceSubscriptionChangeMetadataDescriptors descriptors) {
-        this.descriptors = descriptors;
+    public AdvancedCommerceSubscriptionChangeMetadataRequest displayName(String displayName) {
+        this.displayName = displayName == null ? null : HelperValidationUtils.validateDisplayName(displayName);
         return this;
     }
 
     /**
-     * The subscription metadata to change, specifically the description and display name.
+     * A string with a product name that you can localize and is suitable for display to customers.
      *
-     * @return descriptors
-     * @see <a href="https://developer.apple.com/documentation/advancedcommerceapi/subscriptionchangemetadatadescriptors">SubscriptionChangeMetadataDescriptors</a>
+     * @return displayName
+     * @see <a href="https://developer.apple.com/documentation/advancedcommerceapi/displayname">displayName</a>
      **/
-    public AdvancedCommerceSubscriptionChangeMetadataDescriptors getDescriptors() {
-        return descriptors;
+    public String getDisplayName() {
+        return displayName;
     }
 
-    public void setDescriptors(AdvancedCommerceSubscriptionChangeMetadataDescriptors descriptors) {
-        this.descriptors = descriptors;
+    public void setDisplayName(String displayName) {
+        this.displayName = displayName == null ? null : HelperValidationUtils.validateDisplayName(displayName);
+    }
+
+    public AdvancedCommerceSubscriptionChangeMetadataRequest effective(AdvancedCommerceEffective effective) {
+        this.effective = Objects.requireNonNull(effective).getValue();
+        return this;
+    }
+
+    /**
+     * A string value that indicates when a requested change to an auto-renewable subscription goes into effect.
+     *
+     * @return effective
+     * @see <a href="https://developer.apple.com/documentation/advancedcommerceapi/effective">effective</a>
+     **/
+    public AdvancedCommerceEffective getEffective() {
+        return AdvancedCommerceEffective.fromValue(effective);
+    }
+
+    /**
+     * @see #getEffective()
+     **/
+    public String getRawEffective() {
+        return effective;
+    }
+
+    public void setEffective(AdvancedCommerceEffective effective) {
+        this.effective = Objects.requireNonNull(effective).getValue();
+    }
+
+    public void setRawEffective(String rawEffective) {
+        this.effective = Objects.requireNonNull(rawEffective);
     }
 
     public AdvancedCommerceSubscriptionChangeMetadataRequest items(List<AdvancedCommerceSubscriptionChangeMetadataItem> items) {
-        this.items = items != null ? HelperValidationUtils.validateItems(items) : null;
+        this.items = items != null ? new ArrayList<>(HelperValidationUtils.validateItems(items)) : null;
         return this;
     }
 
@@ -98,7 +140,7 @@ public class AdvancedCommerceSubscriptionChangeMetadataRequest extends AdvancedC
     }
 
     public void setItems(List<AdvancedCommerceSubscriptionChangeMetadataItem> items) {
-        this.items = items != null ? HelperValidationUtils.validateItems(items) : null;
+        this.items = items != null ? new ArrayList<>(HelperValidationUtils.validateItems(items)) : null;
     }
 
     public AdvancedCommerceSubscriptionChangeMetadataRequest storefront(String storefront) {
@@ -120,25 +162,6 @@ public class AdvancedCommerceSubscriptionChangeMetadataRequest extends AdvancedC
         this.storefront = storefront;
     }
 
-    public AdvancedCommerceSubscriptionChangeMetadataRequest taxCode(String taxCode) {
-        this.taxCode = taxCode;
-        return this;
-    }
-
-    /**
-     * A tax code that applies to a SKU.
-     *
-     * @return taxCode
-     * @see <a href="https://developer.apple.com/documentation/advancedcommerceapi/taxcode">taxCode</a>
-     **/
-    public String getTaxCode() {
-        return taxCode;
-    }
-
-    public void setTaxCode(String taxCode) {
-        this.taxCode = taxCode;
-    }
-
     @Override
     public boolean equals(Object o) {
         if (this == o) {
@@ -151,25 +174,25 @@ public class AdvancedCommerceSubscriptionChangeMetadataRequest extends AdvancedC
             return false;
         }
         AdvancedCommerceSubscriptionChangeMetadataRequest advancedCommerceSubscriptionChangeMetadataRequest = (AdvancedCommerceSubscriptionChangeMetadataRequest) o;
-        return Objects.equals(this.descriptors, advancedCommerceSubscriptionChangeMetadataRequest.descriptors) &&
+        return Objects.equals(this.displayName, advancedCommerceSubscriptionChangeMetadataRequest.displayName) &&
+                Objects.equals(this.effective, advancedCommerceSubscriptionChangeMetadataRequest.effective) &&
                 Objects.equals(this.items, advancedCommerceSubscriptionChangeMetadataRequest.items) &&
-                Objects.equals(this.storefront, advancedCommerceSubscriptionChangeMetadataRequest.storefront) &&
-                Objects.equals(this.taxCode, advancedCommerceSubscriptionChangeMetadataRequest.taxCode);
+                Objects.equals(this.storefront, advancedCommerceSubscriptionChangeMetadataRequest.storefront);
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(super.hashCode(), descriptors, items, storefront, taxCode);
+        return Objects.hash(super.hashCode(), displayName, effective, items, storefront);
     }
 
     @Override
     public String toString() {
         return "AdvancedCommerceSubscriptionChangeMetadataRequest{" +
                 "requestInfo=" + getRequestInfo() +
-                ", descriptors=" + descriptors +
+                ", displayName='" + displayName + '\'' +
+                ", effective='" + effective + '\'' +
                 ", items=" + items +
                 ", storefront='" + storefront + '\'' +
-                ", taxCode='" + taxCode + '\'' +
                 '}';
     }
 }

@@ -3,6 +3,11 @@
 package com.apple.itunes.storekit.model;
 
 import com.fasterxml.jackson.annotation.JsonInclude;
+import com.fasterxml.jackson.annotation.JsonProperty;
+
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Objects;
 
 /**
  * The item information that replaces a migrated subscription item when the subscription renews.
@@ -11,6 +16,11 @@ import com.fasterxml.jackson.annotation.JsonInclude;
  **/
 @JsonInclude(JsonInclude.Include.NON_NULL)
 public class AdvancedCommerceSubscriptionMigrateRenewalItem extends AbstractAdvancedCommerceItem {
+    private static final String SERIALIZED_NAME_PARTNERS = "partners";
+
+    @JsonProperty(SERIALIZED_NAME_PARTNERS)
+    private List<AdvancedCommercePartner> partners;
+
     protected AdvancedCommerceSubscriptionMigrateRenewalItem() {
         super();
     }
@@ -72,6 +82,34 @@ public class AdvancedCommerceSubscriptionMigrateRenewalItem extends AbstractAdva
         return super.getDisplayName();
     }
 
+    public AdvancedCommerceSubscriptionMigrateRenewalItem partners(List<AdvancedCommercePartner> partners) {
+        this.partners = partners != null ? new ArrayList<>(HelperValidationUtils.validateItems(partners)) : null;
+        return this;
+    }
+
+    public AdvancedCommerceSubscriptionMigrateRenewalItem addPartner(AdvancedCommercePartner partner) {
+        Objects.requireNonNull(partner);
+        if (this.partners == null) {
+            this.partners = new ArrayList<>();
+        }
+        this.partners.add(partner);
+        return this;
+    }
+
+    /**
+     * The identifier and name of a mini app partner associated with a purchase.
+     *
+     * @return partners
+     * @see <a href="https://developer.apple.com/documentation/advancedcommerceapi/partner">Partner</a>
+     **/
+    public List<AdvancedCommercePartner> getPartners() {
+        return partners;
+    }
+
+    public void setPartners(List<AdvancedCommercePartner> partners) {
+        this.partners = partners != null ? new ArrayList<>(HelperValidationUtils.validateItems(partners)) : null;
+    }
+
     @Override
     public boolean equals(Object o) {
         if (this == o) {
@@ -80,12 +118,16 @@ public class AdvancedCommerceSubscriptionMigrateRenewalItem extends AbstractAdva
         if (o == null || getClass() != o.getClass()) {
             return false;
         }
-        return super.equals(o);
+        if (!super.equals(o)) {
+            return false;
+        }
+        AdvancedCommerceSubscriptionMigrateRenewalItem advancedCommerceSubscriptionMigrateRenewalItem = (AdvancedCommerceSubscriptionMigrateRenewalItem) o;
+        return Objects.equals(this.partners, advancedCommerceSubscriptionMigrateRenewalItem.partners);
     }
 
     @Override
     public int hashCode() {
-        return super.hashCode();
+        return Objects.hash(super.hashCode(), partners);
     }
 
     @Override
@@ -94,6 +136,7 @@ public class AdvancedCommerceSubscriptionMigrateRenewalItem extends AbstractAdva
                 "sku='" + getSku() + '\'' +
                 ", description='" + getDescription() + '\'' +
                 ", displayName='" + getDisplayName() + '\'' +
+                ", partners=" + partners +
                 '}';
     }
 }

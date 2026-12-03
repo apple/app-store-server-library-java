@@ -84,6 +84,25 @@ public class JWSTransactionDecodedPayloadTest {
         Assertions.assertEquals("FULFILLMENT_ISSUE", refund.getRawRefundReason());
         Assertions.assertEquals(AdvancedCommerceRefundType.PRORATED, refund.getRefundType());
         Assertions.assertEquals("PRORATED", refund.getRawRefundType());
+        Assertions.assertEquals(2, refund.getRevokedSeatQuantity());
+        AdvancedCommerceBundleItem bundleItem = acItem.getBundleItem();
+        Assertions.assertNotNull(bundleItem);
+        Assertions.assertEquals("com.example.sku.news", bundleItem.getSku());
+        Assertions.assertEquals("News", bundleItem.getDisplayName());
+        Assertions.assertEquals("Daily news coverage", bundleItem.getDescription());
+        Assertions.assertEquals(4990L, bundleItem.getPrice());
+        Assertions.assertEquals("C003-00-1", bundleItem.getTaxCode());
+        Assertions.assertEquals("123456", bundleItem.getPreviousTransactionId());
+        Assertions.assertEquals(1234567890L, bundleItem.getAppAppleId());
+        Assertions.assertEquals("com.example.news", bundleItem.getAppleProductId());
+        Assertions.assertEquals(1, acItem.getPartners().size());
+        Assertions.assertEquals("partner-1", acItem.getPartners().get(0).getId());
+        Assertions.assertEquals("Example Partner", acItem.getPartners().get(0).getName());
+        Assertions.assertEquals(2, acItem.getSeatPriceTiers().size());
+        Assertions.assertEquals(5, acItem.getSeatPriceTiers().get(0).getMaximumSeatQuantity());
+        Assertions.assertEquals(9990L, acItem.getSeatPriceTiers().get(0).getPrice());
+        Assertions.assertNull(acItem.getSeatPriceTiers().get(1).getMaximumSeatQuantity());
+        Assertions.assertEquals(7990L, acItem.getSeatPriceTiers().get(1).getPrice());
         Assertions.assertEquals(BillingPlanType.MONTHLY, transaction.getBillingPlanType());
         Assertions.assertEquals("MONTHLY", transaction.getRawBillingPlanType());
         Assertions.assertNotNull(transaction.getCommitmentInfo());
@@ -93,6 +112,16 @@ public class JWSTransactionDecodedPayloadTest {
         Assertions.assertEquals(119880L, commitment.getCommitmentPrice());
         Assertions.assertEquals(12, commitment.getTotalBillingPeriods());
         Assertions.assertEquals("11111", transaction.getPreviousOriginalTransactionId());
+        Assertions.assertEquals(AdditionalTransactionReason.SEAT_ADDITION, transaction.getAdditionalTransactionReason());
+        Assertions.assertEquals("SEAT_ADDITION", transaction.getRawAdditionalTransactionReason());
+        Assertions.assertNotNull(transaction.getMultiSeatInfo());
+        TransactionMultiSeatInfo multiSeatInfo = transaction.getMultiSeatInfo();
+        Assertions.assertEquals(InvitationManagement.DEVELOPER, multiSeatInfo.getInvitationManagement());
+        Assertions.assertEquals("DEVELOPER", multiSeatInfo.getRawInvitationManagement());
+        Assertions.assertEquals(1, multiSeatInfo.getPriceTiers().size());
+        Assertions.assertEquals(4990L, multiSeatInfo.getPriceTiers().get(0).getPrice());
+        Assertions.assertEquals(5, multiSeatInfo.getPriceTiers().get(0).getQuantity());
+        Assertions.assertEquals(1, multiSeatInfo.getRevokedSeatQuantity());
         Assertions.assertNull(transaction.getUnknownFields());
     }
 

@@ -16,6 +16,7 @@ public class AdvancedCommerceRefund {
     private static final String SERIALIZED_NAME_REFUND_DATE = "refundDate";
     private static final String SERIALIZED_NAME_REFUND_REASON = "refundReason";
     private static final String SERIALIZED_NAME_REFUND_TYPE = "refundType";
+    private static final String SERIALIZED_NAME_REVOKED_SEAT_QUANTITY = "revokedSeatQuantity";
 
     @JsonProperty(SERIALIZED_NAME_REFUND_AMOUNT)
     private Long refundAmount;
@@ -25,6 +26,8 @@ public class AdvancedCommerceRefund {
     private String refundReason;
     @JsonProperty(SERIALIZED_NAME_REFUND_TYPE)
     private String refundType;
+    @JsonProperty(SERIALIZED_NAME_REVOKED_SEAT_QUANTITY)
+    private Integer revokedSeatQuantity;
     @JsonAnySetter
     private Map<String, Object> unknownFields;
 
@@ -121,6 +124,25 @@ public class AdvancedCommerceRefund {
         this.refundType = rawRefundType;
     }
 
+    public AdvancedCommerceRefund revokedSeatQuantity(Integer revokedSeatQuantity) {
+        this.revokedSeatQuantity = revokedSeatQuantity;
+        return this;
+    }
+
+    /**
+     * The number of seats that a refund revoked from an Advanced Commerce subscription.
+     *
+     * @return revokedSeatQuantity
+     * @see <a href="https://developer.apple.com/documentation/appstoreserverapi/advancedcommercerevokedseatquantity">advancedCommerceRevokedSeatQuantity</a>
+     **/
+    public Integer getRevokedSeatQuantity() {
+        return revokedSeatQuantity;
+    }
+
+    public void setRevokedSeatQuantity(Integer revokedSeatQuantity) {
+        this.revokedSeatQuantity = revokedSeatQuantity;
+    }
+
     public AdvancedCommerceRefund unknownFields(Map<String, Object> unknownFields) {
         this.unknownFields = unknownFields;
         return this;
@@ -152,12 +174,13 @@ public class AdvancedCommerceRefund {
                 Objects.equals(this.refundDate, advancedCommerceRefund.refundDate) &&
                 Objects.equals(this.refundReason, advancedCommerceRefund.refundReason) &&
                 Objects.equals(this.refundType, advancedCommerceRefund.refundType) &&
+                Objects.equals(this.revokedSeatQuantity, advancedCommerceRefund.revokedSeatQuantity) &&
                 Objects.equals(this.unknownFields, advancedCommerceRefund.unknownFields);
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(refundAmount, refundDate, refundReason, refundType, unknownFields);
+        return Objects.hash(refundAmount, refundDate, refundReason, refundType, revokedSeatQuantity, unknownFields);
     }
 
     @Override
@@ -167,6 +190,7 @@ public class AdvancedCommerceRefund {
                 ", refundDate=" + refundDate +
                 ", refundReason='" + refundReason + '\'' +
                 ", refundType='" + refundType + '\'' +
+                ", revokedSeatQuantity=" + revokedSeatQuantity +
                 ", unknownFields=" + unknownFields +
                 '}';
     }

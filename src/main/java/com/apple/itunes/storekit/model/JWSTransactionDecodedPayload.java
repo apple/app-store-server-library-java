@@ -17,20 +17,25 @@ import java.util.UUID;
  * @see <a href="https://developer.apple.com/documentation/appstoreserverapi/jwstransactiondecodedpayload">JWSTransactionDecodedPayload</a>
  **/
 public class JWSTransactionDecodedPayload implements DecodedSignedData {
+    private static final String SERIALIZED_NAME_ADDITIONAL_TRANSACTION_REASON = "additionalTransactionReason";
     private static final String SERIALIZED_NAME_APP_ACCOUNT_TOKEN = "appAccountToken";
     private static final String SERIALIZED_NAME_APP_TRANSACTION_ID = "appTransactionId";
     private static final String SERIALIZED_NAME_BUNDLE_ID = "bundleId";
+    private static final String SERIALIZED_NAME_BILLING_PLAN_TYPE = "billingPlanType";
     private static final String SERIALIZED_NAME_CURRENCY = "currency";
+    private static final String SERIALIZED_NAME_COMMITMENT_INFO = "commitmentInfo";
     private static final String SERIALIZED_NAME_ENVIRONMENT = "environment";
     private static final String SERIALIZED_NAME_EXPIRES_DATE = "expiresDate";
     private static final String SERIALIZED_NAME_IN_APP_OWNERSHIP_TYPE = "inAppOwnershipType";
     private static final String SERIALIZED_NAME_IS_UPGRADED = "isUpgraded";
+    private static final String SERIALIZED_NAME_MULTI_SEAT_INFO = "multiSeatInfo";
     private static final String SERIALIZED_NAME_OFFER_DISCOUNT_TYPE = "offerDiscountType";
     private static final String SERIALIZED_NAME_OFFER_IDENTIFIER = "offerIdentifier";
     private static final String SERIALIZED_NAME_OFFER_PERIOD = "offerPeriod";
     private static final String SERIALIZED_NAME_OFFER_TYPE = "offerType";
     private static final String SERIALIZED_NAME_ORIGINAL_PURCHASE_DATE = "originalPurchaseDate";
     private static final String SERIALIZED_NAME_ORIGINAL_TRANSACTION_ID = "originalTransactionId";
+    private static final String SERIALIZED_NAME_PREVIOUS_ORIGINAL_TRANSACTION_ID = "previousOriginalTransactionId";
     private static final String SERIALIZED_NAME_PRICE = "price";
     private static final String SERIALIZED_NAME_PRODUCT_ID = "productId";
     private static final String SERIALIZED_NAME_PURCHASE_DATE = "purchaseDate";
@@ -48,18 +53,21 @@ public class JWSTransactionDecodedPayload implements DecodedSignedData {
     private static final String SERIALIZED_NAME_TYPE = "type";
     private static final String SERIALIZED_NAME_WEB_ORDER_LINE_ITEM_ID = "webOrderLineItemId";
     private static final String SERIALIZED_NAME_ADVANCED_COMMERCE_INFO = "advancedCommerceInfo";
-    private static final String SERIALIZED_NAME_BILLING_PLAN_TYPE = "billingPlanType";
-    private static final String SERIALIZED_NAME_COMMITMENT_INFO = "commitmentInfo";
-    private static final String SERIALIZED_NAME_PREVIOUS_ORIGINAL_TRANSACTION_ID = "previousOriginalTransactionId";
 
+    @JsonProperty(SERIALIZED_NAME_ADDITIONAL_TRANSACTION_REASON)
+    private String additionalTransactionReason;
     @JsonProperty(SERIALIZED_NAME_APP_ACCOUNT_TOKEN)
     private UUID appAccountToken;
     @JsonProperty(SERIALIZED_NAME_APP_TRANSACTION_ID)
     private String appTransactionId;
     @JsonProperty(SERIALIZED_NAME_BUNDLE_ID)
     private String bundleId;
+    @JsonProperty(SERIALIZED_NAME_BILLING_PLAN_TYPE)
+    private String billingPlanType;
     @JsonProperty(SERIALIZED_NAME_CURRENCY)
     private String currency;
+    @JsonProperty(SERIALIZED_NAME_COMMITMENT_INFO)
+    private TransactionCommitmentInfo commitmentInfo;
     @JsonProperty(SERIALIZED_NAME_ENVIRONMENT)
     private String environment;
     @JsonProperty(SERIALIZED_NAME_EXPIRES_DATE)
@@ -69,6 +77,8 @@ public class JWSTransactionDecodedPayload implements DecodedSignedData {
     private String inAppOwnershipType;
     @JsonProperty(SERIALIZED_NAME_IS_UPGRADED)
     private Boolean isUpgraded;
+    @JsonProperty(SERIALIZED_NAME_MULTI_SEAT_INFO)
+    private TransactionMultiSeatInfo multiSeatInfo;
     @JsonProperty(SERIALIZED_NAME_OFFER_DISCOUNT_TYPE)
     private String offerDiscountType;
     @JsonProperty(SERIALIZED_NAME_OFFER_IDENTIFIER)
@@ -82,6 +92,8 @@ public class JWSTransactionDecodedPayload implements DecodedSignedData {
     private Long originalPurchaseDate;
     @JsonProperty(SERIALIZED_NAME_ORIGINAL_TRANSACTION_ID)
     private String originalTransactionId;
+    @JsonProperty(SERIALIZED_NAME_PREVIOUS_ORIGINAL_TRANSACTION_ID)
+    private String previousOriginalTransactionId;
     @JsonProperty(SERIALIZED_NAME_PRICE)
     private Long price;
     @JsonProperty(SERIALIZED_NAME_PRODUCT_ID)
@@ -119,12 +131,6 @@ public class JWSTransactionDecodedPayload implements DecodedSignedData {
     private String webOrderLineItemId;
     @JsonProperty(SERIALIZED_NAME_ADVANCED_COMMERCE_INFO)
     private AdvancedCommerceTransactionInfo advancedCommerceInfo;
-    @JsonProperty(SERIALIZED_NAME_BILLING_PLAN_TYPE)
-    private String billingPlanType;
-    @JsonProperty(SERIALIZED_NAME_COMMITMENT_INFO)
-    private TransactionCommitmentInfo commitmentInfo;
-    @JsonProperty(SERIALIZED_NAME_PREVIOUS_ORIGINAL_TRANSACTION_ID)
-    private String previousOriginalTransactionId;
     @JsonAnySetter
     private Map<String, Object> unknownFields;
 
@@ -132,6 +138,36 @@ public class JWSTransactionDecodedPayload implements DecodedSignedData {
     private static final int MAXIMUM_REVOCATION_PERCENTAGE = 100000;
 
     public JWSTransactionDecodedPayload() {
+    }
+
+    public JWSTransactionDecodedPayload additionalTransactionReason(AdditionalTransactionReason additionalTransactionReason) {
+        this.additionalTransactionReason = additionalTransactionReason != null ? additionalTransactionReason.getValue() : null;
+        return this;
+    }
+
+    /**
+     * The reason that more than one transaction represents the subscription period.
+     *
+     * @return additionalTransactionReason
+     * @see <a href="https://developer.apple.com/documentation/appstoreserverapi/additionaltransactionreason">additionalTransactionReason</a>
+     **/
+    public AdditionalTransactionReason getAdditionalTransactionReason() {
+        return AdditionalTransactionReason.fromValue(additionalTransactionReason);
+    }
+
+    /**
+     * @see #getAdditionalTransactionReason()
+     **/
+    public String getRawAdditionalTransactionReason() {
+        return additionalTransactionReason;
+    }
+
+    public void setAdditionalTransactionReason(AdditionalTransactionReason additionalTransactionReason) {
+        this.additionalTransactionReason = additionalTransactionReason != null ? additionalTransactionReason.getValue() : null;
+    }
+
+    public void setRawAdditionalTransactionReason(String rawAdditionalTransactionReason) {
+        this.additionalTransactionReason = rawAdditionalTransactionReason;
     }
 
     public JWSTransactionDecodedPayload appAccountToken(UUID appAccountToken) {
@@ -191,6 +227,36 @@ public class JWSTransactionDecodedPayload implements DecodedSignedData {
         this.bundleId = bundleId;
     }
 
+    public JWSTransactionDecodedPayload billingPlanType(BillingPlanType billingPlanType) {
+        this.billingPlanType = billingPlanType != null ? billingPlanType.getValue() : null;
+        return this;
+    }
+
+    /**
+     * The billing plan of the subscription purchase, either billed up front or billed monthly with a 12-month commitment.
+     *
+     * @return billingPlanType
+     * @see <a href="https://developer.apple.com/documentation/appstoreserverapi/billingplantype">billingPlanType</a>
+     **/
+    public BillingPlanType getBillingPlanType() {
+        return BillingPlanType.fromValue(billingPlanType);
+    }
+
+    /**
+     * @see #getBillingPlanType()
+     **/
+    public String getRawBillingPlanType() {
+        return billingPlanType;
+    }
+
+    public void setBillingPlanType(BillingPlanType billingPlanType) {
+        this.billingPlanType = billingPlanType != null ? billingPlanType.getValue() : null;
+    }
+
+    public void setRawBillingPlanType(String rawBillingPlanType) {
+        this.billingPlanType = rawBillingPlanType;
+    }
+
     public JWSTransactionDecodedPayload currency(String currency) {
         this.currency = currency;
         return this;
@@ -208,6 +274,25 @@ public class JWSTransactionDecodedPayload implements DecodedSignedData {
 
     public void setCurrency(String currency) {
         this.currency = currency;
+    }
+
+    public JWSTransactionDecodedPayload commitmentInfo(TransactionCommitmentInfo commitmentInfo) {
+        this.commitmentInfo = commitmentInfo;
+        return this;
+    }
+
+    /**
+     * Information about the commitment, such as the current billing period and when the commitment expires, for a monthly subscription with a 12-month commitment.
+     *
+     * @return commitmentInfo
+     * @see <a href="https://developer.apple.com/documentation/appstoreserverapi/transactioncommitmentinfo">TransactionCommitmentInfo</a>
+     **/
+    public TransactionCommitmentInfo getCommitmentInfo() {
+        return commitmentInfo;
+    }
+
+    public void setCommitmentInfo(TransactionCommitmentInfo commitmentInfo) {
+        this.commitmentInfo = commitmentInfo;
     }
 
     public JWSTransactionDecodedPayload environment(Environment environment) {
@@ -265,7 +350,7 @@ public class JWSTransactionDecodedPayload implements DecodedSignedData {
     }
 
     /**
-     * A string that describes whether the transaction was purchased by the customer, or is available to them through Family Sharing, an organization, or a group.
+     * A string that describes whether the transaction was purchased by the customer, was assigned to them by an organization or group, or is available to them through Family Sharing.
      *
      * @return inAppOwnershipType
      * @see <a href="https://developer.apple.com/documentation/appstoreserverapi/inappownershiptype">inAppOwnershipType</a>
@@ -306,6 +391,25 @@ public class JWSTransactionDecodedPayload implements DecodedSignedData {
 
     public void setIsUpgraded(Boolean isUpgraded) {
         this.isUpgraded = isUpgraded;
+    }
+
+    public JWSTransactionDecodedPayload multiSeatInfo(TransactionMultiSeatInfo multiSeatInfo) {
+        this.multiSeatInfo = multiSeatInfo;
+        return this;
+    }
+
+    /**
+     * Information about the seats in the transaction, for a subscription that a customer buys as a multiseat purchase.
+     *
+     * @return multiSeatInfo
+     * @see <a href="https://developer.apple.com/documentation/appstoreserverapi/transactionmultiseatinfo">TransactionMultiSeatInfo</a>
+     **/
+    public TransactionMultiSeatInfo getMultiSeatInfo() {
+        return multiSeatInfo;
+    }
+
+    public void setMultiSeatInfo(TransactionMultiSeatInfo multiSeatInfo) {
+        this.multiSeatInfo = multiSeatInfo;
     }
 
     public JWSTransactionDecodedPayload offerDiscountType(OfferDiscountType offerDiscountType) {
@@ -442,6 +546,25 @@ public class JWSTransactionDecodedPayload implements DecodedSignedData {
 
     public void setOriginalTransactionId(String originalTransactionId) {
         this.originalTransactionId = originalTransactionId;
+    }
+
+    public JWSTransactionDecodedPayload previousOriginalTransactionId(String previousOriginalTransactionId) {
+        this.previousOriginalTransactionId = previousOriginalTransactionId;
+        return this;
+    }
+
+    /**
+     * The subscription’s original transaction identifier, before you migrated the subscription.
+     *
+     * @return previousOriginalTransactionId
+     * @see <a href="https://developer.apple.com/documentation/appstoreservernotifications/previousoriginaltransactionid">previousOriginalTransactionId</a>
+     **/
+    public String getPreviousOriginalTransactionId() {
+        return previousOriginalTransactionId;
+    }
+
+    public void setPreviousOriginalTransactionId(String previousOriginalTransactionId) {
+        this.previousOriginalTransactionId = previousOriginalTransactionId;
     }
 
     public JWSTransactionDecodedPayload price(Long price) {
@@ -819,70 +942,6 @@ public class JWSTransactionDecodedPayload implements DecodedSignedData {
         this.advancedCommerceInfo = advancedCommerceInfo;
     }
 
-    public JWSTransactionDecodedPayload billingPlanType(BillingPlanType billingPlanType) {
-        this.billingPlanType = billingPlanType != null ? billingPlanType.getValue() : null;
-        return this;
-    }
-
-    /**
-     * @return billingPlanType
-     * @see <a href="https://developer.apple.com/documentation/appstoreserverapi/billingplantype">billingPlanType</a>
-     **/
-    public BillingPlanType getBillingPlanType() {
-        return BillingPlanType.fromValue(billingPlanType);
-    }
-
-    /**
-     * @see #getBillingPlanType()
-     **/
-    public String getRawBillingPlanType() {
-        return billingPlanType;
-    }
-
-    public void setBillingPlanType(BillingPlanType billingPlanType) {
-        this.billingPlanType = billingPlanType != null ? billingPlanType.getValue() : null;
-    }
-
-    public void setRawBillingPlanType(String rawBillingPlanType) {
-        this.billingPlanType = rawBillingPlanType;
-    }
-
-    public JWSTransactionDecodedPayload commitmentInfo(TransactionCommitmentInfo commitmentInfo) {
-        this.commitmentInfo = commitmentInfo;
-        return this;
-    }
-
-    /**
-     * @return commitmentInfo
-     * @see <a href="https://developer.apple.com/documentation/appstoreserverapi/transactioncommitmentinfo">TransactionCommitmentInfo</a>
-     **/
-    public TransactionCommitmentInfo getCommitmentInfo() {
-        return commitmentInfo;
-    }
-
-    public void setCommitmentInfo(TransactionCommitmentInfo commitmentInfo) {
-        this.commitmentInfo = commitmentInfo;
-    }
-
-    public JWSTransactionDecodedPayload previousOriginalTransactionId(String previousOriginalTransactionId) {
-        this.previousOriginalTransactionId = previousOriginalTransactionId;
-        return this;
-    }
-
-    /**
-     * The subscription’s original transaction identifier, before you migrated the subscription.
-     *
-     * @return previousOriginalTransactionId
-     * @see <a href="https://developer.apple.com/documentation/appstoreservernotifications/previousoriginaltransactionid">previousOriginalTransactionId</a>
-     **/
-    public String getPreviousOriginalTransactionId() {
-        return previousOriginalTransactionId;
-    }
-
-    public void setPreviousOriginalTransactionId(String previousOriginalTransactionId) {
-        this.previousOriginalTransactionId = previousOriginalTransactionId;
-    }
-
     public JWSTransactionDecodedPayload unknownFields(Map<String, Object> unknownFields) {
         this.unknownFields = unknownFields;
         return this;
@@ -910,20 +969,25 @@ public class JWSTransactionDecodedPayload implements DecodedSignedData {
             return false;
         }
         JWSTransactionDecodedPayload jWSTransactionDecodedPayload = (JWSTransactionDecodedPayload) o;
-        return Objects.equals(this.appAccountToken, jWSTransactionDecodedPayload.appAccountToken) &&
+        return Objects.equals(this.additionalTransactionReason, jWSTransactionDecodedPayload.additionalTransactionReason) &&
+                Objects.equals(this.appAccountToken, jWSTransactionDecodedPayload.appAccountToken) &&
                 Objects.equals(this.appTransactionId, jWSTransactionDecodedPayload.appTransactionId) &&
                 Objects.equals(this.bundleId, jWSTransactionDecodedPayload.bundleId) &&
+                Objects.equals(this.billingPlanType, jWSTransactionDecodedPayload.billingPlanType) &&
                 Objects.equals(this.currency, jWSTransactionDecodedPayload.currency) &&
+                Objects.equals(this.commitmentInfo, jWSTransactionDecodedPayload.commitmentInfo) &&
                 Objects.equals(this.environment, jWSTransactionDecodedPayload.environment) &&
                 Objects.equals(this.expiresDate, jWSTransactionDecodedPayload.expiresDate) &&
                 Objects.equals(this.inAppOwnershipType, jWSTransactionDecodedPayload.inAppOwnershipType) &&
                 Objects.equals(this.isUpgraded, jWSTransactionDecodedPayload.isUpgraded) &&
+                Objects.equals(this.multiSeatInfo, jWSTransactionDecodedPayload.multiSeatInfo) &&
                 Objects.equals(this.offerDiscountType, jWSTransactionDecodedPayload.offerDiscountType) &&
                 Objects.equals(this.offerIdentifier, jWSTransactionDecodedPayload.offerIdentifier) &&
                 Objects.equals(this.offerPeriod, jWSTransactionDecodedPayload.offerPeriod) &&
                 Objects.equals(this.offerType, jWSTransactionDecodedPayload.offerType) &&
                 Objects.equals(this.originalPurchaseDate, jWSTransactionDecodedPayload.originalPurchaseDate) &&
                 Objects.equals(this.originalTransactionId, jWSTransactionDecodedPayload.originalTransactionId) &&
+                Objects.equals(this.previousOriginalTransactionId, jWSTransactionDecodedPayload.previousOriginalTransactionId) &&
                 Objects.equals(this.price, jWSTransactionDecodedPayload.price) &&
                 Objects.equals(this.productId, jWSTransactionDecodedPayload.productId) &&
                 Objects.equals(this.purchaseDate, jWSTransactionDecodedPayload.purchaseDate) &&
@@ -941,34 +1005,36 @@ public class JWSTransactionDecodedPayload implements DecodedSignedData {
                 Objects.equals(this.type, jWSTransactionDecodedPayload.type) &&
                 Objects.equals(this.webOrderLineItemId, jWSTransactionDecodedPayload.webOrderLineItemId) &&
                 Objects.equals(this.advancedCommerceInfo, jWSTransactionDecodedPayload.advancedCommerceInfo) &&
-                Objects.equals(this.billingPlanType, jWSTransactionDecodedPayload.billingPlanType) &&
-                Objects.equals(this.commitmentInfo, jWSTransactionDecodedPayload.commitmentInfo) &&
-                Objects.equals(this.previousOriginalTransactionId, jWSTransactionDecodedPayload.previousOriginalTransactionId) &&
                 Objects.equals(this.unknownFields, jWSTransactionDecodedPayload.unknownFields);
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(appAccountToken, appTransactionId, bundleId, currency, environment, expiresDate, inAppOwnershipType, isUpgraded, offerDiscountType, offerIdentifier, offerPeriod, offerType, originalPurchaseDate, originalTransactionId, price, productId, purchaseDate, quantity, revocationDate, revocationPercentage, revocationReason, revocationType, signedDate, storefront, storefrontId, subscriptionGroupIdentifier, transactionId, transactionReason, type, webOrderLineItemId, advancedCommerceInfo, billingPlanType, commitmentInfo, previousOriginalTransactionId, unknownFields);
+        return Objects.hash(additionalTransactionReason, appAccountToken, appTransactionId, bundleId, billingPlanType, currency, commitmentInfo, environment, expiresDate, inAppOwnershipType, isUpgraded, multiSeatInfo, offerDiscountType, offerIdentifier, offerPeriod, offerType, originalPurchaseDate, originalTransactionId, previousOriginalTransactionId, price, productId, purchaseDate, quantity, revocationDate, revocationPercentage, revocationReason, revocationType, signedDate, storefront, storefrontId, subscriptionGroupIdentifier, transactionId, transactionReason, type, webOrderLineItemId, advancedCommerceInfo, unknownFields);
     }
 
     @Override
     public String toString() {
         return "JWSTransactionDecodedPayload{" +
-                "appAccountToken=" + appAccountToken +
+                "additionalTransactionReason='" + additionalTransactionReason + '\'' +
+                ", appAccountToken=" + appAccountToken +
                 ", appTransactionId='" + appTransactionId + '\'' +
                 ", bundleId='" + bundleId + '\'' +
+                ", billingPlanType='" + billingPlanType + '\'' +
                 ", currency='" + currency + '\'' +
+                ", commitmentInfo=" + commitmentInfo +
                 ", environment='" + environment + '\'' +
                 ", expiresDate=" + expiresDate +
                 ", inAppOwnershipType='" + inAppOwnershipType + '\'' +
                 ", isUpgraded=" + isUpgraded +
+                ", multiSeatInfo=" + multiSeatInfo +
                 ", offerDiscountType='" + offerDiscountType + '\'' +
                 ", offerIdentifier='" + offerIdentifier + '\'' +
                 ", offerPeriod='" + offerPeriod + '\'' +
                 ", offerType=" + offerType +
                 ", originalPurchaseDate=" + originalPurchaseDate +
                 ", originalTransactionId='" + originalTransactionId + '\'' +
+                ", previousOriginalTransactionId='" + previousOriginalTransactionId + '\'' +
                 ", price=" + price +
                 ", productId='" + productId + '\'' +
                 ", purchaseDate=" + purchaseDate +
@@ -986,9 +1052,6 @@ public class JWSTransactionDecodedPayload implements DecodedSignedData {
                 ", type='" + type + '\'' +
                 ", webOrderLineItemId='" + webOrderLineItemId + '\'' +
                 ", advancedCommerceInfo=" + advancedCommerceInfo +
-                ", billingPlanType='" + billingPlanType + '\'' +
-                ", commitmentInfo=" + commitmentInfo +
-                ", previousOriginalTransactionId='" + previousOriginalTransactionId + '\'' +
                 ", unknownFields=" + unknownFields +
                 '}';
     }

@@ -33,7 +33,7 @@ public class GetGroupMembersResponse {
     }
 
     public GetGroupMembersResponse members(List<GroupMemberEntry> members) {
-        this.members = members;
+        this.members = members != null ? new ArrayList<>(members) : null;
         return this;
     }
 
@@ -57,7 +57,7 @@ public class GetGroupMembersResponse {
     }
 
     public void setMembers(List<GroupMemberEntry> members) {
-        this.members = members;
+        this.members = members != null ? new ArrayList<>(members) : null;
     }
 
     public GetGroupMembersResponse paginationToken(String paginationToken) {

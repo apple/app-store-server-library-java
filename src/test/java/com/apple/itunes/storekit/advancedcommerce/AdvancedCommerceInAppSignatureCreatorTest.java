@@ -3,10 +3,10 @@
 package com.apple.itunes.storekit.advancedcommerce;
 
 import com.apple.itunes.storekit.model.AdvancedCommerceInAppRequest;
-import com.apple.itunes.storekit.model.AdvancedCommerceOneTimeChargeCreateRequest;
-import com.apple.itunes.storekit.model.AdvancedCommerceOneTimeChargeItem;
+import com.apple.itunes.storekit.model.AdvancedCommerceOneTimeChargeCreateRequestV1;
+import com.apple.itunes.storekit.model.AdvancedCommerceOneTimeChargeItemV1;
 import com.apple.itunes.storekit.model.AdvancedCommerceRequestInfo;
-import com.apple.itunes.storekit.model.AdvancedCommerceSubscriptionModifyInAppRequest;
+import com.apple.itunes.storekit.model.AdvancedCommerceSubscriptionModifyInAppRequestV1;
 import com.apple.itunes.storekit.util.TestSigningUtility;
 import com.auth0.jwt.JWT;
 import com.auth0.jwt.algorithms.Algorithm;
@@ -63,10 +63,10 @@ class AdvancedCommerceInAppSignatureCreatorTest {
         try (InputStream key = this.getClass().getClassLoader().getResourceAsStream("certs/testSigningKey.p8")) {
             Assertions.assertNotNull(key);
             AdvancedCommerceInAppSignatureCreator signatureCreator = new AdvancedCommerceInAppSignatureCreator(new String(key.readAllBytes()), KEY_ID, ISSUER_ID, BUNDLE_ID);
-            AdvancedCommerceOneTimeChargeCreateRequest request = new AdvancedCommerceOneTimeChargeCreateRequest(
+            AdvancedCommerceOneTimeChargeCreateRequestV1 request = new AdvancedCommerceOneTimeChargeCreateRequestV1(
                     new AdvancedCommerceRequestInfo(REQUEST_REFERENCE_ID),
                     "USD",
-                    new AdvancedCommerceOneTimeChargeItem("description", "displayName", "sku", 15990L),
+                    new AdvancedCommerceOneTimeChargeItemV1("description", "displayName", "sku", 15990L),
                     "C003-00-2"
             );
             String signature = signatureCreator.createSignature(request);
@@ -80,7 +80,7 @@ class AdvancedCommerceInAppSignatureCreatorTest {
         try (InputStream key = this.getClass().getClassLoader().getResourceAsStream("certs/testSigningKey.p8")) {
             Assertions.assertNotNull(key);
             AdvancedCommerceInAppSignatureCreator signatureCreator = new AdvancedCommerceInAppSignatureCreator(new String(key.readAllBytes()), KEY_ID, ISSUER_ID, BUNDLE_ID);
-            AdvancedCommerceSubscriptionModifyInAppRequest request = new AdvancedCommerceSubscriptionModifyInAppRequest(
+            AdvancedCommerceSubscriptionModifyInAppRequestV1 request = new AdvancedCommerceSubscriptionModifyInAppRequestV1(
                     new AdvancedCommerceRequestInfo(REQUEST_REFERENCE_ID),
                     true,
                     "123"

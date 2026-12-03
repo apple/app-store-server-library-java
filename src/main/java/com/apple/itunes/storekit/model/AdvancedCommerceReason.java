@@ -5,7 +5,8 @@ package com.apple.itunes.storekit.model;
 import com.fasterxml.jackson.annotation.JsonValue;
 
 /**
- * @see <a href="https://developer.apple.com/documentation/advancedcommerceapi/subscriptionmodifychangeitem">SubscriptionModifyChangeItem</a>
+ * @see <a href="https://developer.apple.com/documentation/advancedcommerceapi/subscriptionmodifychangeitem">subscriptionmodifychangeitem</a>
+ * @see <a href="https://developer.apple.com/documentation/advancedcommerceapi/subscriptionmodifychangeitemv1">SubscriptionModifyChangeItemV1</a>
  **/
 public enum AdvancedCommerceReason {
 

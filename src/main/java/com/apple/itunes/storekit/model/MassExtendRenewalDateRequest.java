@@ -170,7 +170,7 @@ public class MassExtendRenewalDateRequest {
 
     public MassExtendRenewalDateRequest storefrontCountryCodes(List<String> storefrontCountryCodes) {
         validateStorefrontCountryCodes(storefrontCountryCodes);
-        this.storefrontCountryCodes = storefrontCountryCodes;
+        this.storefrontCountryCodes = storefrontCountryCodes != null ? new ArrayList<>(storefrontCountryCodes) : null;
         return this;
     }
 
@@ -196,7 +196,7 @@ public class MassExtendRenewalDateRequest {
 
     public void setStorefrontCountryCodes(List<String> storefrontCountryCodes) {
         validateStorefrontCountryCodes(storefrontCountryCodes);
-        this.storefrontCountryCodes = storefrontCountryCodes;
+        this.storefrontCountryCodes = storefrontCountryCodes != null ? new ArrayList<>(storefrontCountryCodes) : null;
     }
 
     private void validateStorefrontCountryCodes(List<String> storefrontCountryCodes) {

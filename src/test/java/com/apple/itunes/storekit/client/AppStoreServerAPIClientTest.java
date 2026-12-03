@@ -3,31 +3,50 @@
 package com.apple.itunes.storekit.client;
 
 import com.apple.itunes.storekit.model.AccountTenure;
+import com.apple.itunes.storekit.model.AdvancedCommerceBundleItemsDetailsBundleItem;
+import com.apple.itunes.storekit.model.AdvancedCommerceBundleItemsDetailsItem;
+import com.apple.itunes.storekit.model.AdvancedCommerceBundleItemsDetailsResponse;
+import com.apple.itunes.storekit.model.AdvancedCommerceChangeMetadataBundleItem;
 import com.apple.itunes.storekit.model.AdvancedCommerceEffective;
+import com.apple.itunes.storekit.model.AdvancedCommerceMigrateBundleItem;
+import com.apple.itunes.storekit.model.AdvancedCommercePartner;
+import com.apple.itunes.storekit.model.AdvancedCommerceRefundItem;
 import com.apple.itunes.storekit.model.AdvancedCommerceRefundReason;
 import com.apple.itunes.storekit.model.AdvancedCommerceRefundType;
 import com.apple.itunes.storekit.model.AdvancedCommerceRequestInfo;
 import com.apple.itunes.storekit.model.AdvancedCommerceRequestRefundItem;
 import com.apple.itunes.storekit.model.AdvancedCommerceRequestRefundRequest;
+import com.apple.itunes.storekit.model.AdvancedCommerceRequestRefundRequestV1;
 import com.apple.itunes.storekit.model.AdvancedCommerceRequestRefundResponse;
+import com.apple.itunes.storekit.model.AdvancedCommerceSeatPriceTier;
 import com.apple.itunes.storekit.model.AdvancedCommerceSubscriptionCancelRequest;
 import com.apple.itunes.storekit.model.AdvancedCommerceSubscriptionCancelResponse;
 import com.apple.itunes.storekit.model.AdvancedCommerceSubscriptionChangeMetadataDescriptors;
 import com.apple.itunes.storekit.model.AdvancedCommerceSubscriptionChangeMetadataItem;
+import com.apple.itunes.storekit.model.AdvancedCommerceSubscriptionChangeMetadataItemV1;
 import com.apple.itunes.storekit.model.AdvancedCommerceSubscriptionChangeMetadataRequest;
+import com.apple.itunes.storekit.model.AdvancedCommerceSubscriptionChangeMetadataRequestV1;
 import com.apple.itunes.storekit.model.AdvancedCommerceSubscriptionChangeMetadataResponse;
 import com.apple.itunes.storekit.model.AdvancedCommerceSubscriptionMigrateDescriptors;
 import com.apple.itunes.storekit.model.AdvancedCommerceSubscriptionMigrateItem;
+import com.apple.itunes.storekit.model.AdvancedCommerceSubscriptionMigrateItemV1;
 import com.apple.itunes.storekit.model.AdvancedCommerceSubscriptionMigrateRequest;
+import com.apple.itunes.storekit.model.AdvancedCommerceSubscriptionMigrateRequestV1;
 import com.apple.itunes.storekit.model.AdvancedCommerceSubscriptionMigrateResponse;
 import com.apple.itunes.storekit.model.AdvancedCommerceSubscriptionPriceChangeItem;
+import com.apple.itunes.storekit.model.AdvancedCommerceSubscriptionPriceChangeItemV1;
 import com.apple.itunes.storekit.model.AdvancedCommerceSubscriptionPriceChangeRequest;
+import com.apple.itunes.storekit.model.AdvancedCommerceSubscriptionPriceChangeRequestV1;
 import com.apple.itunes.storekit.model.AdvancedCommerceSubscriptionPriceChangeResponse;
 import com.apple.itunes.storekit.model.AdvancedCommerceSubscriptionRevokeRequest;
 import com.apple.itunes.storekit.model.AdvancedCommerceSubscriptionRevokeResponse;
+import com.apple.itunes.storekit.model.AdvancedCommerceTransactionsResponse;
 import com.apple.itunes.storekit.model.AppTransactionInfoResponse;
+import com.apple.itunes.storekit.model.AssociateSeatRequest;
 import com.apple.itunes.storekit.model.BulletPoint;
 import com.apple.itunes.storekit.model.CheckTestNotificationResponse;
+import com.apple.itunes.storekit.model.ClaimSeatRequest;
+import com.apple.itunes.storekit.model.ClaimSeatResponse;
 import com.apple.itunes.storekit.model.ConsumptionRequest;
 import com.apple.itunes.storekit.model.ConsumptionRequestV1;
 import com.apple.itunes.storekit.model.ConsumptionStatus;
@@ -43,6 +62,7 @@ import com.apple.itunes.storekit.model.GetCustomerGroupsResponse;
 import com.apple.itunes.storekit.model.GetGroupMembersResponse;
 import com.apple.itunes.storekit.model.GetImageListResponse;
 import com.apple.itunes.storekit.model.GetMessageListResponse;
+import com.apple.itunes.storekit.model.GetSeatInfoResponse;
 import com.apple.itunes.storekit.model.GroupEntry;
 import com.apple.itunes.storekit.model.GroupMemberEntry;
 import com.apple.itunes.storekit.model.GroupType;
@@ -1381,7 +1401,7 @@ public class AppStoreServerAPIClientTest {
     }
 
     @Test
-    public void testChangeSubscriptionPrice() throws IOException, APIException {
+    public void testChangeSubscriptionPriceV1() throws IOException, APIException {
         AppStoreServerAPIClient client = getClientWithBody("models/advancedCommerceSubscriptionPriceChangeResponse.json", request -> {
             Assertions.assertEquals("POST", request.method());
             Assertions.assertEquals("/advancedCommerce/v1/subscription/changePrice/4124214", request.url().encodedPath());
@@ -1409,14 +1429,14 @@ public class AppStoreServerAPIClientTest {
             Assertions.assertEquals(List.of("ADVANCED_FEATURES_1M"), item.get("dependentSKUs"));
         });
 
-        AdvancedCommerceSubscriptionPriceChangeRequest priceChangeRequest = new AdvancedCommerceSubscriptionPriceChangeRequest(
+        AdvancedCommerceSubscriptionPriceChangeRequestV1 priceChangeRequest = new AdvancedCommerceSubscriptionPriceChangeRequestV1(
                 new AdvancedCommerceRequestInfo(UUID.fromString("7c80bb86-f892-4b21-a919-1357811d6c4f")),
-                List.of(new AdvancedCommerceSubscriptionPriceChangeItem("AD_FREE_1M", 12990L)
+                List.of(new AdvancedCommerceSubscriptionPriceChangeItemV1("AD_FREE_1M").price(12990L)
                         .dependentSKUs(List.of("ADVANCED_FEATURES_1M"))))
                 .currency("USD")
                 .storefront("USA");
 
-        AdvancedCommerceSubscriptionPriceChangeResponse response = client.changeSubscriptionPrice("4124214", priceChangeRequest);
+        AdvancedCommerceSubscriptionPriceChangeResponse response = client.changeSubscriptionPriceV1("4124214", priceChangeRequest);
 
         Assertions.assertNotNull(response);
         Assertions.assertEquals("signed_renewal_info", response.getSignedRenewalInfo());
@@ -1500,7 +1520,7 @@ public class AppStoreServerAPIClientTest {
     }
 
     @Test
-    public void testRequestTransactionRefund() throws IOException, APIException {
+    public void testRequestTransactionRefundV1() throws IOException, APIException {
         AppStoreServerAPIClient client = getClientWithBody("models/advancedCommerceRequestRefundResponse.json", request -> {
             Assertions.assertEquals("POST", request.method());
             Assertions.assertEquals("/advancedCommerce/v1/transaction/requestRefund/4124214", request.url().encodedPath());
@@ -1530,21 +1550,21 @@ public class AppStoreServerAPIClientTest {
             Assertions.assertTrue((Boolean) item.get("revoke"));
         });
 
-        AdvancedCommerceRequestRefundRequest requestRefundRequest = new AdvancedCommerceRequestRefundRequest(
+        AdvancedCommerceRequestRefundRequestV1 requestRefundRequest = new AdvancedCommerceRequestRefundRequestV1(
                 new AdvancedCommerceRequestInfo(UUID.fromString("932c6903-0ab8-4469-9f21-015f6fab013c")),
                 List.of(new AdvancedCommerceRequestRefundItem("AD_FREE_1M", AdvancedCommerceRefundReason.UNSATISFIED_WITH_PURCHASE, AdvancedCommerceRefundType.FULL, true)),
                 true)
                 .currency("USD")
                 .storefront("USA");
 
-        AdvancedCommerceRequestRefundResponse response = client.requestTransactionRefund("4124214", requestRefundRequest);
+        AdvancedCommerceRequestRefundResponse response = client.requestTransactionRefundV1("4124214", requestRefundRequest);
 
         Assertions.assertNotNull(response);
         Assertions.assertEquals("signed_transaction_info_value", response.getSignedTransactionInfo());
     }
 
     @Test
-    public void testChangeSubscriptionMetadata() throws IOException, APIException {
+    public void testChangeSubscriptionMetadataV1() throws IOException, APIException {
         AppStoreServerAPIClient client = getClientWithBody("models/advancedCommerceSubscriptionChangeMetadataResponse.json", request -> {
             Assertions.assertEquals("POST", request.method());
             Assertions.assertEquals("/advancedCommerce/v1/subscription/changeMetadata/4124214", request.url().encodedPath());
@@ -1576,17 +1596,17 @@ public class AppStoreServerAPIClientTest {
             Assertions.assertEquals("AD_FREE_1M_V2", item.get("SKU"));
         });
 
-        AdvancedCommerceSubscriptionChangeMetadataRequest changeMetadataRequest = new AdvancedCommerceSubscriptionChangeMetadataRequest(
+        AdvancedCommerceSubscriptionChangeMetadataRequestV1 changeMetadataRequest = new AdvancedCommerceSubscriptionChangeMetadataRequestV1(
                 new AdvancedCommerceRequestInfo(UUID.fromString("932c6903-0ab8-4469-9f21-015f6fab013c")))
                 .descriptors(new AdvancedCommerceSubscriptionChangeMetadataDescriptors(AdvancedCommerceEffective.NEXT_BILL_CYCLE)
                         .description("Remove ads and unlock advanced features.")
                         .displayName("Ad-free package"))
-                .items(List.of(new AdvancedCommerceSubscriptionChangeMetadataItem("AD_FREE_1M", AdvancedCommerceEffective.NEXT_BILL_CYCLE)
+                .items(List.of(new AdvancedCommerceSubscriptionChangeMetadataItemV1("AD_FREE_1M", AdvancedCommerceEffective.NEXT_BILL_CYCLE)
                         .sku("AD_FREE_1M_V2")))
                 .storefront("USA")
                 .taxCode("C003-00-1");
 
-        AdvancedCommerceSubscriptionChangeMetadataResponse response = client.changeSubscriptionMetadata("4124214", changeMetadataRequest);
+        AdvancedCommerceSubscriptionChangeMetadataResponse response = client.changeSubscriptionMetadataV1("4124214", changeMetadataRequest);
 
         Assertions.assertNotNull(response);
         Assertions.assertEquals("signed_renewal_info", response.getSignedRenewalInfo());
@@ -1594,7 +1614,7 @@ public class AppStoreServerAPIClientTest {
     }
 
     @Test
-    public void testMigrateSubscriptionToAdvancedCommerceAPI() throws IOException, APIException {
+    public void testMigrateSubscriptionToAdvancedCommerceAPIV1() throws IOException, APIException {
         AppStoreServerAPIClient client = getClientWithBody("models/advancedCommerceSubscriptionMigrateResponse.json", request -> {
             Assertions.assertEquals("POST", request.method());
             Assertions.assertEquals("/advancedCommerce/v1/subscription/migrate/4124214", request.url().encodedPath());
@@ -1626,19 +1646,304 @@ public class AppStoreServerAPIClientTest {
             Assertions.assertEquals("Ad-free monthly plan", item.get("displayName"));
         });
 
-        AdvancedCommerceSubscriptionMigrateRequest migrateRequest = new AdvancedCommerceSubscriptionMigrateRequest(
+        AdvancedCommerceSubscriptionMigrateRequestV1 migrateRequest = new AdvancedCommerceSubscriptionMigrateRequestV1(
                 new AdvancedCommerceRequestInfo(UUID.fromString("932c6903-0ab8-4469-9f21-015f6fab013c")),
                 new AdvancedCommerceSubscriptionMigrateDescriptors("Remove ads and unlock advanced features.", "Ad-free package"),
-                List.of(new AdvancedCommerceSubscriptionMigrateItem("AD_FREE_1M", "Remove ads for the service.", "Ad-free monthly plan")),
+                List.of(new AdvancedCommerceSubscriptionMigrateItemV1("AD_FREE_1M", "Remove ads for the service.", "Ad-free monthly plan")),
                 "com.example.base",
                 "C003-00-1")
                 .storefront("USA");
 
-        AdvancedCommerceSubscriptionMigrateResponse response = client.migrateSubscriptionToAdvancedCommerceAPI("4124214", migrateRequest);
+        AdvancedCommerceSubscriptionMigrateResponse response = client.migrateSubscriptionToAdvancedCommerceAPIV1("4124214", migrateRequest);
 
         Assertions.assertNotNull(response);
         Assertions.assertEquals("signed_renewal_info_value", response.getSignedRenewalInfo());
         Assertions.assertEquals("signed_transaction_info_value", response.getSignedTransactionInfo());
+    }
+
+    @Test
+    public void testChangeSubscriptionPrice() throws IOException, APIException {
+        AppStoreServerAPIClient client = getClientWithBody("models/advancedCommerceTransactionsResponse.json", request -> {
+            Assertions.assertEquals("POST", request.method());
+            Assertions.assertEquals("/advancedCommerce/v2/subscription/changePrice/4124214", request.url().encodedPath());
+            RequestBody body = request.body();
+            Assertions.assertNotNull(body);
+            Assertions.assertEquals(expectedMediaType, body.contentType());
+            Buffer buffer = new Buffer();
+            try {
+                body.writeTo(buffer);
+            } catch (IOException e) {
+                throw new RuntimeException(e);
+            }
+            Map<String, Object> root;
+            try {
+                root = new ObjectMapper().readValue(buffer.readUtf8(), Map.class);
+            } catch (JsonProcessingException e) {
+                throw new RuntimeException(e);
+            }
+            Assertions.assertEquals("7c80bb86-f892-4b21-a919-1357811d6c4f", ((Map<?, ?>) root.get("requestInfo")).get("requestReferenceId"));
+            Assertions.assertEquals("USD", root.get("currency"));
+            Assertions.assertEquals("USA", root.get("storefront"));
+            List<?> items = (List<?>) root.get("items");
+            Assertions.assertEquals(1, items.size());
+            Map<?, ?> item = (Map<?, ?>) items.get(0);
+            Assertions.assertEquals("TEAM_1M", item.get("SKU"));
+            Assertions.assertFalse(item.containsKey("price"));
+            List<?> tiers = (List<?>) item.get("seatPriceTiers");
+            Assertions.assertEquals(2, tiers.size());
+            Assertions.assertEquals(5, ((Number) ((Map<?, ?>) tiers.get(0)).get("maximumSeatQuantity")).intValue());
+            Assertions.assertEquals(9990, ((Number) ((Map<?, ?>) tiers.get(0)).get("price")).intValue());
+            Assertions.assertFalse(((Map<?, ?>) tiers.get(1)).containsKey("maximumSeatQuantity"));
+            Assertions.assertEquals(7990, ((Number) ((Map<?, ?>) tiers.get(1)).get("price")).intValue());
+        });
+
+        AdvancedCommerceSubscriptionPriceChangeRequest priceChangeRequest = new AdvancedCommerceSubscriptionPriceChangeRequest(
+                new AdvancedCommerceRequestInfo(UUID.fromString("7c80bb86-f892-4b21-a919-1357811d6c4f")),
+                List.of(new AdvancedCommerceSubscriptionPriceChangeItem("TEAM_1M")
+                        .seatPriceTiers(List.of(
+                                new AdvancedCommerceSeatPriceTier(9990L).maximumSeatQuantity(5),
+                                new AdvancedCommerceSeatPriceTier(7990L)))))
+                .currency("USD")
+                .storefront("USA");
+
+        AdvancedCommerceTransactionsResponse response = client.changeSubscriptionPrice("4124214", priceChangeRequest);
+
+        Assertions.assertNotNull(response);
+        Assertions.assertEquals("signed_renewal_info", response.getSignedRenewalInfo());
+        Assertions.assertEquals("signed_transaction_info", response.getSignedTransactionInfo());
+        Assertions.assertEquals(2, response.getTransactions().size());
+        Assertions.assertEquals("signed_renewal_info_1", response.getTransactions().get(0).getSignedRenewalInfo());
+        Assertions.assertEquals("signed_transaction_info_1", response.getTransactions().get(0).getSignedTransactionInfo());
+        Assertions.assertNull(response.getTransactions().get(1).getSignedRenewalInfo());
+        Assertions.assertEquals("signed_transaction_info_2", response.getTransactions().get(1).getSignedTransactionInfo());
+    }
+
+    @Test
+    public void testRequestTransactionRefund() throws IOException, APIException {
+        AppStoreServerAPIClient client = getClientWithBody("models/advancedCommerceTransactionsResponse.json", request -> {
+            Assertions.assertEquals("POST", request.method());
+            Assertions.assertEquals("/advancedCommerce/v2/transaction/requestRefund/4124214", request.url().encodedPath());
+            RequestBody body = request.body();
+            Assertions.assertNotNull(body);
+            Assertions.assertEquals(expectedMediaType, body.contentType());
+            Buffer buffer = new Buffer();
+            try {
+                body.writeTo(buffer);
+            } catch (IOException e) {
+                throw new RuntimeException(e);
+            }
+            Map<String, Object> root;
+            try {
+                root = new ObjectMapper().readValue(buffer.readUtf8(), Map.class);
+            } catch (JsonProcessingException e) {
+                throw new RuntimeException(e);
+            }
+            Assertions.assertEquals("932c6903-0ab8-4469-9f21-015f6fab013c", ((Map<?, ?>) root.get("requestInfo")).get("requestReferenceId"));
+            Assertions.assertEquals("USD", root.get("currency"));
+            Assertions.assertEquals("USA", root.get("storefront"));
+            Assertions.assertTrue((Boolean) root.get("refundRiskingPreference"));
+            Assertions.assertFalse(root.containsKey("items"));
+            Map<?, ?> refundItem = (Map<?, ?>) root.get("refundItem");
+            Assertions.assertEquals("AD_FREE_1M", refundItem.get("SKU"));
+            Assertions.assertEquals("UNSATISFIED_WITH_PURCHASE", refundItem.get("refundReason"));
+            Assertions.assertEquals("CUSTOM", refundItem.get("refundType"));
+            Assertions.assertFalse((Boolean) refundItem.get("revoke"));
+            Assertions.assertEquals(500, ((Number) refundItem.get("refundAmount")).intValue());
+        });
+
+        AdvancedCommerceRequestRefundRequest requestRefundRequest = new AdvancedCommerceRequestRefundRequest(
+                new AdvancedCommerceRequestInfo(UUID.fromString("932c6903-0ab8-4469-9f21-015f6fab013c")),
+                new AdvancedCommerceRefundItem("AD_FREE_1M", AdvancedCommerceRefundReason.UNSATISFIED_WITH_PURCHASE, AdvancedCommerceRefundType.CUSTOM, false)
+                        .refundAmount(500L))
+                .currency("USD")
+                .refundRiskingPreference(true)
+                .storefront("USA");
+
+        AdvancedCommerceTransactionsResponse response = client.requestTransactionRefund("4124214", requestRefundRequest);
+
+        Assertions.assertNotNull(response);
+        Assertions.assertEquals("signed_renewal_info", response.getSignedRenewalInfo());
+        Assertions.assertEquals("signed_transaction_info", response.getSignedTransactionInfo());
+        Assertions.assertEquals(2, response.getTransactions().size());
+        Assertions.assertEquals("signed_renewal_info_1", response.getTransactions().get(0).getSignedRenewalInfo());
+        Assertions.assertEquals("signed_transaction_info_1", response.getTransactions().get(0).getSignedTransactionInfo());
+        Assertions.assertNull(response.getTransactions().get(1).getSignedRenewalInfo());
+        Assertions.assertEquals("signed_transaction_info_2", response.getTransactions().get(1).getSignedTransactionInfo());
+    }
+
+    @Test
+    public void testChangeSubscriptionMetadata() throws IOException, APIException {
+        AppStoreServerAPIClient client = getClientWithBody("models/advancedCommerceTransactionsResponse.json", request -> {
+            Assertions.assertEquals("POST", request.method());
+            Assertions.assertEquals("/advancedCommerce/v2/subscription/changeMetadata/4124214", request.url().encodedPath());
+            RequestBody body = request.body();
+            Assertions.assertNotNull(body);
+            Assertions.assertEquals(expectedMediaType, body.contentType());
+            Buffer buffer = new Buffer();
+            try {
+                body.writeTo(buffer);
+            } catch (IOException e) {
+                throw new RuntimeException(e);
+            }
+            Map<String, Object> root;
+            try {
+                root = new ObjectMapper().readValue(buffer.readUtf8(), Map.class);
+            } catch (JsonProcessingException e) {
+                throw new RuntimeException(e);
+            }
+            Assertions.assertEquals("932c6903-0ab8-4469-9f21-015f6fab013c", ((Map<?, ?>) root.get("requestInfo")).get("requestReferenceId"));
+            Assertions.assertEquals("USA", root.get("storefront"));
+            Assertions.assertEquals("NEXT_BILL_CYCLE", root.get("effective"));
+            Assertions.assertEquals("Ad-free package", root.get("displayName"));
+            Assertions.assertFalse(root.containsKey("descriptors"));
+            Assertions.assertFalse(root.containsKey("taxCode"));
+            Map<?, ?> item = (Map<?, ?>) ((List<?>) root.get("items")).get(0);
+            Assertions.assertEquals("BUNDLE_1M", item.get("currentSKU"));
+            Assertions.assertEquals("BUNDLE_1M_V2", item.get("SKU"));
+            Assertions.assertEquals("Bundle", item.get("displayName"));
+            Assertions.assertEquals("News and sports.", item.get("description"));
+            Assertions.assertEquals("C003-00-1", item.get("taxCode"));
+            Assertions.assertFalse(item.containsKey("effective"));
+            Map<?, ?> bundleItem = (Map<?, ?>) ((List<?>) item.get("bundleItems")).get(0);
+            Assertions.assertEquals("NEWS_1M", bundleItem.get("currentSKU"));
+            Assertions.assertEquals("NEWS_1M_V2", bundleItem.get("SKU"));
+            Assertions.assertEquals("News", bundleItem.get("displayName"));
+            Assertions.assertEquals("Daily news coverage.", bundleItem.get("description"));
+            Map<?, ?> partner = (Map<?, ?>) ((List<?>) item.get("partners")).get(0);
+            Assertions.assertEquals("partner-1", partner.get("id"));
+            Assertions.assertEquals("Example Partner", partner.get("name"));
+        });
+
+        AdvancedCommerceSubscriptionChangeMetadataRequest changeMetadataRequest = new AdvancedCommerceSubscriptionChangeMetadataRequest(
+                new AdvancedCommerceRequestInfo(UUID.fromString("932c6903-0ab8-4469-9f21-015f6fab013c")),
+                AdvancedCommerceEffective.NEXT_BILL_CYCLE)
+                .displayName("Ad-free package")
+                .items(List.of(new AdvancedCommerceSubscriptionChangeMetadataItem("BUNDLE_1M")
+                        .sku("BUNDLE_1M_V2")
+                        .displayName("Bundle")
+                        .description("News and sports.")
+                        .taxCode("C003-00-1")
+                        .bundleItems(List.of(new AdvancedCommerceChangeMetadataBundleItem("NEWS_1M")
+                                .sku("NEWS_1M_V2")
+                                .displayName("News")
+                                .description("Daily news coverage.")))
+                        .partners(List.of(new AdvancedCommercePartner("partner-1", "Example Partner")))))
+                .storefront("USA");
+
+        AdvancedCommerceTransactionsResponse response = client.changeSubscriptionMetadata("4124214", changeMetadataRequest);
+
+        Assertions.assertNotNull(response);
+        Assertions.assertEquals("signed_renewal_info", response.getSignedRenewalInfo());
+        Assertions.assertEquals("signed_transaction_info", response.getSignedTransactionInfo());
+        Assertions.assertEquals(2, response.getTransactions().size());
+        Assertions.assertEquals("signed_renewal_info_1", response.getTransactions().get(0).getSignedRenewalInfo());
+        Assertions.assertEquals("signed_transaction_info_1", response.getTransactions().get(0).getSignedTransactionInfo());
+        Assertions.assertNull(response.getTransactions().get(1).getSignedRenewalInfo());
+        Assertions.assertEquals("signed_transaction_info_2", response.getTransactions().get(1).getSignedTransactionInfo());
+    }
+
+    @Test
+    public void testMigrateSubscriptionToAdvancedCommerceAPI() throws IOException, APIException {
+        AppStoreServerAPIClient client = getClientWithBody("models/advancedCommerceTransactionsResponse.json", request -> {
+            Assertions.assertEquals("POST", request.method());
+            Assertions.assertEquals("/advancedCommerce/v2/subscription/migrate/4124214", request.url().encodedPath());
+            RequestBody body = request.body();
+            Assertions.assertNotNull(body);
+            Assertions.assertEquals(expectedMediaType, body.contentType());
+            Buffer buffer = new Buffer();
+            try {
+                body.writeTo(buffer);
+            } catch (IOException e) {
+                throw new RuntimeException(e);
+            }
+            Map<String, Object> root;
+            try {
+                root = new ObjectMapper().readValue(buffer.readUtf8(), Map.class);
+            } catch (JsonProcessingException e) {
+                throw new RuntimeException(e);
+            }
+            Assertions.assertEquals("932c6903-0ab8-4469-9f21-015f6fab013c", ((Map<?, ?>) root.get("requestInfo")).get("requestReferenceId"));
+            Assertions.assertEquals("com.example.base", root.get("targetProductId"));
+            Assertions.assertEquals("C003-00-1", root.get("taxCode"));
+            Assertions.assertEquals("USA", root.get("storefront"));
+            Assertions.assertEquals("Ad-free package", root.get("displayName"));
+            Assertions.assertEquals("Remove ads and unlock advanced features.", root.get("description"));
+            Assertions.assertFalse(root.containsKey("descriptors"));
+            Map<?, ?> item = (Map<?, ?>) ((List<?>) root.get("items")).get(0);
+            Assertions.assertEquals("BUNDLE_1M", item.get("SKU"));
+            Assertions.assertEquals("News and sports.", item.get("description"));
+            Assertions.assertEquals("Bundle", item.get("displayName"));
+            List<?> bundleItems = (List<?>) item.get("bundleItems");
+            Assertions.assertEquals(2, bundleItems.size());
+            Map<?, ?> bundleItem = (Map<?, ?>) bundleItems.get(0);
+            Assertions.assertEquals("NEWS_1M", bundleItem.get("SKU"));
+            Assertions.assertEquals("News", bundleItem.get("displayName"));
+            Assertions.assertEquals("Daily news coverage.", bundleItem.get("description"));
+            Assertions.assertEquals(4990, ((Number) bundleItem.get("price")).intValue());
+            Assertions.assertEquals("C003-00-1", bundleItem.get("taxCode"));
+            Assertions.assertEquals(1234567890L, ((Number) bundleItem.get("appAppleId")).longValue());
+            Assertions.assertEquals("com.example.news", bundleItem.get("appleProductId"));
+            Map<?, ?> renewalItem = (Map<?, ?>) ((List<?>) root.get("renewalItems")).get(0);
+            Assertions.assertEquals("AD_FREE_1M", renewalItem.get("SKU"));
+        });
+
+        AdvancedCommerceSubscriptionMigrateRequest migrateRequest = new AdvancedCommerceSubscriptionMigrateRequest(
+                new AdvancedCommerceRequestInfo(UUID.fromString("932c6903-0ab8-4469-9f21-015f6fab013c")),
+                List.of(new AdvancedCommerceSubscriptionMigrateItem("BUNDLE_1M", "News and sports.", "Bundle")
+                        .bundleItems(List.of(
+                                new AdvancedCommerceMigrateBundleItem("NEWS_1M", "Daily news coverage.", "News", 4990L)
+                                        .taxCode("C003-00-1")
+                                        .appAppleId(1234567890L)
+                                        .appleProductId("com.example.news"),
+                                new AdvancedCommerceMigrateBundleItem("SPORTS_1M", "Live sports coverage.", "Sports", 5990L)))),
+                "com.example.base",
+                "C003-00-1")
+                .displayName("Ad-free package")
+                .description("Remove ads and unlock advanced features.")
+                .renewalItems(List.of(new AdvancedCommerceSubscriptionMigrateItem("AD_FREE_1M", "Remove ads for the service.", "Ad-free monthly plan")))
+                .storefront("USA");
+
+        AdvancedCommerceTransactionsResponse response = client.migrateSubscriptionToAdvancedCommerceAPI("4124214", migrateRequest);
+
+        Assertions.assertNotNull(response);
+        Assertions.assertEquals("signed_renewal_info", response.getSignedRenewalInfo());
+        Assertions.assertEquals("signed_transaction_info", response.getSignedTransactionInfo());
+        Assertions.assertEquals(2, response.getTransactions().size());
+        Assertions.assertEquals("signed_renewal_info_1", response.getTransactions().get(0).getSignedRenewalInfo());
+        Assertions.assertEquals("signed_transaction_info_1", response.getTransactions().get(0).getSignedTransactionInfo());
+        Assertions.assertNull(response.getTransactions().get(1).getSignedRenewalInfo());
+        Assertions.assertEquals("signed_transaction_info_2", response.getTransactions().get(1).getSignedTransactionInfo());
+    }
+
+    @Test
+    public void testGetBundleItemsDetails() throws IOException, APIException {
+        AppStoreServerAPIClient client = getClientWithBody("models/advancedCommerceBundleItemsDetailsResponse.json", request -> {
+            Assertions.assertEquals("GET", request.method());
+            Assertions.assertEquals("/advancedCommerce/v2/bundleItems/details/4124214", request.url().encodedPath());
+            Assertions.assertNull(request.body());
+        });
+
+        AdvancedCommerceBundleItemsDetailsResponse response = client.getBundleItemsDetails("4124214");
+
+        Assertions.assertNotNull(response);
+        Assertions.assertEquals(1, response.getItems().size());
+        AdvancedCommerceBundleItemsDetailsItem item = response.getItems().get(0);
+        Assertions.assertEquals("BUNDLE_1M", item.getSku());
+        Assertions.assertTrue(item.getIsUnbundleable());
+        Assertions.assertEquals(2, item.getBundleItems().size());
+        AdvancedCommerceBundleItemsDetailsBundleItem news = item.getBundleItems().get(0);
+        Assertions.assertEquals("NEWS_1M", news.getSku());
+        Assertions.assertEquals("News", news.getDisplayName());
+        Assertions.assertEquals("Daily news coverage.", news.getDescription());
+        Assertions.assertEquals(4990L, news.getPrice());
+        Assertions.assertEquals("C003-00-1", news.getTaxCode());
+        Assertions.assertEquals(1234567890L, news.getAppAppleId());
+        Assertions.assertEquals("com.example.news", news.getAppleProductId());
+        AdvancedCommerceBundleItemsDetailsBundleItem sports = item.getBundleItems().get(1);
+        Assertions.assertEquals("SPORTS_1M", sports.getSku());
+        Assertions.assertEquals(5990L, sports.getPrice());
+        Assertions.assertNull(sports.getAppAppleId());
+        Assertions.assertNull(sports.getAppleProductId());
     }
 
     @Test
@@ -2041,6 +2346,130 @@ public class AppStoreServerAPIClientTest {
             Assertions.assertNull(request.url().fragment());
         });
         groupMembersClient.getGroupMembers("../9000#fragment", null, null);
+    }
+
+    @Test
+    public void testGetSeatInfo() throws APIException, IOException {
+        AppStoreServerAPIClient client = getClientWithBody("models/getSeatInfoResponse.json", request -> {
+            Assertions.assertEquals("GET", request.method());
+            Assertions.assertEquals("/groups/v1/transactions/1234/seats", request.url().encodedPath());
+            Assertions.assertEquals(0, request.url().querySize());
+            Assertions.assertNull(request.body());
+        });
+
+        GetSeatInfoResponse getSeatInfoResponse = client.getSeatInfo("1234");
+
+        Assertions.assertNotNull(getSeatInfoResponse);
+        Assertions.assertEquals(6, getSeatInfoResponse.getTotalSeatCount());
+        Assertions.assertEquals(2, getSeatInfoResponse.getAvailableSeatCount());
+        Assertions.assertEquals(List.of(UUID.fromString("8b2c4c4b-3a6f-4e1b-9d8e-6f0a1b2c3d4e"), UUID.fromString("1f0e2d3c-4b5a-4968-8776-655443322110")), getSeatInfoResponse.getAssignedSeatClaimIds());
+    }
+
+    @Test
+    public void testClaimSeat() throws APIException, IOException {
+        AppStoreServerAPIClient client = getClientWithBody("models/claimSeatResponse.json", request -> {
+            Assertions.assertEquals("POST", request.method());
+            Assertions.assertEquals("/groups/v1/transactions/1234/seats", request.url().encodedPath());
+            RequestBody body = request.body();
+            Assertions.assertNotNull(body);
+            Assertions.assertEquals(expectedMediaType, body.contentType());
+            Buffer buffer = new Buffer();
+            try {
+                body.writeTo(buffer);
+            } catch (IOException e) {
+                throw new RuntimeException(e);
+            }
+            Map<String, Object> root;
+            try {
+                root = new ObjectMapper().readValue(buffer.readUtf8(), Map.class);
+            } catch (JsonProcessingException e) {
+                throw new RuntimeException(e);
+            }
+            Assertions.assertEquals(Map.of("requestIdentifier", "claim-1", "appTransactionId", "71134"), root);
+        });
+
+        ClaimSeatResponse claimSeatResponse = client.claimSeat("1234", new ClaimSeatRequest("claim-1").appTransactionId("71134"));
+
+        Assertions.assertNotNull(claimSeatResponse);
+        Assertions.assertEquals(UUID.fromString("8b2c4c4b-3a6f-4e1b-9d8e-6f0a1b2c3d4e"), claimSeatResponse.getSeatClaimId());
+    }
+
+    @Test
+    public void testClaimSeatNoAvailableSeatsError() throws IOException {
+        String body = TestingUtility.readFile("models/noAvailableSeatsError.json");
+        AppStoreServerAPIClient client = getAppStoreServerAPIClient(body, request -> {}, 400);
+        try {
+            client.claimSeat("1234", new ClaimSeatRequest("claim-1"));
+        } catch (APIException e) {
+            Assertions.assertEquals(400, e.getHttpStatusCode());
+            Assertions.assertEquals(APIError.NO_AVAILABLE_SEATS, e.getApiError());
+            Assertions.assertEquals(4000251L, e.getRawApiError());
+            Assertions.assertEquals("Invalid request. No available seats to claim on this subscription.", e.getApiErrorMessage());
+            return;
+        }
+        Assertions.fail();
+    }
+
+    @Test
+    public void testUnclaimSeat() throws APIException, IOException {
+        AppStoreServerAPIClient client = getAppStoreServerAPIClient("", request -> {
+            Assertions.assertEquals("DELETE", request.method());
+            Assertions.assertEquals("/groups/v1/transactions/1234/seats/8b2c4c4b-3a6f-4e1b-9d8e-6f0a1b2c3d4e", request.url().encodedPath());
+            Assertions.assertNull(request.body());
+        });
+
+        client.unclaimSeat("1234", UUID.fromString("8b2c4c4b-3a6f-4e1b-9d8e-6f0a1b2c3d4e"));
+    }
+
+    @Test
+    public void testUnclaimSeatSeatClaimIdNotFoundError() throws IOException {
+        String body = TestingUtility.readFile("models/seatClaimIdNotFoundError.json");
+        AppStoreServerAPIClient client = getAppStoreServerAPIClient(body, request -> {}, 404);
+        try {
+            client.unclaimSeat("1234", UUID.fromString("8b2c4c4b-3a6f-4e1b-9d8e-6f0a1b2c3d4e"));
+        } catch (APIException e) {
+            Assertions.assertEquals(404, e.getHttpStatusCode());
+            Assertions.assertEquals(APIError.SEAT_CLAIM_ID_NOT_FOUND, e.getApiError());
+            Assertions.assertEquals(4040025L, e.getRawApiError());
+            Assertions.assertEquals("Seat claim id not found.", e.getApiErrorMessage());
+            return;
+        }
+        Assertions.fail();
+    }
+
+    @Test
+    public void testAssociateSeat() throws APIException, IOException {
+        AppStoreServerAPIClient client = getAppStoreServerAPIClient("", request -> {
+            Assertions.assertEquals("POST", request.method());
+            Assertions.assertEquals("/groups/v1/transactions/1234/seats/8b2c4c4b-3a6f-4e1b-9d8e-6f0a1b2c3d4e/associate", request.url().encodedPath());
+            RequestBody body = request.body();
+            Assertions.assertNotNull(body);
+            Assertions.assertEquals(expectedMediaType, body.contentType());
+            Buffer buffer = new Buffer();
+            try {
+                body.writeTo(buffer);
+            } catch (IOException e) {
+                throw new RuntimeException(e);
+            }
+            Map<String, Object> root;
+            try {
+                root = new ObjectMapper().readValue(buffer.readUtf8(), Map.class);
+            } catch (JsonProcessingException e) {
+                throw new RuntimeException(e);
+            }
+            Assertions.assertEquals(Map.of("appTransactionId", "71134"), root);
+        });
+
+        client.associateSeat("1234", UUID.fromString("8b2c4c4b-3a6f-4e1b-9d8e-6f0a1b2c3d4e"), new AssociateSeatRequest("71134"));
+    }
+
+    @Test
+    public void testSeatPathParametersArePercentEncoded() throws IOException, APIException {
+        AppStoreServerAPIClient client = getClientWithBody("models/getSeatInfoResponse.json", request -> {
+            Assertions.assertEquals("/groups/v1/transactions/..%2F1234%3Ffoo%3Dbar/seats", request.url().encodedPath());
+            Assertions.assertNull(request.url().query());
+        });
+        client.getSeatInfo("../1234?foo=bar");
     }
 
    public AppStoreServerAPIClient getClientWithBody(String path, Consumer<Request> requestVerifier) throws IOException {

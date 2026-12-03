@@ -31,7 +31,7 @@ public class AdvancedCommercePriceIncreaseInfo {
     }
 
     public AdvancedCommercePriceIncreaseInfo dependentSKUs(List<String> dependentSKUs) {
-        this.dependentSKUs = dependentSKUs;
+        this.dependentSKUs = dependentSKUs != null ? new ArrayList<>(dependentSKUs) : null;
         return this;
     }
 
@@ -53,7 +53,7 @@ public class AdvancedCommercePriceIncreaseInfo {
     }
 
     public void setDependentSKUs(List<String> dependentSKUs) {
-        this.dependentSKUs = dependentSKUs;
+        this.dependentSKUs = dependentSKUs != null ? new ArrayList<>(dependentSKUs) : null;
     }
 
     public AdvancedCommercePriceIncreaseInfo price(Long price) {
