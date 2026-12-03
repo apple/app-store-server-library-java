@@ -82,4 +82,18 @@ public class JWSRenewalInfoDecodedPayloadTest {
         Assertions.assertEquals(RenewalBillingPlanType.MONTHLY, renewalInfo.getRenewalBillingPlanType());
         Assertions.assertEquals("MONTHLY", renewalInfo.getRawRenewalBillingPlanType());
     }
+
+    @Test
+    public void testRenewalInfoDecodingWithRetentionOffer() throws IOException, NoSuchAlgorithmException, VerificationException {
+        String signedPayload = SignedDataCreator.createSignedDataFromJson("models/signedRenewalInfoRetentionOffer.json");
+
+        JWSRenewalInfoDecodedPayload renewalInfo = TestingUtility.getSignedPayloadVerifier().verifyAndDecodeRenewalInfo(signedPayload);
+
+        Assertions.assertEquals(OfferType.RETENTION_OFFER, renewalInfo.getOfferType());
+        Assertions.assertEquals(5, renewalInfo.getRawOfferType());
+        Assertions.assertEquals("retention_offer", renewalInfo.getOfferIdentifier());
+        Assertions.assertEquals(OfferDiscountType.FREE_TRIAL, renewalInfo.getOfferDiscountType());
+        Assertions.assertEquals("P1M", renewalInfo.getOfferPeriod());
+    }
+
 }

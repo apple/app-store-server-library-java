@@ -1,0 +1,15 @@
+{
+  "transactionId": "23456",
+  "originalTransactionId": "12345",
+  "bundleId": "com.example",
+  "productId": "com.example.product",
+  "type": "Auto-Renewable Subscription",
+  "environment": "LocalTesting",
+  "signedDate": 1698148900000,
+  "offerType": 5,
+  "offerIdentifier": "retention_offer",
+  "offerDiscountType": "FREE_TRIAL",
+  "offerPeriod": "P1M",
+  "price": 0,
+  "currency": "USD"
+}

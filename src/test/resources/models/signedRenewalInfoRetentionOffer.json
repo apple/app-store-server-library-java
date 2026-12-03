@@ -1,0 +1,12 @@
+{
+  "originalTransactionId": "12345",
+  "productId": "com.example.product",
+  "autoRenewProductId": "com.example.product",
+  "autoRenewStatus": 1,
+  "environment": "LocalTesting",
+  "signedDate": 1698148900000,
+  "offerType": 5,
+  "offerIdentifier": "retention_offer",
+  "offerDiscountType": "FREE_TRIAL",
+  "offerPeriod": "P1M"
+}

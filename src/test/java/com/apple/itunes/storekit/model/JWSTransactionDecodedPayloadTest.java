@@ -161,4 +161,18 @@ public class JWSTransactionDecodedPayloadTest {
         Assertions.assertNull(transaction.getRevocationPercentage());
         Assertions.assertNull(transaction.getUnknownFields());
     }
+
+    @Test
+    public void testTransactionDecodingWithRetentionOffer() throws IOException, NoSuchAlgorithmException, VerificationException {
+        String signedPayload = SignedDataCreator.createSignedDataFromJson("models/signedTransactionRetentionOffer.json");
+
+        JWSTransactionDecodedPayload transaction = TestingUtility.getSignedPayloadVerifier().verifyAndDecodeTransaction(signedPayload);
+
+        Assertions.assertEquals(OfferType.RETENTION_OFFER, transaction.getOfferType());
+        Assertions.assertEquals(5, transaction.getRawOfferType());
+        Assertions.assertEquals("retention_offer", transaction.getOfferIdentifier());
+        Assertions.assertEquals(OfferDiscountType.FREE_TRIAL, transaction.getOfferDiscountType());
+        Assertions.assertEquals("P1M", transaction.getOfferPeriod());
+    }
+
 }
