@@ -5,6 +5,8 @@ package com.apple.itunes.storekit.model;
 import com.fasterxml.jackson.annotation.JsonCreator;
 import com.fasterxml.jackson.annotation.JsonProperty;
 
+import java.util.ArrayList;
+import java.util.List;
 import java.util.Map;
 import java.util.Objects;
 
@@ -14,6 +16,11 @@ import java.util.Objects;
  * @see <a href="https://developer.apple.com/documentation/advancedcommerceapi/subscriptioncancelresponse">SubscriptionCancelResponse</a>
  **/
 public class AdvancedCommerceSubscriptionCancelResponse extends AbstractAdvancedCommerceResponse {
+    private static final String SERIALIZED_NAME_TRANSACTIONS = "transactions";
+
+    @JsonProperty(SERIALIZED_NAME_TRANSACTIONS)
+    private List<AdvancedCommerceBundleTransaction> transactions;
+
     protected AdvancedCommerceSubscriptionCancelResponse() {
         super();
     }
@@ -82,6 +89,32 @@ public class AdvancedCommerceSubscriptionCancelResponse extends AbstractAdvanced
         return super.getSignedTransactionInfo();
     }
 
+    public AdvancedCommerceSubscriptionCancelResponse transactions(List<AdvancedCommerceBundleTransaction> transactions) {
+        this.transactions = transactions != null ? new ArrayList<>(transactions) : null;
+        return this;
+    }
+
+    public AdvancedCommerceSubscriptionCancelResponse addTransaction(AdvancedCommerceBundleTransaction transaction) {
+        Objects.requireNonNull(transaction);
+        if (this.transactions == null) {
+            this.transactions = new ArrayList<>();
+        }
+        this.transactions.add(transaction);
+        return this;
+    }
+
+    /**
+     * @return transactions
+     * @see <a href="https://developer.apple.com/documentation/advancedcommerceapi/bundletransaction">BundleTransaction</a>
+     **/
+    public List<AdvancedCommerceBundleTransaction> getTransactions() {
+        return transactions;
+    }
+
+    public void setTransactions(List<AdvancedCommerceBundleTransaction> transactions) {
+        this.transactions = transactions != null ? new ArrayList<>(transactions) : null;
+    }
+
     @Override
     public boolean equals(Object o) {
         if (this == o) {
@@ -90,12 +123,16 @@ public class AdvancedCommerceSubscriptionCancelResponse extends AbstractAdvanced
         if (o == null || getClass() != o.getClass()) {
             return false;
         }
-        return super.equals(o);
+        if (!super.equals(o)) {
+            return false;
+        }
+        AdvancedCommerceSubscriptionCancelResponse advancedCommerceSubscriptionCancelResponse = (AdvancedCommerceSubscriptionCancelResponse) o;
+        return Objects.equals(this.transactions, advancedCommerceSubscriptionCancelResponse.transactions);
     }
 
     @Override
     public int hashCode() {
-        return super.hashCode();
+        return Objects.hash(super.hashCode(), transactions);
     }
 
     @Override
@@ -103,6 +140,7 @@ public class AdvancedCommerceSubscriptionCancelResponse extends AbstractAdvanced
         return "AdvancedCommerceSubscriptionCancelResponse{" +
                 "signedRenewalInfo='" + getSignedRenewalInfo() + '\'' +
                 ", signedTransactionInfo='" + getSignedTransactionInfo() + '\'' +
+                ", transactions=" + transactions +
                 ", unknownFields=" + getUnknownFields() +
                 '}';
     }

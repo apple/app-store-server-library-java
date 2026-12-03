@@ -23,11 +23,13 @@ public class JWSRenewalInfoDecodedPayload implements DecodedSignedData {
     private static final String SERIALIZED_NAME_AUTO_RENEW_PRODUCT_ID = "autoRenewProductId";
     private static final String SERIALIZED_NAME_AUTO_RENEW_STATUS = "autoRenewStatus";
     private static final String SERIALIZED_NAME_CURRENCY = "currency";
+    private static final String SERIALIZED_NAME_COMMITMENT_INFO = "commitmentInfo";
     private static final String SERIALIZED_NAME_ELIGIBLE_WIN_BACK_OFFER_IDS = "eligibleWinBackOfferIds";
     private static final String SERIALIZED_NAME_ENVIRONMENT = "environment";
     private static final String SERIALIZED_NAME_EXPIRATION_INTENT = "expirationIntent";
     private static final String SERIALIZED_NAME_GRACE_PERIOD_EXPIRES_DATE = "gracePeriodExpiresDate";
     private static final String SERIALIZED_NAME_IS_IN_BILLING_RETRY_PERIOD = "isInBillingRetryPeriod";
+    private static final String SERIALIZED_NAME_MULTI_SEAT_INFO = "multiSeatInfo";
     private static final String SERIALIZED_NAME_OFFER_DISCOUNT_TYPE = "offerDiscountType";
     private static final String SERIALIZED_NAME_OFFER_IDENTIFIER = "offerIdentifier";
     private static final String SERIALIZED_NAME_OFFER_PERIOD = "offerPeriod";
@@ -36,12 +38,12 @@ public class JWSRenewalInfoDecodedPayload implements DecodedSignedData {
     private static final String SERIALIZED_NAME_PRICE_INCREASE_STATUS = "priceIncreaseStatus";
     private static final String SERIALIZED_NAME_PRODUCT_ID = "productId";
     private static final String SERIALIZED_NAME_RECENT_SUBSCRIPTION_START_DATE = "recentSubscriptionStartDate";
+    private static final String SERIALIZED_NAME_RENEWAL_BILLING_PLAN_TYPE = "renewalBillingPlanType";
     private static final String SERIALIZED_NAME_RENEWAL_DATE = "renewalDate";
     private static final String SERIALIZED_NAME_RENEWAL_PRICE = "renewalPrice";
+    private static final String SERIALIZED_NAME_RENEWAL_QUANTITY = "renewalQuantity";
     private static final String SERIALIZED_NAME_SIGNED_DATE = "signedDate";
     private static final String SERIALIZED_NAME_ADVANCED_COMMERCE_INFO = "advancedCommerceInfo";
-    private static final String SERIALIZED_NAME_COMMITMENT_INFO = "commitmentInfo";
-    private static final String SERIALIZED_NAME_RENEWAL_BILLING_PLAN_TYPE = "renewalBillingPlanType";
 
     @JsonProperty(SERIALIZED_NAME_APP_ACCOUNT_TOKEN)
     private UUID appAccountToken;
@@ -53,6 +55,8 @@ public class JWSRenewalInfoDecodedPayload implements DecodedSignedData {
     private Integer autoRenewStatus;
     @JsonProperty(SERIALIZED_NAME_CURRENCY)
     private String currency;
+    @JsonProperty(SERIALIZED_NAME_COMMITMENT_INFO)
+    private RenewalCommitmentInfo commitmentInfo;
     @JsonProperty(SERIALIZED_NAME_ELIGIBLE_WIN_BACK_OFFER_IDS)
     private List<String> eligibleWinBackOfferIds;
     @JsonProperty(SERIALIZED_NAME_ENVIRONMENT)
@@ -64,6 +68,8 @@ public class JWSRenewalInfoDecodedPayload implements DecodedSignedData {
     private Long gracePeriodExpiresDate;
     @JsonProperty(SERIALIZED_NAME_IS_IN_BILLING_RETRY_PERIOD)
     private Boolean isInBillingRetryPeriod;
+    @JsonProperty(SERIALIZED_NAME_MULTI_SEAT_INFO)
+    private RenewalMultiSeatInfo multiSeatInfo;
     @JsonProperty(SERIALIZED_NAME_OFFER_DISCOUNT_TYPE)
     private String offerDiscountType;
     @JsonProperty(SERIALIZED_NAME_OFFER_IDENTIFIER)
@@ -81,20 +87,20 @@ public class JWSRenewalInfoDecodedPayload implements DecodedSignedData {
     @JsonProperty(SERIALIZED_NAME_RECENT_SUBSCRIPTION_START_DATE)
     @JsonDeserialize(using = XcodeCompatibleTimestampDeserializer.class)
     private Long recentSubscriptionStartDate;
+    @JsonProperty(SERIALIZED_NAME_RENEWAL_BILLING_PLAN_TYPE)
+    private String renewalBillingPlanType;
     @JsonProperty(SERIALIZED_NAME_RENEWAL_DATE)
     @JsonDeserialize(using = XcodeCompatibleTimestampDeserializer.class)
     private Long renewalDate;
     @JsonProperty(SERIALIZED_NAME_RENEWAL_PRICE)
     private Long renewalPrice;
+    @JsonProperty(SERIALIZED_NAME_RENEWAL_QUANTITY)
+    private Integer renewalQuantity;
     @JsonProperty(SERIALIZED_NAME_SIGNED_DATE)
     @JsonDeserialize(using = XcodeCompatibleTimestampDeserializer.class)
     private Long signedDate;
     @JsonProperty(SERIALIZED_NAME_ADVANCED_COMMERCE_INFO)
     private AdvancedCommerceRenewalInfo advancedCommerceInfo;
-    @JsonProperty(SERIALIZED_NAME_COMMITMENT_INFO)
-    private RenewalCommitmentInfo commitmentInfo;
-    @JsonProperty(SERIALIZED_NAME_RENEWAL_BILLING_PLAN_TYPE)
-    private String renewalBillingPlanType;
     @JsonAnySetter
     private Map<String, Object> unknownFields;
 
@@ -207,8 +213,27 @@ public class JWSRenewalInfoDecodedPayload implements DecodedSignedData {
         this.currency = currency;
     }
 
+    public JWSRenewalInfoDecodedPayload commitmentInfo(RenewalCommitmentInfo commitmentInfo) {
+        this.commitmentInfo = commitmentInfo;
+        return this;
+    }
+
+    /**
+     * Information about the renewal of the commitment, such as whether it renews and its renewal price, for a monthly subscription with a 12-month commitment.
+     *
+     * @return commitmentInfo
+     * @see <a href="https://developer.apple.com/documentation/appstoreserverapi/renewalcommitmentinfo">RenewalCommitmentInfo</a>
+     **/
+    public RenewalCommitmentInfo getCommitmentInfo() {
+        return commitmentInfo;
+    }
+
+    public void setCommitmentInfo(RenewalCommitmentInfo commitmentInfo) {
+        this.commitmentInfo = commitmentInfo;
+    }
+
     public JWSRenewalInfoDecodedPayload eligibleWinBackOfferIds(List<String> eligibleWinBackOfferIds) {
-        this.eligibleWinBackOfferIds = eligibleWinBackOfferIds;
+        this.eligibleWinBackOfferIds = eligibleWinBackOfferIds != null ? new ArrayList<>(eligibleWinBackOfferIds) : null;
         return this;
     }
 
@@ -232,7 +257,7 @@ public class JWSRenewalInfoDecodedPayload implements DecodedSignedData {
     }
 
     public void setEligibleWinBackOfferIds(List<String> eligibleWinBackOfferIds) {
-        this.eligibleWinBackOfferIds = eligibleWinBackOfferIds;
+        this.eligibleWinBackOfferIds = eligibleWinBackOfferIds != null ? new ArrayList<>(eligibleWinBackOfferIds) : null;
     }
 
     public JWSRenewalInfoDecodedPayload environment(Environment environment) {
@@ -331,6 +356,25 @@ public class JWSRenewalInfoDecodedPayload implements DecodedSignedData {
 
     public void setIsInBillingRetryPeriod(Boolean isInBillingRetryPeriod) {
         this.isInBillingRetryPeriod = isInBillingRetryPeriod;
+    }
+
+    public JWSRenewalInfoDecodedPayload multiSeatInfo(RenewalMultiSeatInfo multiSeatInfo) {
+        this.multiSeatInfo = multiSeatInfo;
+        return this;
+    }
+
+    /**
+     * Information about the seats in the next renewal.
+     *
+     * @return multiSeatInfo
+     * @see <a href="https://developer.apple.com/documentation/appstoreserverapi/renewalmultiseatinfo">RenewalMultiSeatInfo</a>
+     **/
+    public RenewalMultiSeatInfo getMultiSeatInfo() {
+        return multiSeatInfo;
+    }
+
+    public void setMultiSeatInfo(RenewalMultiSeatInfo multiSeatInfo) {
+        this.multiSeatInfo = multiSeatInfo;
     }
 
     public JWSRenewalInfoDecodedPayload offerDiscountType(OfferDiscountType offerDiscountType) {
@@ -518,6 +562,36 @@ public class JWSRenewalInfoDecodedPayload implements DecodedSignedData {
         this.recentSubscriptionStartDate = recentSubscriptionStartDate;
     }
 
+    public JWSRenewalInfoDecodedPayload renewalBillingPlanType(RenewalBillingPlanType renewalBillingPlanType) {
+        this.renewalBillingPlanType = renewalBillingPlanType != null ? renewalBillingPlanType.getValue() : null;
+        return this;
+    }
+
+    /**
+     * The billing plan of the subscription’s next renewal, either billed up front or billed monthly with a 12-month commitment.
+     *
+     * @return renewalBillingPlanType
+     * @see <a href="https://developer.apple.com/documentation/appstoreserverapi/renewalbillingplantype">renewalBillingPlanType</a>
+     **/
+    public RenewalBillingPlanType getRenewalBillingPlanType() {
+        return RenewalBillingPlanType.fromValue(renewalBillingPlanType);
+    }
+
+    /**
+     * @see #getRenewalBillingPlanType()
+     **/
+    public String getRawRenewalBillingPlanType() {
+        return renewalBillingPlanType;
+    }
+
+    public void setRenewalBillingPlanType(RenewalBillingPlanType renewalBillingPlanType) {
+        this.renewalBillingPlanType = renewalBillingPlanType != null ? renewalBillingPlanType.getValue() : null;
+    }
+
+    public void setRawRenewalBillingPlanType(String rawRenewalBillingPlanType) {
+        this.renewalBillingPlanType = rawRenewalBillingPlanType;
+    }
+
     public JWSRenewalInfoDecodedPayload renewalDate(Long renewalDate) {
         this.renewalDate = renewalDate;
         return this;
@@ -554,6 +628,25 @@ public class JWSRenewalInfoDecodedPayload implements DecodedSignedData {
 
     public void setRenewalPrice(Long renewalPrice) {
         this.renewalPrice = renewalPrice;
+    }
+
+    public JWSRenewalInfoDecodedPayload renewalQuantity(Integer renewalQuantity) {
+        this.renewalQuantity = renewalQuantity;
+        return this;
+    }
+
+    /**
+     * The number of seats that renew at the next renewal date.
+     *
+     * @return renewalQuantity
+     * @see <a href="https://developer.apple.com/documentation/appstoreserverapi/renewalquantity">renewalQuantity</a>
+     **/
+    public Integer getRenewalQuantity() {
+        return renewalQuantity;
+    }
+
+    public void setRenewalQuantity(Integer renewalQuantity) {
+        this.renewalQuantity = renewalQuantity;
     }
 
     public JWSRenewalInfoDecodedPayload signedDate(Long signedDate) {
@@ -594,51 +687,6 @@ public class JWSRenewalInfoDecodedPayload implements DecodedSignedData {
         this.advancedCommerceInfo = advancedCommerceInfo;
     }
 
-    public JWSRenewalInfoDecodedPayload commitmentInfo(RenewalCommitmentInfo commitmentInfo) {
-        this.commitmentInfo = commitmentInfo;
-        return this;
-    }
-
-    /**
-     * @return commitmentInfo
-     * @see <a href="https://developer.apple.com/documentation/appstoreserverapi/renewalcommitmentinfo">RenewalCommitmentInfo</a>
-     **/
-    public RenewalCommitmentInfo getCommitmentInfo() {
-        return commitmentInfo;
-    }
-
-    public void setCommitmentInfo(RenewalCommitmentInfo commitmentInfo) {
-        this.commitmentInfo = commitmentInfo;
-    }
-
-    public JWSRenewalInfoDecodedPayload renewalBillingPlanType(RenewalBillingPlanType renewalBillingPlanType) {
-        this.renewalBillingPlanType = renewalBillingPlanType != null ? renewalBillingPlanType.getValue() : null;
-        return this;
-    }
-
-    /**
-     * @return renewalBillingPlanType
-     * @see <a href="https://developer.apple.com/documentation/appstoreserverapi/renewalbillingplantype">renewalBillingPlanType</a>
-     **/
-    public RenewalBillingPlanType getRenewalBillingPlanType() {
-        return RenewalBillingPlanType.fromValue(renewalBillingPlanType);
-    }
-
-    /**
-     * @see #getRenewalBillingPlanType()
-     **/
-    public String getRawRenewalBillingPlanType() {
-        return renewalBillingPlanType;
-    }
-
-    public void setRenewalBillingPlanType(RenewalBillingPlanType renewalBillingPlanType) {
-        this.renewalBillingPlanType = renewalBillingPlanType != null ? renewalBillingPlanType.getValue() : null;
-    }
-
-    public void setRawRenewalBillingPlanType(String rawRenewalBillingPlanType) {
-        this.renewalBillingPlanType = rawRenewalBillingPlanType;
-    }
-
     public JWSRenewalInfoDecodedPayload unknownFields(Map<String, Object> unknownFields) {
         this.unknownFields = unknownFields;
         return this;
@@ -671,11 +719,13 @@ public class JWSRenewalInfoDecodedPayload implements DecodedSignedData {
                 Objects.equals(this.autoRenewProductId, jWSRenewalInfoDecodedPayload.autoRenewProductId) &&
                 Objects.equals(this.autoRenewStatus, jWSRenewalInfoDecodedPayload.autoRenewStatus) &&
                 Objects.equals(this.currency, jWSRenewalInfoDecodedPayload.currency) &&
+                Objects.equals(this.commitmentInfo, jWSRenewalInfoDecodedPayload.commitmentInfo) &&
                 Objects.equals(this.eligibleWinBackOfferIds, jWSRenewalInfoDecodedPayload.eligibleWinBackOfferIds) &&
                 Objects.equals(this.environment, jWSRenewalInfoDecodedPayload.environment) &&
                 Objects.equals(this.expirationIntent, jWSRenewalInfoDecodedPayload.expirationIntent) &&
                 Objects.equals(this.gracePeriodExpiresDate, jWSRenewalInfoDecodedPayload.gracePeriodExpiresDate) &&
                 Objects.equals(this.isInBillingRetryPeriod, jWSRenewalInfoDecodedPayload.isInBillingRetryPeriod) &&
+                Objects.equals(this.multiSeatInfo, jWSRenewalInfoDecodedPayload.multiSeatInfo) &&
                 Objects.equals(this.offerDiscountType, jWSRenewalInfoDecodedPayload.offerDiscountType) &&
                 Objects.equals(this.offerIdentifier, jWSRenewalInfoDecodedPayload.offerIdentifier) &&
                 Objects.equals(this.offerPeriod, jWSRenewalInfoDecodedPayload.offerPeriod) &&
@@ -684,18 +734,18 @@ public class JWSRenewalInfoDecodedPayload implements DecodedSignedData {
                 Objects.equals(this.priceIncreaseStatus, jWSRenewalInfoDecodedPayload.priceIncreaseStatus) &&
                 Objects.equals(this.productId, jWSRenewalInfoDecodedPayload.productId) &&
                 Objects.equals(this.recentSubscriptionStartDate, jWSRenewalInfoDecodedPayload.recentSubscriptionStartDate) &&
+                Objects.equals(this.renewalBillingPlanType, jWSRenewalInfoDecodedPayload.renewalBillingPlanType) &&
                 Objects.equals(this.renewalDate, jWSRenewalInfoDecodedPayload.renewalDate) &&
                 Objects.equals(this.renewalPrice, jWSRenewalInfoDecodedPayload.renewalPrice) &&
+                Objects.equals(this.renewalQuantity, jWSRenewalInfoDecodedPayload.renewalQuantity) &&
                 Objects.equals(this.signedDate, jWSRenewalInfoDecodedPayload.signedDate) &&
                 Objects.equals(this.advancedCommerceInfo, jWSRenewalInfoDecodedPayload.advancedCommerceInfo) &&
-                Objects.equals(this.commitmentInfo, jWSRenewalInfoDecodedPayload.commitmentInfo) &&
-                Objects.equals(this.renewalBillingPlanType, jWSRenewalInfoDecodedPayload.renewalBillingPlanType) &&
                 Objects.equals(this.unknownFields, jWSRenewalInfoDecodedPayload.unknownFields);
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(appAccountToken, appTransactionId, autoRenewProductId, autoRenewStatus, currency, eligibleWinBackOfferIds, environment, expirationIntent, gracePeriodExpiresDate, isInBillingRetryPeriod, offerDiscountType, offerIdentifier, offerPeriod, offerType, originalTransactionId, priceIncreaseStatus, productId, recentSubscriptionStartDate, renewalDate, renewalPrice, signedDate, advancedCommerceInfo, commitmentInfo, renewalBillingPlanType, unknownFields);
+        return Objects.hash(appAccountToken, appTransactionId, autoRenewProductId, autoRenewStatus, currency, commitmentInfo, eligibleWinBackOfferIds, environment, expirationIntent, gracePeriodExpiresDate, isInBillingRetryPeriod, multiSeatInfo, offerDiscountType, offerIdentifier, offerPeriod, offerType, originalTransactionId, priceIncreaseStatus, productId, recentSubscriptionStartDate, renewalBillingPlanType, renewalDate, renewalPrice, renewalQuantity, signedDate, advancedCommerceInfo, unknownFields);
     }
 
     @Override
@@ -706,11 +756,13 @@ public class JWSRenewalInfoDecodedPayload implements DecodedSignedData {
                 ", autoRenewProductId='" + autoRenewProductId + '\'' +
                 ", autoRenewStatus=" + autoRenewStatus +
                 ", currency='" + currency + '\'' +
+                ", commitmentInfo=" + commitmentInfo +
                 ", eligibleWinBackOfferIds=" + eligibleWinBackOfferIds +
                 ", environment='" + environment + '\'' +
                 ", expirationIntent=" + expirationIntent +
                 ", gracePeriodExpiresDate=" + gracePeriodExpiresDate +
                 ", isInBillingRetryPeriod=" + isInBillingRetryPeriod +
+                ", multiSeatInfo=" + multiSeatInfo +
                 ", offerDiscountType='" + offerDiscountType + '\'' +
                 ", offerIdentifier='" + offerIdentifier + '\'' +
                 ", offerPeriod='" + offerPeriod + '\'' +
@@ -719,12 +771,12 @@ public class JWSRenewalInfoDecodedPayload implements DecodedSignedData {
                 ", priceIncreaseStatus=" + priceIncreaseStatus +
                 ", productId='" + productId + '\'' +
                 ", recentSubscriptionStartDate=" + recentSubscriptionStartDate +
+                ", renewalBillingPlanType='" + renewalBillingPlanType + '\'' +
                 ", renewalDate=" + renewalDate +
                 ", renewalPrice=" + renewalPrice +
+                ", renewalQuantity=" + renewalQuantity +
                 ", signedDate=" + signedDate +
                 ", advancedCommerceInfo=" + advancedCommerceInfo +
-                ", commitmentInfo=" + commitmentInfo +
-                ", renewalBillingPlanType='" + renewalBillingPlanType + '\'' +
                 ", unknownFields=" + unknownFields +
                 '}';
     }

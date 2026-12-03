@@ -4,6 +4,7 @@ package com.apple.itunes.storekit.model;
 
 import com.fasterxml.jackson.annotation.JsonAnySetter;
 import com.fasterxml.jackson.annotation.JsonProperty;
+import com.fasterxml.jackson.annotation.JsonSetter;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -15,29 +16,40 @@ import java.util.Objects;
  **/
 public class AdvancedCommerceTransactionItem {
     private static final String SERIALIZED_NAME_SKU = "SKU";
+    private static final String SERIALIZED_NAME_BUNDLE_ITEM = "bundleItem";
     private static final String SERIALIZED_NAME_DESCRIPTION = "description";
     private static final String SERIALIZED_NAME_DISPLAY_NAME = "displayName";
     private static final String SERIALIZED_NAME_OFFER = "offer";
+    private static final String SERIALIZED_NAME_PARTNERS = "partners";
     private static final String SERIALIZED_NAME_PRICE = "price";
     private static final String SERIALIZED_NAME_REFUNDS = "refunds";
     private static final String SERIALIZED_NAME_REVOCATION_DATE = "revocationDate";
+    private static final String SERIALIZED_NAME_SEAT_PRICE_TIERS = "seatPriceTiers";
 
     @JsonProperty(SERIALIZED_NAME_SKU)
     private String sku;
+    @JsonProperty(SERIALIZED_NAME_BUNDLE_ITEM)
+    private AdvancedCommerceBundleItem bundleItem;
     @JsonProperty(SERIALIZED_NAME_DESCRIPTION)
     private String description;
     @JsonProperty(SERIALIZED_NAME_DISPLAY_NAME)
     private String displayName;
     @JsonProperty(SERIALIZED_NAME_OFFER)
     private AdvancedCommerceOffer offer;
+    @JsonProperty(SERIALIZED_NAME_PARTNERS)
+    private List<AdvancedCommercePartner> partners;
     @JsonProperty(SERIALIZED_NAME_PRICE)
     private Long price;
     @JsonProperty(SERIALIZED_NAME_REFUNDS)
     private List<AdvancedCommerceRefund> refunds;
     @JsonProperty(SERIALIZED_NAME_REVOCATION_DATE)
     private Long revocationDate;
+    @JsonProperty(SERIALIZED_NAME_SEAT_PRICE_TIERS)
+    private List<AdvancedCommerceSeatPriceTier> seatPriceTiers;
     @JsonAnySetter
     private Map<String, Object> unknownFields;
+
+    private static final int MAXIMUM_SEAT_PRICE_TIERS_COUNT = 5;
 
     public AdvancedCommerceTransactionItem() {
     }
@@ -57,6 +69,23 @@ public class AdvancedCommerceTransactionItem {
 
     public void setSku(String sku) {
         this.sku = sku;
+    }
+
+    public AdvancedCommerceTransactionItem bundleItem(AdvancedCommerceBundleItem bundleItem) {
+        this.bundleItem = bundleItem;
+        return this;
+    }
+
+    /**
+     * @return bundleItem
+     * @see <a href="https://developer.apple.com/documentation/appstoreserverapi/advancedcommercebundleitem">advancedCommerceBundleItem</a>
+     **/
+    public AdvancedCommerceBundleItem getBundleItem() {
+        return bundleItem;
+    }
+
+    public void setBundleItem(AdvancedCommerceBundleItem bundleItem) {
+        this.bundleItem = bundleItem;
     }
 
     public AdvancedCommerceTransactionItem description(String description) {
@@ -110,6 +139,32 @@ public class AdvancedCommerceTransactionItem {
         this.offer = offer;
     }
 
+    public AdvancedCommerceTransactionItem partners(List<AdvancedCommercePartner> partners) {
+        this.partners = partners != null ? new ArrayList<>(partners) : null;
+        return this;
+    }
+
+    public AdvancedCommerceTransactionItem addPartner(AdvancedCommercePartner partner) {
+        Objects.requireNonNull(partner);
+        if (this.partners == null) {
+            this.partners = new ArrayList<>();
+        }
+        this.partners.add(partner);
+        return this;
+    }
+
+    /**
+     * @return partners
+     * @see <a href="https://developer.apple.com/documentation/appstoreserverapi/advancedcommercepartners">advancedCommercePartners</a>
+     **/
+    public List<AdvancedCommercePartner> getPartners() {
+        return partners;
+    }
+
+    public void setPartners(List<AdvancedCommercePartner> partners) {
+        this.partners = partners != null ? new ArrayList<>(partners) : null;
+    }
+
     public AdvancedCommerceTransactionItem price(Long price) {
         this.price = price;
         return this;
@@ -128,7 +183,7 @@ public class AdvancedCommerceTransactionItem {
     }
 
     public AdvancedCommerceTransactionItem refunds(List<AdvancedCommerceRefund> refunds) {
-        this.refunds = refunds;
+        this.refunds = refunds != null ? new ArrayList<>(refunds) : null;
         return this;
     }
 
@@ -150,7 +205,7 @@ public class AdvancedCommerceTransactionItem {
     }
 
     public void setRefunds(List<AdvancedCommerceRefund> refunds) {
-        this.refunds = refunds;
+        this.refunds = refunds != null ? new ArrayList<>(refunds) : null;
     }
 
     public AdvancedCommerceTransactionItem revocationDate(Long revocationDate) {
@@ -170,6 +225,52 @@ public class AdvancedCommerceTransactionItem {
 
     public void setRevocationDate(Long revocationDate) {
         this.revocationDate = revocationDate;
+    }
+
+    public AdvancedCommerceTransactionItem seatPriceTiers(List<AdvancedCommerceSeatPriceTier> seatPriceTiers) {
+        this.seatPriceTiers = seatPriceTiers != null ? new ArrayList<>(validateSeatPriceTiers(seatPriceTiers)) : null;
+        return this;
+    }
+
+    public AdvancedCommerceTransactionItem addSeatPriceTier(AdvancedCommerceSeatPriceTier seatPriceTier) {
+        Objects.requireNonNull(seatPriceTier);
+        if (this.seatPriceTiers == null) {
+            this.seatPriceTiers = new ArrayList<>();
+        }
+        if (this.seatPriceTiers.size() >= MAXIMUM_SEAT_PRICE_TIERS_COUNT) {
+            throw new IllegalArgumentException("seatPriceTiers count exceeds the maximum allowed");
+        }
+        this.seatPriceTiers.add(seatPriceTier);
+        return this;
+    }
+
+    /**
+     * The price tiers that your app provides for the seats of an Advanced Commerce subscription item.
+     *
+     * @return seatPriceTiers
+     * @see <a href="https://developer.apple.com/documentation/appstoreserverapi/advancedcommerceseatpricetiers">advancedCommerceSeatPriceTiers</a>
+     **/
+    public List<AdvancedCommerceSeatPriceTier> getSeatPriceTiers() {
+        return seatPriceTiers;
+    }
+
+    @JsonSetter(SERIALIZED_NAME_SEAT_PRICE_TIERS)
+    public void setSeatPriceTiers(List<AdvancedCommerceSeatPriceTier> seatPriceTiers) {
+        this.seatPriceTiers = seatPriceTiers != null ? new ArrayList<>(validateSeatPriceTiers(seatPriceTiers)) : null;
+    }
+
+    private List<AdvancedCommerceSeatPriceTier> validateSeatPriceTiers(List<AdvancedCommerceSeatPriceTier> seatPriceTiers) {
+        if (seatPriceTiers != null) {
+            if (seatPriceTiers.size() > MAXIMUM_SEAT_PRICE_TIERS_COUNT) {
+                throw new IllegalArgumentException("seatPriceTiers count exceeds the maximum allowed");
+            }
+            for (AdvancedCommerceSeatPriceTier seatPriceTier : seatPriceTiers) {
+                if (seatPriceTier == null) {
+                    throw new IllegalArgumentException("Item in the list cannot be null");
+                }
+            }
+        }
+        return seatPriceTiers;
     }
 
     public AdvancedCommerceTransactionItem unknownFields(Map<String, Object> unknownFields) {
@@ -200,30 +301,36 @@ public class AdvancedCommerceTransactionItem {
         }
         AdvancedCommerceTransactionItem advancedCommerceTransactionItem = (AdvancedCommerceTransactionItem) o;
         return Objects.equals(this.sku, advancedCommerceTransactionItem.sku) &&
+                Objects.equals(this.bundleItem, advancedCommerceTransactionItem.bundleItem) &&
                 Objects.equals(this.description, advancedCommerceTransactionItem.description) &&
                 Objects.equals(this.displayName, advancedCommerceTransactionItem.displayName) &&
                 Objects.equals(this.offer, advancedCommerceTransactionItem.offer) &&
+                Objects.equals(this.partners, advancedCommerceTransactionItem.partners) &&
                 Objects.equals(this.price, advancedCommerceTransactionItem.price) &&
                 Objects.equals(this.refunds, advancedCommerceTransactionItem.refunds) &&
                 Objects.equals(this.revocationDate, advancedCommerceTransactionItem.revocationDate) &&
+                Objects.equals(this.seatPriceTiers, advancedCommerceTransactionItem.seatPriceTiers) &&
                 Objects.equals(this.unknownFields, advancedCommerceTransactionItem.unknownFields);
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(sku, description, displayName, offer, price, refunds, revocationDate, unknownFields);
+        return Objects.hash(sku, bundleItem, description, displayName, offer, partners, price, refunds, revocationDate, seatPriceTiers, unknownFields);
     }
 
     @Override
     public String toString() {
         return "AdvancedCommerceTransactionItem{" +
                 "sku='" + sku + '\'' +
+                ", bundleItem=" + bundleItem +
                 ", description='" + description + '\'' +
                 ", displayName='" + displayName + '\'' +
                 ", offer=" + offer +
+                ", partners=" + partners +
                 ", price=" + price +
                 ", refunds=" + refunds +
                 ", revocationDate=" + revocationDate +
+                ", seatPriceTiers=" + seatPriceTiers +
                 ", unknownFields=" + unknownFields +
                 '}';
     }

@@ -26,7 +26,11 @@ public enum OfferType {
     /**
      * A win-back offer.
      **/
-    WIN_BACK_OFFER(4);
+    WIN_BACK_OFFER(4),
+    /**
+     * A retention offer.
+     **/
+    RETENTION_OFFER(5);
 
     private final Integer value;
 

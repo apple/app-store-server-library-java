@@ -8,7 +8,7 @@ import com.fasterxml.jackson.annotation.JsonProperty;
 import java.util.Objects;
 
 /**
- * The request body you provide to terminate a subscription and all its items immediately.
+ * The request body you provide to terminate a subscription and all its items immediately, or to revoke unclaimed seats from a multiseat purchase.
  *
  * @see <a href="https://developer.apple.com/documentation/advancedcommerceapi/subscriptionrevokerequest">SubscriptionRevokeRequest</a>
  **/
@@ -17,6 +17,7 @@ public class AdvancedCommerceSubscriptionRevokeRequest extends AdvancedCommerceR
     private static final String SERIALIZED_NAME_REFUND_REASON = "refundReason";
     private static final String SERIALIZED_NAME_REFUND_RISKING_PREFERENCE = "refundRiskingPreference";
     private static final String SERIALIZED_NAME_REFUND_TYPE = "refundType";
+    private static final String SERIALIZED_NAME_REVOKE_SEAT_QUANTITY = "revokeSeatQuantity";
     private static final String SERIALIZED_NAME_STOREFRONT = "storefront";
 
     @JsonProperty(value = SERIALIZED_NAME_REFUND_REASON, required = true)
@@ -25,8 +26,12 @@ public class AdvancedCommerceSubscriptionRevokeRequest extends AdvancedCommerceR
     private Boolean refundRiskingPreference;
     @JsonProperty(value = SERIALIZED_NAME_REFUND_TYPE, required = true)
     private String refundType;
+    @JsonProperty(SERIALIZED_NAME_REVOKE_SEAT_QUANTITY)
+    private Integer revokeSeatQuantity;
     @JsonProperty(SERIALIZED_NAME_STOREFRONT)
     private String storefront;
+
+    private static final int MINIMUM_REVOKE_SEAT_QUANTITY = 1;
 
     protected AdvancedCommerceSubscriptionRevokeRequest() {
         super();
@@ -149,6 +154,32 @@ public class AdvancedCommerceSubscriptionRevokeRequest extends AdvancedCommerceR
         this.refundType = Objects.requireNonNull(rawRefundType);
     }
 
+    public AdvancedCommerceSubscriptionRevokeRequest revokeSeatQuantity(Integer revokeSeatQuantity) {
+        this.revokeSeatQuantity = validateRevokeSeatQuantity(revokeSeatQuantity);
+        return this;
+    }
+
+    /**
+     * The number of unclaimed seats to revoke from a subscription that a customer buys as a multiseat purchase.
+     *
+     * @return revokeSeatQuantity
+     * @see <a href="https://developer.apple.com/documentation/advancedcommerceapi/revokeseatquantity">revokeSeatQuantity</a>
+     **/
+    public Integer getRevokeSeatQuantity() {
+        return revokeSeatQuantity;
+    }
+
+    public void setRevokeSeatQuantity(Integer revokeSeatQuantity) {
+        this.revokeSeatQuantity = validateRevokeSeatQuantity(revokeSeatQuantity);
+    }
+
+    private Integer validateRevokeSeatQuantity(Integer revokeSeatQuantity) {
+        if (revokeSeatQuantity != null && revokeSeatQuantity < MINIMUM_REVOKE_SEAT_QUANTITY) {
+            throw new IllegalArgumentException("revokeSeatQuantity must be at least " + MINIMUM_REVOKE_SEAT_QUANTITY);
+        }
+        return revokeSeatQuantity;
+    }
+
     public AdvancedCommerceSubscriptionRevokeRequest storefront(String storefront) {
         this.storefront = storefront;
         return this;
@@ -183,12 +214,13 @@ public class AdvancedCommerceSubscriptionRevokeRequest extends AdvancedCommerceR
         return Objects.equals(this.refundReason, advancedCommerceSubscriptionRevokeRequest.refundReason) &&
                 Objects.equals(this.refundRiskingPreference, advancedCommerceSubscriptionRevokeRequest.refundRiskingPreference) &&
                 Objects.equals(this.refundType, advancedCommerceSubscriptionRevokeRequest.refundType) &&
+                Objects.equals(this.revokeSeatQuantity, advancedCommerceSubscriptionRevokeRequest.revokeSeatQuantity) &&
                 Objects.equals(this.storefront, advancedCommerceSubscriptionRevokeRequest.storefront);
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(super.hashCode(), refundReason, refundRiskingPreference, refundType, storefront);
+        return Objects.hash(super.hashCode(), refundReason, refundRiskingPreference, refundType, revokeSeatQuantity, storefront);
     }
 
     @Override
@@ -198,6 +230,7 @@ public class AdvancedCommerceSubscriptionRevokeRequest extends AdvancedCommerceR
                 ", refundReason='" + refundReason + '\'' +
                 ", refundRiskingPreference=" + refundRiskingPreference +
                 ", refundType='" + refundType + '\'' +
+                ", revokeSeatQuantity=" + revokeSeatQuantity +
                 ", storefront='" + storefront + '\'' +
                 '}';
     }

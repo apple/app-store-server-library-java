@@ -5,6 +5,8 @@ package com.apple.itunes.storekit.model;
 import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
 
+import java.util.ArrayList;
+import java.util.List;
 import java.util.Objects;
 
 /**
@@ -15,11 +17,14 @@ import java.util.Objects;
 @JsonInclude(JsonInclude.Include.NON_NULL)
 public class AdvancedCommerceSubscriptionModifyAddItem extends AbstractAdvancedCommerceItem {
     private static final String SERIALIZED_NAME_OFFER = "offer";
+    private static final String SERIALIZED_NAME_PARTNERS = "partners";
     private static final String SERIALIZED_NAME_PRICE = "price";
     private static final String SERIALIZED_NAME_PRORATED_PRICE = "proratedPrice";
 
     @JsonProperty(SERIALIZED_NAME_OFFER)
-    private AdvancedCommerceOffer offer;
+    private AdvancedCommerceOfferV1 offer;
+    @JsonProperty(SERIALIZED_NAME_PARTNERS)
+    private List<AdvancedCommercePartner> partners;
     @JsonProperty(value = SERIALIZED_NAME_PRICE, required = true)
     private Long price;
     @JsonProperty(SERIALIZED_NAME_PRORATED_PRICE)
@@ -87,23 +92,49 @@ public class AdvancedCommerceSubscriptionModifyAddItem extends AbstractAdvancedC
         return super.getDisplayName();
     }
 
-    public AdvancedCommerceSubscriptionModifyAddItem offer(AdvancedCommerceOffer offer) {
+    public AdvancedCommerceSubscriptionModifyAddItem offer(AdvancedCommerceOfferV1 offer) {
         this.offer = offer;
         return this;
     }
 
     /**
-     * A discount offer for an auto-renewable subscription.
-     *
      * @return offer
-     * @see <a href="https://developer.apple.com/documentation/advancedcommerceapi/offer">Offer</a>
+     * @see <a href="https://developer.apple.com/documentation/advancedcommerceapi/offerv1">OfferV1</a>
      **/
-    public AdvancedCommerceOffer getOffer() {
+    public AdvancedCommerceOfferV1 getOffer() {
         return offer;
     }
 
-    public void setOffer(AdvancedCommerceOffer offer) {
+    public void setOffer(AdvancedCommerceOfferV1 offer) {
         this.offer = offer;
+    }
+
+    public AdvancedCommerceSubscriptionModifyAddItem partners(List<AdvancedCommercePartner> partners) {
+        this.partners = partners != null ? new ArrayList<>(HelperValidationUtils.validateItems(partners)) : null;
+        return this;
+    }
+
+    public AdvancedCommerceSubscriptionModifyAddItem addPartner(AdvancedCommercePartner partner) {
+        Objects.requireNonNull(partner);
+        if (this.partners == null) {
+            this.partners = new ArrayList<>();
+        }
+        this.partners.add(partner);
+        return this;
+    }
+
+    /**
+     * The identifier and name of a mini app partner associated with a purchase.
+     *
+     * @return partners
+     * @see <a href="https://developer.apple.com/documentation/advancedcommerceapi/partner">Partner</a>
+     **/
+    public List<AdvancedCommercePartner> getPartners() {
+        return partners;
+    }
+
+    public void setPartners(List<AdvancedCommercePartner> partners) {
+        this.partners = partners != null ? new ArrayList<>(HelperValidationUtils.validateItems(partners)) : null;
     }
 
     public AdvancedCommerceSubscriptionModifyAddItem price(Long price) {
@@ -157,13 +188,14 @@ public class AdvancedCommerceSubscriptionModifyAddItem extends AbstractAdvancedC
         }
         AdvancedCommerceSubscriptionModifyAddItem advancedCommerceSubscriptionModifyAddItem = (AdvancedCommerceSubscriptionModifyAddItem) o;
         return Objects.equals(this.offer, advancedCommerceSubscriptionModifyAddItem.offer) &&
+                Objects.equals(this.partners, advancedCommerceSubscriptionModifyAddItem.partners) &&
                 Objects.equals(this.price, advancedCommerceSubscriptionModifyAddItem.price) &&
                 Objects.equals(this.proratedPrice, advancedCommerceSubscriptionModifyAddItem.proratedPrice);
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(super.hashCode(), offer, price, proratedPrice);
+        return Objects.hash(super.hashCode(), offer, partners, price, proratedPrice);
     }
 
     @Override
@@ -173,6 +205,7 @@ public class AdvancedCommerceSubscriptionModifyAddItem extends AbstractAdvancedC
                 ", description='" + getDescription() + '\'' +
                 ", displayName='" + getDisplayName() + '\'' +
                 ", offer=" + offer +
+                ", partners=" + partners +
                 ", price=" + price +
                 ", proratedPrice=" + proratedPrice +
                 '}';

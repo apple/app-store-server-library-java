@@ -1,0 +1,4 @@
+{
+  "errorCode": 4000251,
+  "errorMessage": "Invalid request. No available seats to claim on this subscription."
+}

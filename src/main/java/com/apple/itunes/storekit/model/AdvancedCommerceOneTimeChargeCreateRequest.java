@@ -5,6 +5,8 @@ package com.apple.itunes.storekit.model;
 import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
 
+import java.util.ArrayList;
+import java.util.List;
 import java.util.Objects;
 
 /**
@@ -15,20 +17,20 @@ import java.util.Objects;
 @JsonInclude(JsonInclude.Include.NON_NULL)
 public class AdvancedCommerceOneTimeChargeCreateRequest extends AbstractAdvancedCommerceInAppRequest<AdvancedCommerceOneTimeChargeCreateRequest> {
     private static final String OPERATION = "CREATE_ONE_TIME_CHARGE";
-    private static final String VERSION = "1";
+    private static final String VERSION = "2";
 
     private static final String SERIALIZED_NAME_CURRENCY = "currency";
-    private static final String SERIALIZED_NAME_ITEM = "item";
+    private static final String SERIALIZED_NAME_ITEMS = "items";
     private static final String SERIALIZED_NAME_STOREFRONT = "storefront";
     private static final String SERIALIZED_NAME_TAX_CODE = "taxCode";
 
     @JsonProperty(value = SERIALIZED_NAME_CURRENCY, required = true)
     private String currency;
-    @JsonProperty(value = SERIALIZED_NAME_ITEM, required = true)
-    private AdvancedCommerceOneTimeChargeItem item;
+    @JsonProperty(value = SERIALIZED_NAME_ITEMS, required = true)
+    private List<AdvancedCommerceOneTimeChargeItem> items;
     @JsonProperty(SERIALIZED_NAME_STOREFRONT)
     private String storefront;
-    @JsonProperty(value = SERIALIZED_NAME_TAX_CODE, required = true)
+    @JsonProperty(SERIALIZED_NAME_TAX_CODE)
     private String taxCode;
 
     protected AdvancedCommerceOneTimeChargeCreateRequest() {
@@ -38,13 +40,11 @@ public class AdvancedCommerceOneTimeChargeCreateRequest extends AbstractAdvanced
     public AdvancedCommerceOneTimeChargeCreateRequest(
             AdvancedCommerceRequestInfo requestInfo,
             String currency,
-            AdvancedCommerceOneTimeChargeItem item,
-            String taxCode
+            List<AdvancedCommerceOneTimeChargeItem> items
     ) {
         super(OPERATION, VERSION, requestInfo);
         this.currency = Objects.requireNonNull(currency);
-        this.item = Objects.requireNonNull(item);
-        this.taxCode = Objects.requireNonNull(taxCode);
+        this.items = new ArrayList<>(HelperValidationUtils.validateItems(items));
     }
 
     @Override
@@ -104,23 +104,29 @@ public class AdvancedCommerceOneTimeChargeCreateRequest extends AbstractAdvanced
         this.currency = Objects.requireNonNull(currency);
     }
 
-    public AdvancedCommerceOneTimeChargeCreateRequest item(AdvancedCommerceOneTimeChargeItem item) {
-        this.item = Objects.requireNonNull(item);
+    public AdvancedCommerceOneTimeChargeCreateRequest items(List<AdvancedCommerceOneTimeChargeItem> items) {
+        this.items = new ArrayList<>(HelperValidationUtils.validateItems(items));
+        return this;
+    }
+
+    public AdvancedCommerceOneTimeChargeCreateRequest addItem(AdvancedCommerceOneTimeChargeItem item) {
+        Objects.requireNonNull(item);
+        this.items.add(item);
         return this;
     }
 
     /**
-     * The details of the product for purchase.
+     * The details of a one-time charge product, including its display name, price, SKU, and metadata.
      *
-     * @return item
+     * @return items
      * @see <a href="https://developer.apple.com/documentation/advancedcommerceapi/onetimechargeitem">OneTimeChargeItem</a>
      **/
-    public AdvancedCommerceOneTimeChargeItem getItem() {
-        return item;
+    public List<AdvancedCommerceOneTimeChargeItem> getItems() {
+        return items;
     }
 
-    public void setItem(AdvancedCommerceOneTimeChargeItem item) {
-        this.item = Objects.requireNonNull(item);
+    public void setItems(List<AdvancedCommerceOneTimeChargeItem> items) {
+        this.items = new ArrayList<>(HelperValidationUtils.validateItems(items));
     }
 
     public AdvancedCommerceOneTimeChargeCreateRequest storefront(String storefront) {
@@ -143,7 +149,7 @@ public class AdvancedCommerceOneTimeChargeCreateRequest extends AbstractAdvanced
     }
 
     public AdvancedCommerceOneTimeChargeCreateRequest taxCode(String taxCode) {
-        this.taxCode = Objects.requireNonNull(taxCode);
+        this.taxCode = taxCode;
         return this;
     }
 
@@ -158,7 +164,7 @@ public class AdvancedCommerceOneTimeChargeCreateRequest extends AbstractAdvanced
     }
 
     public void setTaxCode(String taxCode) {
-        this.taxCode = Objects.requireNonNull(taxCode);
+        this.taxCode = taxCode;
     }
 
     @Override
@@ -174,14 +180,14 @@ public class AdvancedCommerceOneTimeChargeCreateRequest extends AbstractAdvanced
         }
         AdvancedCommerceOneTimeChargeCreateRequest advancedCommerceOneTimeChargeCreateRequest = (AdvancedCommerceOneTimeChargeCreateRequest) o;
         return Objects.equals(this.currency, advancedCommerceOneTimeChargeCreateRequest.currency) &&
-                Objects.equals(this.item, advancedCommerceOneTimeChargeCreateRequest.item) &&
+                Objects.equals(this.items, advancedCommerceOneTimeChargeCreateRequest.items) &&
                 Objects.equals(this.storefront, advancedCommerceOneTimeChargeCreateRequest.storefront) &&
                 Objects.equals(this.taxCode, advancedCommerceOneTimeChargeCreateRequest.taxCode);
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(super.hashCode(), currency, item, storefront, taxCode);
+        return Objects.hash(super.hashCode(), currency, items, storefront, taxCode);
     }
 
     @Override
@@ -191,7 +197,7 @@ public class AdvancedCommerceOneTimeChargeCreateRequest extends AbstractAdvanced
                 ", version='" + getVersion() + '\'' +
                 ", requestInfo=" + getRequestInfo() +
                 ", currency='" + currency + '\'' +
-                ", item=" + item +
+                ", items=" + items +
                 ", storefront='" + storefront + '\'' +
                 ", taxCode='" + taxCode + '\'' +
                 '}';

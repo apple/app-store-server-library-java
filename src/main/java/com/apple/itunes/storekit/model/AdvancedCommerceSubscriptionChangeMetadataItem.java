@@ -5,6 +5,8 @@ package com.apple.itunes.storekit.model;
 import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
 
+import java.util.ArrayList;
+import java.util.List;
 import java.util.Objects;
 
 /**
@@ -15,33 +17,33 @@ import java.util.Objects;
 @JsonInclude(JsonInclude.Include.NON_NULL)
 public class AdvancedCommerceSubscriptionChangeMetadataItem {
     private static final String SERIALIZED_NAME_SKU = "SKU";
+    private static final String SERIALIZED_NAME_BUNDLE_ITEMS = "bundleItems";
     private static final String SERIALIZED_NAME_CURRENT_SKU = "currentSKU";
     private static final String SERIALIZED_NAME_DESCRIPTION = "description";
     private static final String SERIALIZED_NAME_DISPLAY_NAME = "displayName";
-    private static final String SERIALIZED_NAME_EFFECTIVE = "effective";
+    private static final String SERIALIZED_NAME_PARTNERS = "partners";
+    private static final String SERIALIZED_NAME_TAX_CODE = "taxCode";
 
     @JsonProperty(SERIALIZED_NAME_SKU)
     private String sku;
+    @JsonProperty(SERIALIZED_NAME_BUNDLE_ITEMS)
+    private List<AdvancedCommerceChangeMetadataBundleItem> bundleItems;
     @JsonProperty(value = SERIALIZED_NAME_CURRENT_SKU, required = true)
     private String currentSku;
     @JsonProperty(SERIALIZED_NAME_DESCRIPTION)
     private String description;
     @JsonProperty(SERIALIZED_NAME_DISPLAY_NAME)
     private String displayName;
-    @JsonProperty(value = SERIALIZED_NAME_EFFECTIVE, required = true)
-    private String effective;
+    @JsonProperty(SERIALIZED_NAME_PARTNERS)
+    private List<AdvancedCommercePartner> partners;
+    @JsonProperty(SERIALIZED_NAME_TAX_CODE)
+    private String taxCode;
 
     protected AdvancedCommerceSubscriptionChangeMetadataItem() {
     }
 
-    public AdvancedCommerceSubscriptionChangeMetadataItem(String currentSku, AdvancedCommerceEffective effective) {
+    public AdvancedCommerceSubscriptionChangeMetadataItem(String currentSku) {
         this.currentSku = HelperValidationUtils.validateSku(Objects.requireNonNull(currentSku));
-        this.effective = Objects.requireNonNull(effective).getValue();
-    }
-
-    public AdvancedCommerceSubscriptionChangeMetadataItem(String currentSku, String rawEffective) {
-        this.currentSku = HelperValidationUtils.validateSku(Objects.requireNonNull(currentSku));
-        this.effective = Objects.requireNonNull(rawEffective);
     }
 
     public AdvancedCommerceSubscriptionChangeMetadataItem sku(String sku) {
@@ -61,6 +63,32 @@ public class AdvancedCommerceSubscriptionChangeMetadataItem {
 
     public void setSku(String sku) {
         this.sku = HelperValidationUtils.validateSku(sku);
+    }
+
+    public AdvancedCommerceSubscriptionChangeMetadataItem bundleItems(List<AdvancedCommerceChangeMetadataBundleItem> bundleItems) {
+        this.bundleItems = bundleItems != null ? new ArrayList<>(HelperValidationUtils.validateItems(bundleItems)) : null;
+        return this;
+    }
+
+    public AdvancedCommerceSubscriptionChangeMetadataItem addBundleItem(AdvancedCommerceChangeMetadataBundleItem bundleItem) {
+        Objects.requireNonNull(bundleItem);
+        if (this.bundleItems == null) {
+            this.bundleItems = new ArrayList<>();
+        }
+        this.bundleItems.add(bundleItem);
+        return this;
+    }
+
+    /**
+     * @return bundleItems
+     * @see <a href="https://developer.apple.com/documentation/advancedcommerceapi/changemetadatabundleitem">ChangeMetadataBundleItem</a>
+     **/
+    public List<AdvancedCommerceChangeMetadataBundleItem> getBundleItems() {
+        return bundleItems;
+    }
+
+    public void setBundleItems(List<AdvancedCommerceChangeMetadataBundleItem> bundleItems) {
+        this.bundleItems = bundleItems != null ? new ArrayList<>(HelperValidationUtils.validateItems(bundleItems)) : null;
     }
 
     public AdvancedCommerceSubscriptionChangeMetadataItem currentSku(String currentSku) {
@@ -120,34 +148,51 @@ public class AdvancedCommerceSubscriptionChangeMetadataItem {
         this.displayName = displayName == null ? null : HelperValidationUtils.validateDisplayName(displayName);
     }
 
-    public AdvancedCommerceSubscriptionChangeMetadataItem effective(AdvancedCommerceEffective effective) {
-        this.effective = Objects.requireNonNull(effective).getValue();
+    public AdvancedCommerceSubscriptionChangeMetadataItem partners(List<AdvancedCommercePartner> partners) {
+        this.partners = partners != null ? new ArrayList<>(HelperValidationUtils.validateItems(partners)) : null;
+        return this;
+    }
+
+    public AdvancedCommerceSubscriptionChangeMetadataItem addPartner(AdvancedCommercePartner partner) {
+        Objects.requireNonNull(partner);
+        if (this.partners == null) {
+            this.partners = new ArrayList<>();
+        }
+        this.partners.add(partner);
         return this;
     }
 
     /**
-     * The string that determines when the metadata change goes into effect.
+     * The identifier and name of a mini app partner associated with a purchase.
      *
-     * @return effective
-     * @see <a href="https://developer.apple.com/documentation/advancedcommerceapi/effective">effective</a>
+     * @return partners
+     * @see <a href="https://developer.apple.com/documentation/advancedcommerceapi/partner">Partner</a>
      **/
-    public AdvancedCommerceEffective getEffective() {
-        return AdvancedCommerceEffective.fromValue(effective);
+    public List<AdvancedCommercePartner> getPartners() {
+        return partners;
+    }
+
+    public void setPartners(List<AdvancedCommercePartner> partners) {
+        this.partners = partners != null ? new ArrayList<>(HelperValidationUtils.validateItems(partners)) : null;
+    }
+
+    public AdvancedCommerceSubscriptionChangeMetadataItem taxCode(String taxCode) {
+        this.taxCode = taxCode;
+        return this;
     }
 
     /**
-     * @see #getEffective()
+     * A tax code that applies to a SKU.
+     *
+     * @return taxCode
+     * @see <a href="https://developer.apple.com/documentation/advancedcommerceapi/taxcode">taxCode</a>
      **/
-    public String getRawEffective() {
-        return effective;
+    public String getTaxCode() {
+        return taxCode;
     }
 
-    public void setEffective(AdvancedCommerceEffective effective) {
-        this.effective = Objects.requireNonNull(effective).getValue();
-    }
-
-    public void setRawEffective(String rawEffective) {
-        this.effective = Objects.requireNonNull(rawEffective);
+    public void setTaxCode(String taxCode) {
+        this.taxCode = taxCode;
     }
 
     @Override
@@ -160,25 +205,29 @@ public class AdvancedCommerceSubscriptionChangeMetadataItem {
         }
         AdvancedCommerceSubscriptionChangeMetadataItem advancedCommerceSubscriptionChangeMetadataItem = (AdvancedCommerceSubscriptionChangeMetadataItem) o;
         return Objects.equals(this.sku, advancedCommerceSubscriptionChangeMetadataItem.sku) &&
+                Objects.equals(this.bundleItems, advancedCommerceSubscriptionChangeMetadataItem.bundleItems) &&
                 Objects.equals(this.currentSku, advancedCommerceSubscriptionChangeMetadataItem.currentSku) &&
                 Objects.equals(this.description, advancedCommerceSubscriptionChangeMetadataItem.description) &&
                 Objects.equals(this.displayName, advancedCommerceSubscriptionChangeMetadataItem.displayName) &&
-                Objects.equals(this.effective, advancedCommerceSubscriptionChangeMetadataItem.effective);
+                Objects.equals(this.partners, advancedCommerceSubscriptionChangeMetadataItem.partners) &&
+                Objects.equals(this.taxCode, advancedCommerceSubscriptionChangeMetadataItem.taxCode);
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(sku, currentSku, description, displayName, effective);
+        return Objects.hash(sku, bundleItems, currentSku, description, displayName, partners, taxCode);
     }
 
     @Override
     public String toString() {
         return "AdvancedCommerceSubscriptionChangeMetadataItem{" +
                 "sku='" + sku + '\'' +
+                ", bundleItems=" + bundleItems +
                 ", currentSku='" + currentSku + '\'' +
                 ", description='" + description + '\'' +
                 ", displayName='" + displayName + '\'' +
-                ", effective='" + effective + '\'' +
+                ", partners=" + partners +
+                ", taxCode='" + taxCode + '\'' +
                 '}';
     }
 }

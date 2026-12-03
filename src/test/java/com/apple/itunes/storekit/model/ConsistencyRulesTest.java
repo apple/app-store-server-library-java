@@ -140,11 +140,11 @@ public class ConsistencyRulesTest {
 
     @Test
     public void testAdvancedCommerceItemsCompareInheritedMembers() throws Exception {
-        AdvancedCommerceSubscriptionMigrateItem migrateItem = new AdvancedCommerceSubscriptionMigrateItem("sku", "description", "name");
-        assertEqualObjects(migrateItem, new AdvancedCommerceSubscriptionMigrateItem("sku", "description", "name"));
-        assertNotEqualObjects(migrateItem, new AdvancedCommerceSubscriptionMigrateItem("sku2", "description", "name"));
-        assertNotEqualObjects(migrateItem, new AdvancedCommerceSubscriptionMigrateItem("sku", "description2", "name"));
-        assertNotEqualObjects(migrateItem, new AdvancedCommerceSubscriptionMigrateItem("sku", "description", "name2"));
+        AdvancedCommerceSubscriptionMigrateItemV1 migrateItem = new AdvancedCommerceSubscriptionMigrateItemV1("sku", "description", "name");
+        assertEqualObjects(migrateItem, new AdvancedCommerceSubscriptionMigrateItemV1("sku", "description", "name"));
+        assertNotEqualObjects(migrateItem, new AdvancedCommerceSubscriptionMigrateItemV1("sku2", "description", "name"));
+        assertNotEqualObjects(migrateItem, new AdvancedCommerceSubscriptionMigrateItemV1("sku", "description2", "name"));
+        assertNotEqualObjects(migrateItem, new AdvancedCommerceSubscriptionMigrateItemV1("sku", "description", "name2"));
         assertNotEqualObjects(migrateItem, new AdvancedCommerceSubscriptionMigrateRenewalItem("sku", "description", "name"));
 
         AdvancedCommerceSubscriptionModifyRemoveItem removeItem = new AdvancedCommerceSubscriptionModifyRemoveItem("sku");
@@ -155,7 +155,7 @@ public class ConsistencyRulesTest {
         assertNotEqualObjects(reactivateItem, new AdvancedCommerceSubscriptionReactivateItem("sku2"));
         assertNotEqualObjects(removeItem, reactivateItem);
 
-        for (Class<?> type : List.of(AdvancedCommerceSubscriptionMigrateItem.class, AdvancedCommerceSubscriptionModifyRemoveItem.class,
+        for (Class<?> type : List.of(AdvancedCommerceSubscriptionMigrateItemV1.class, AdvancedCommerceSubscriptionModifyRemoveItem.class,
                 AdvancedCommerceSubscriptionReactivateItem.class)) {
             Assertions.assertEquals(type, type.getDeclaredMethod("equals", Object.class).getDeclaringClass());
             Assertions.assertEquals(type, type.getDeclaredMethod("hashCode").getDeclaringClass());
@@ -204,38 +204,38 @@ public class ConsistencyRulesTest {
         Assertions.assertEquals("LATER", modifyDescriptors.getRawEffective());
         Assertions.assertThrows(NullPointerException.class, () -> new AdvancedCommerceSubscriptionModifyDescriptors((String) null));
 
-        assertEqualObjects(new AdvancedCommerceSubscriptionChangeMetadataItem("currentSku", AdvancedCommerceEffective.IMMEDIATELY),
-                new AdvancedCommerceSubscriptionChangeMetadataItem("currentSku", "IMMEDIATELY"));
-        AdvancedCommerceSubscriptionChangeMetadataItem changeMetadataItem = new AdvancedCommerceSubscriptionChangeMetadataItem("currentSku", "LATER");
+        assertEqualObjects(new AdvancedCommerceSubscriptionChangeMetadataItemV1("currentSku", AdvancedCommerceEffective.IMMEDIATELY),
+                new AdvancedCommerceSubscriptionChangeMetadataItemV1("currentSku", "IMMEDIATELY"));
+        AdvancedCommerceSubscriptionChangeMetadataItemV1 changeMetadataItem = new AdvancedCommerceSubscriptionChangeMetadataItemV1("currentSku", "LATER");
         Assertions.assertNull(changeMetadataItem.getEffective());
         Assertions.assertEquals("LATER", changeMetadataItem.getRawEffective());
         Assertions.assertEquals("currentSku", changeMetadataItem.getCurrentSku());
-        Assertions.assertThrows(NullPointerException.class, () -> new AdvancedCommerceSubscriptionChangeMetadataItem("currentSku", (String) null));
-        Assertions.assertThrows(NullPointerException.class, () -> new AdvancedCommerceSubscriptionChangeMetadataItem(null, "LATER"));
+        Assertions.assertThrows(NullPointerException.class, () -> new AdvancedCommerceSubscriptionChangeMetadataItemV1("currentSku", (String) null));
+        Assertions.assertThrows(NullPointerException.class, () -> new AdvancedCommerceSubscriptionChangeMetadataItemV1(null, "LATER"));
 
-        assertEqualObjects(new AdvancedCommerceSubscriptionModifyChangeItem("sku", "description", "name",
-                        "currentSku", AdvancedCommerceEffective.IMMEDIATELY, 1000L, AdvancedCommerceReason.UPGRADE),
-                new AdvancedCommerceSubscriptionModifyChangeItem("sku", "description", "name", "currentSku", "IMMEDIATELY", 1000L, "UPGRADE"));
-        AdvancedCommerceSubscriptionModifyChangeItem modifyChangeItem = new AdvancedCommerceSubscriptionModifyChangeItem(
-                "sku", "description", "name", "currentSku", "LATER", 1000L, "SIDEGRADE");
+        assertEqualObjects(new AdvancedCommerceSubscriptionModifyChangeItemV1("sku", "description", "name",
+                        "currentSku", AdvancedCommerceEffective.IMMEDIATELY, AdvancedCommerceReason.UPGRADE).price(1000L),
+                new AdvancedCommerceSubscriptionModifyChangeItemV1("sku", "description", "name", "currentSku", "IMMEDIATELY", "UPGRADE").price(1000L));
+        AdvancedCommerceSubscriptionModifyChangeItemV1 modifyChangeItem = new AdvancedCommerceSubscriptionModifyChangeItemV1(
+                "sku", "description", "name", "currentSku", "LATER", "SIDEGRADE").price(1000L);
         Assertions.assertNull(modifyChangeItem.getEffective());
         Assertions.assertEquals("LATER", modifyChangeItem.getRawEffective());
         Assertions.assertNull(modifyChangeItem.getReason());
         Assertions.assertEquals("SIDEGRADE", modifyChangeItem.getRawReason());
-        Assertions.assertThrows(NullPointerException.class, () -> new AdvancedCommerceSubscriptionModifyChangeItem(
-                "sku", "description", "name", "currentSku", null, 1000L, "UPGRADE"));
-        Assertions.assertThrows(NullPointerException.class, () -> new AdvancedCommerceSubscriptionModifyChangeItem(
-                "sku", "description", "name", "currentSku", "IMMEDIATELY", 1000L, null));
+        Assertions.assertThrows(NullPointerException.class, () -> new AdvancedCommerceSubscriptionModifyChangeItemV1(
+                "sku", "description", "name", "currentSku", null, "UPGRADE").price(1000L));
+        Assertions.assertThrows(NullPointerException.class, () -> new AdvancedCommerceSubscriptionModifyChangeItemV1(
+                "sku", "description", "name", "currentSku", "IMMEDIATELY", null).price(1000L));
 
-        List<AdvancedCommerceSubscriptionCreateItem> items = List.of(new AdvancedCommerceSubscriptionCreateItem("sku", "description", "name", 1000L));
+        List<AdvancedCommerceSubscriptionCreateItemV1> items = List.of(new AdvancedCommerceSubscriptionCreateItemV1("sku", "description", "name").price(1000L));
         AdvancedCommerceDescriptors descriptors = new AdvancedCommerceDescriptors("description", "name");
-        assertEqualObjects(new AdvancedCommerceSubscriptionCreateRequest(REQUEST_INFO, "USD", descriptors, items, AdvancedCommercePeriod.P1M, "taxCode"),
-                new AdvancedCommerceSubscriptionCreateRequest(REQUEST_INFO, "USD", descriptors, items, "P1M", "taxCode"));
-        AdvancedCommerceSubscriptionCreateRequest createRequest = new AdvancedCommerceSubscriptionCreateRequest(
+        assertEqualObjects(new AdvancedCommerceSubscriptionCreateRequestV1(REQUEST_INFO, "USD", descriptors, items, AdvancedCommercePeriod.P1M, "taxCode"),
+                new AdvancedCommerceSubscriptionCreateRequestV1(REQUEST_INFO, "USD", descriptors, items, "P1M", "taxCode"));
+        AdvancedCommerceSubscriptionCreateRequestV1 createRequest = new AdvancedCommerceSubscriptionCreateRequestV1(
                 REQUEST_INFO, "USD", descriptors, items, "P2W", "taxCode");
         Assertions.assertNull(createRequest.getPeriod());
         Assertions.assertEquals("P2W", createRequest.getRawPeriod());
-        Assertions.assertThrows(NullPointerException.class, () -> new AdvancedCommerceSubscriptionCreateRequest(
+        Assertions.assertThrows(NullPointerException.class, () -> new AdvancedCommerceSubscriptionCreateRequestV1(
                 REQUEST_INFO, "USD", descriptors, items, (String) null, "taxCode"));
     }
 
@@ -274,26 +274,62 @@ public class ConsistencyRulesTest {
     }
 
     private static final Set<String> EXPECTED_ADDERS = Set.of(
+            "AdvancedCommerceBundleItemsDetailsItem.addBundleItem",
+            "AdvancedCommerceBundleItemsDetailsResponse.addItem",
+            "AdvancedCommerceOneTimeChargeCreateRequest.addItem",
+            "AdvancedCommerceOneTimeChargeItem.addPartner",
+            "AdvancedCommerceOneTimeChargeItemV1.addPartner",
             "AdvancedCommercePriceIncreaseInfo.addDependentSKU",
             "AdvancedCommerceRenewalInfo.addItem",
-            "AdvancedCommerceRequestRefundRequest.addItem",
+            "AdvancedCommerceRenewalItem.addPartner",
+            "AdvancedCommerceRenewalItem.addSeatRenewalPriceTier",
+            "AdvancedCommerceRequestRefundRequestV1.addItem",
+            "AdvancedCommerceSubscriptionCancelResponse.addTransaction",
+            "AdvancedCommerceSubscriptionChangeMetadataItem.addBundleItem",
+            "AdvancedCommerceSubscriptionChangeMetadataItem.addPartner",
+            "AdvancedCommerceSubscriptionChangeMetadataItemV1.addPartner",
             "AdvancedCommerceSubscriptionChangeMetadataRequest.addItem",
+            "AdvancedCommerceSubscriptionChangeMetadataRequestV1.addItem",
+            "AdvancedCommerceSubscriptionCreateItem.addBundleItem",
+            "AdvancedCommerceSubscriptionCreateItem.addPartner",
+            "AdvancedCommerceSubscriptionCreateItem.addSeatPriceTier",
+            "AdvancedCommerceSubscriptionCreateItemV1.addPartner",
             "AdvancedCommerceSubscriptionCreateRequest.addItem",
+            "AdvancedCommerceSubscriptionCreateRequestV1.addItem",
+            "AdvancedCommerceSubscriptionMigrateItem.addBundleItem",
+            "AdvancedCommerceSubscriptionMigrateItem.addPartner",
+            "AdvancedCommerceSubscriptionMigrateItemV1.addPartner",
+            "AdvancedCommerceSubscriptionMigrateRenewalItem.addPartner",
             "AdvancedCommerceSubscriptionMigrateRequest.addItem",
             "AdvancedCommerceSubscriptionMigrateRequest.addRenewalItem",
-            "AdvancedCommerceSubscriptionModifyInAppRequest.addAddItem",
+            "AdvancedCommerceSubscriptionMigrateRequestV1.addItem",
+            "AdvancedCommerceSubscriptionMigrateRequestV1.addRenewalItem",
+            "AdvancedCommerceSubscriptionModifyAddItem.addPartner",
+            "AdvancedCommerceSubscriptionModifyChangeItem.addBundleItem",
+            "AdvancedCommerceSubscriptionModifyChangeItem.addPartner",
+            "AdvancedCommerceSubscriptionModifyChangeItem.addSeatPriceTier",
+            "AdvancedCommerceSubscriptionModifyChangeItemV1.addPartner",
             "AdvancedCommerceSubscriptionModifyInAppRequest.addChangeItem",
-            "AdvancedCommerceSubscriptionModifyInAppRequest.addRemoveItem",
-            "AdvancedCommerceSubscriptionPriceChangeItem.addDependentSKU",
+            "AdvancedCommerceSubscriptionModifyInAppRequestV1.addAddItem",
+            "AdvancedCommerceSubscriptionModifyInAppRequestV1.addChangeItem",
+            "AdvancedCommerceSubscriptionModifyInAppRequestV1.addRemoveItem",
+            "AdvancedCommerceSubscriptionPriceChangeItem.addSeatPriceTier",
+            "AdvancedCommerceSubscriptionPriceChangeItemV1.addDependentSKU",
             "AdvancedCommerceSubscriptionPriceChangeRequest.addItem",
-            "AdvancedCommerceSubscriptionReactivateInAppRequest.addItem",
+            "AdvancedCommerceSubscriptionPriceChangeRequestV1.addItem",
+            "AdvancedCommerceSubscriptionReactivateInAppRequestV1.addItem",
+            "AdvancedCommerceSubscriptionRevokeResponse.addTransaction",
             "AdvancedCommerceTransactionInfo.addItem",
+            "AdvancedCommerceTransactionItem.addPartner",
             "AdvancedCommerceTransactionItem.addRefund",
+            "AdvancedCommerceTransactionItem.addSeatPriceTier",
+            "AdvancedCommerceTransactionsResponse.addTransaction",
             "CheckTestNotificationResponse.addSendAttempt",
             "GetCustomerGroupsResponse.addGroup",
             "GetGroupMembersResponse.addMember",
             "GetImageListResponse.addImageIdentifier",
             "GetMessageListResponse.addMessageIdentifier",
+            "GetSeatInfoResponse.addAssignedSeatClaimId",
             "GroupEntry.addRole",
             "HistoryResponse.addSignedTransaction",
             "JWSRenewalInfoDecodedPayload.addEligibleWinBackOfferId",
@@ -302,9 +338,12 @@ public class ConsistencyRulesTest {
             "NotificationHistoryResponseItem.addSendAttempt",
             "OrderLookupResponse.addSignedTransaction",
             "RefundHistoryResponse.addSignedTransaction",
+            "RenewalMultiSeatInfo.addRenewalPriceTier",
             "StatusResponse.addData",
             "SubscriptionGroupIdentifierItem.addLastTransaction",
             "Summary.addStorefrontCountryCode",
+            "TransactionMultiSeatInfo.addPriceTier",
+            "UnclaimInfo.addUnclaimSeatId",
             "UploadMessageRequestBody.addBulletPoint");
 
     private static List<Class<?>> modelClasses() throws Exception {
@@ -323,7 +362,10 @@ public class ConsistencyRulesTest {
     }
 
     private static Object sampleElement(Class<?> type) throws Exception {
-        return type == String.class ? "abc" : newInstance(type);
+        if (type == String.class) {
+            return "abc";
+        }
+        return type == UUID.class ? UUID.fromString("e2b2f0b4-2b4c-4a1f-9f0e-0a6d2a8f9d10") : newInstance(type);
     }
 
     private static String upperFirst(String s) {
@@ -424,7 +466,7 @@ public class ConsistencyRulesTest {
 
     @Test
     public void testAdvancedCommerceRequestAddersStillRejectNull() {
-        AdvancedCommerceSubscriptionPriceChangeItem item = new AdvancedCommerceSubscriptionPriceChangeItem("sku", 1000L);
+        AdvancedCommerceSubscriptionPriceChangeItemV1 item = new AdvancedCommerceSubscriptionPriceChangeItemV1("sku").price(1000L);
         Assertions.assertThrows(NullPointerException.class, () -> item.addDependentSKU(null));
         Assertions.assertThrows(IllegalArgumentException.class, () -> item.addDependentSKU("x".repeat(129)));
         Assertions.assertEquals(List.of("dependent"), item.addDependentSKU("dependent").getDependentSKUs());
@@ -432,21 +474,21 @@ public class ConsistencyRulesTest {
 
     @Test
     public void testSkuMemberNames() throws Exception {
-        AdvancedCommerceSubscriptionModifyChangeItem modifyChangeItem = new AdvancedCommerceSubscriptionModifyChangeItem(
-                "sku", "description", "name", "current", AdvancedCommerceEffective.IMMEDIATELY, 1000L, AdvancedCommerceReason.UPGRADE);
+        AdvancedCommerceSubscriptionModifyChangeItemV1 modifyChangeItem = new AdvancedCommerceSubscriptionModifyChangeItemV1(
+                "sku", "description", "name", "current", AdvancedCommerceEffective.IMMEDIATELY, AdvancedCommerceReason.UPGRADE).price(1000L);
         Assertions.assertEquals("current", modifyChangeItem.getCurrentSku());
         Assertions.assertEquals("sku", modifyChangeItem.getSku());
-        Assertions.assertEquals(String.class, AdvancedCommerceSubscriptionModifyChangeItem.class.getDeclaredField("currentSku").getType());
-        Assertions.assertEquals(String.class, AdvancedCommerceSubscriptionChangeMetadataItem.class.getDeclaredField("currentSku").getType());
+        Assertions.assertEquals(String.class, AdvancedCommerceSubscriptionModifyChangeItemV1.class.getDeclaredField("currentSku").getType());
+        Assertions.assertEquals(String.class, AdvancedCommerceSubscriptionChangeMetadataItemV1.class.getDeclaredField("currentSku").getType());
         Assertions.assertEquals(String.class, AdvancedCommerceRenewalItem.class.getDeclaredField("sku").getType());
         Assertions.assertEquals(String.class, AdvancedCommerceTransactionItem.class.getDeclaredField("sku").getType());
-        Assertions.assertEquals(String.class, AdvancedCommerceSubscriptionChangeMetadataItem.class.getDeclaredField("sku").getType());
+        Assertions.assertEquals(String.class, AdvancedCommerceSubscriptionChangeMetadataItemV1.class.getDeclaredField("sku").getType());
         Assertions.assertNotNull(AdvancedCommerceRenewalItem.class.getMethod("getSku"));
         Assertions.assertNotNull(AdvancedCommerceTransactionItem.class.getMethod("getSku"));
-        Assertions.assertNotNull(AdvancedCommerceSubscriptionChangeMetadataItem.class.getMethod("getCurrentSku"));
+        Assertions.assertNotNull(AdvancedCommerceSubscriptionChangeMetadataItemV1.class.getMethod("getCurrentSku"));
 
         for (String alias : List.of("currentSKU", "getCurrentSKU", "setCurrentSKU")) {
-            Assertions.assertTrue(Arrays.stream(AdvancedCommerceSubscriptionModifyChangeItem.class.getMethods())
+            Assertions.assertTrue(Arrays.stream(AdvancedCommerceSubscriptionModifyChangeItemV1.class.getMethods())
                     .noneMatch(m -> m.getName().equals(alias)), alias);
         }
         modifyChangeItem.setCurrentSku("current2");
@@ -458,7 +500,7 @@ public class ConsistencyRulesTest {
         Assertions.assertEquals("current2", defaultJson.get("currentSKU"));
         Assertions.assertFalse(defaultJson.containsKey("currentSku"));
         Assertions.assertEquals("decoded", defaultObjectMapper.readValue(
-                "{\"currentSKU\": \"decoded\"}", AdvancedCommerceSubscriptionModifyChangeItem.class).getCurrentSku());
+                "{\"currentSKU\": \"decoded\"}", AdvancedCommerceSubscriptionModifyChangeItemV1.class).getCurrentSku());
     }
 
     @Test
@@ -531,23 +573,31 @@ public class ConsistencyRulesTest {
         Assertions.assertEquals(List.of(PurchasePlatform.MAC_OS, PurchasePlatform.IOS, PurchasePlatform.TV_OS, PurchasePlatform.VISION_OS),
                 List.of(PurchasePlatform.values()));
         List<Subtype> subtypes = List.of(Subtype.values());
-        Assertions.assertEquals(List.of(Subtype.UNREPORTED, Subtype.CREATED, Subtype.ACTIVE_TOKEN_REMINDER), subtypes.subList(subtypes.size() - 3, subtypes.size()));
+        Assertions.assertEquals(List.of(Subtype.UNREPORTED, Subtype.CREATED, Subtype.ACTIVE_TOKEN_REMINDER, Subtype.SEATS), subtypes.subList(subtypes.size() - 4, subtypes.size()));
         List<NotificationTypeV2> types = List.of(NotificationTypeV2.values());
         Assertions.assertEquals(List.of(NotificationTypeV2.ONE_TIME_CHARGE, NotificationTypeV2.PRICE_CHANGE, NotificationTypeV2.METADATA_UPDATE,
-                NotificationTypeV2.MIGRATION, NotificationTypeV2.RESCIND_CONSENT), types.subList(types.size() - 5, types.size()));
+                NotificationTypeV2.MIGRATION, NotificationTypeV2.RESCIND_CONSENT, NotificationTypeV2.UNCLAIM_SEATS), types.subList(types.size() - 6, types.size()));
     }
 
     @Test
     public void testConstructorsTakeBaseMembersThenRequiredFieldsInDocumentationOrder() {
-        AdvancedCommerceOffer offer = new AdvancedCommerceOffer(AdvancedCommerceOfferPeriod.P1M, 2, 500L, AdvancedCommerceOfferReason.ACQUISITION);
+        AdvancedCommerceOffer offer = new AdvancedCommerceOffer(AdvancedCommerceOfferPeriod.P1M, 2, 500L);
         Assertions.assertEquals(500L, offer.getPrice());
         Assertions.assertEquals(AdvancedCommerceOfferPeriod.P1M, offer.getPeriod());
         Assertions.assertEquals(2, offer.getPeriodCount());
-        Assertions.assertEquals(AdvancedCommerceOfferReason.ACQUISITION, offer.getReason());
-        assertEqualObjects(offer, new AdvancedCommerceOffer("P1M", 2, 500L, "ACQUISITION"));
+        Assertions.assertNull(offer.getReason());
+        assertEqualObjects(offer, new AdvancedCommerceOffer("P1M", 2, 500L));
 
-        AdvancedCommerceOneTimeChargeItem item = new AdvancedCommerceOneTimeChargeItem("description", "display name", "sku", 1000L);
-        AdvancedCommerceOneTimeChargeCreateRequest oneTimeChargeCreateRequest = new AdvancedCommerceOneTimeChargeCreateRequest(REQUEST_INFO, "USD", item, "taxCode");
+        AdvancedCommerceOfferV1 offerV1 = new AdvancedCommerceOfferV1(AdvancedCommerceOfferPeriod.P1M, 2, 500L, AdvancedCommerceOfferReason.ACQUISITION);
+        Assertions.assertEquals(500L, offerV1.getPrice());
+        Assertions.assertEquals(AdvancedCommerceOfferPeriod.P1M, offerV1.getPeriod());
+        Assertions.assertEquals("P1M", offerV1.getRawPeriod());
+        Assertions.assertEquals(2, offerV1.getPeriodCount());
+        Assertions.assertEquals(AdvancedCommerceOfferReason.ACQUISITION, offerV1.getReason());
+        assertEqualObjects(offerV1, new AdvancedCommerceOfferV1("P1M", 2, 500L, "ACQUISITION"));
+
+        AdvancedCommerceOneTimeChargeItemV1 item = new AdvancedCommerceOneTimeChargeItemV1("description", "display name", "sku", 1000L);
+        AdvancedCommerceOneTimeChargeCreateRequestV1 oneTimeChargeCreateRequest = new AdvancedCommerceOneTimeChargeCreateRequestV1(REQUEST_INFO, "USD", item, "taxCode");
         Assertions.assertEquals(REQUEST_INFO, oneTimeChargeCreateRequest.getRequestInfo());
         Assertions.assertEquals("USD", oneTimeChargeCreateRequest.getCurrency());
         Assertions.assertEquals("taxCode", oneTimeChargeCreateRequest.getTaxCode());
@@ -559,18 +609,18 @@ public class ConsistencyRulesTest {
         Assertions.assertEquals(true, refundItem.getRevoke());
         Assertions.assertEquals("LEGAL", refundItem.getRawRefundReason());
         assertEqualObjects(refundItem, new AdvancedCommerceRequestRefundItem("sku", AdvancedCommerceRefundReason.LEGAL, AdvancedCommerceRefundType.FULL, true));
-        AdvancedCommerceRequestRefundRequest refundRequest = new AdvancedCommerceRequestRefundRequest(REQUEST_INFO, List.of(refundItem), false);
+        AdvancedCommerceRequestRefundRequestV1 refundRequest = new AdvancedCommerceRequestRefundRequestV1(REQUEST_INFO, List.of(refundItem), false);
         Assertions.assertEquals(REQUEST_INFO, refundRequest.getRequestInfo());
         Assertions.assertEquals(List.of(refundItem), refundRequest.getItems());
         Assertions.assertEquals(false, refundRequest.getRefundRiskingPreference());
 
-        AdvancedCommerceSubscriptionChangeMetadataItem changeMetadataItem = new AdvancedCommerceSubscriptionChangeMetadataItem("current", "LATER");
+        AdvancedCommerceSubscriptionChangeMetadataItemV1 changeMetadataItem = new AdvancedCommerceSubscriptionChangeMetadataItemV1("current", "LATER");
         Assertions.assertEquals("LATER", changeMetadataItem.getRawEffective());
         Assertions.assertEquals("current", changeMetadataItem.getCurrentSku());
 
         AdvancedCommerceDescriptors descriptors = new AdvancedCommerceDescriptors("description", "display name");
-        List<AdvancedCommerceSubscriptionCreateItem> createItems = List.of(new AdvancedCommerceSubscriptionCreateItem("sku", "description", "display name", 1000L));
-        AdvancedCommerceSubscriptionCreateRequest createRequest = new AdvancedCommerceSubscriptionCreateRequest(REQUEST_INFO, "USD", descriptors, createItems, "P1M", "taxCode");
+        List<AdvancedCommerceSubscriptionCreateItemV1> createItems = List.of(new AdvancedCommerceSubscriptionCreateItemV1("sku", "description", "display name").price(1000L));
+        AdvancedCommerceSubscriptionCreateRequestV1 createRequest = new AdvancedCommerceSubscriptionCreateRequestV1(REQUEST_INFO, "USD", descriptors, createItems, "P1M", "taxCode");
         Assertions.assertEquals("USD", createRequest.getCurrency());
         Assertions.assertEquals("taxCode", createRequest.getTaxCode());
         Assertions.assertEquals(AdvancedCommercePeriod.P1M, createRequest.getPeriod());
@@ -578,8 +628,8 @@ public class ConsistencyRulesTest {
         Assertions.assertEquals(createItems, createRequest.getItems());
 
         AdvancedCommerceSubscriptionMigrateDescriptors migrateDescriptors = new AdvancedCommerceSubscriptionMigrateDescriptors("description", "display name");
-        List<AdvancedCommerceSubscriptionMigrateItem> migrateItems = List.of(new AdvancedCommerceSubscriptionMigrateItem("sku", "description", "display name"));
-        AdvancedCommerceSubscriptionMigrateRequest migrateRequest = new AdvancedCommerceSubscriptionMigrateRequest(REQUEST_INFO, migrateDescriptors, migrateItems, "targetProductId", "taxCode");
+        List<AdvancedCommerceSubscriptionMigrateItemV1> migrateItems = List.of(new AdvancedCommerceSubscriptionMigrateItemV1("sku", "description", "display name"));
+        AdvancedCommerceSubscriptionMigrateRequestV1 migrateRequest = new AdvancedCommerceSubscriptionMigrateRequestV1(REQUEST_INFO, migrateDescriptors, migrateItems, "targetProductId", "taxCode");
         Assertions.assertEquals("targetProductId", migrateRequest.getTargetProductId());
         Assertions.assertEquals(migrateDescriptors, migrateRequest.getDescriptors());
         Assertions.assertEquals("taxCode", migrateRequest.getTaxCode());
@@ -614,11 +664,11 @@ public class ConsistencyRulesTest {
             Assertions.assertEquals("P1M", periodChange.getRawPeriod());
         }
 
-        AdvancedCommerceSubscriptionModifyChangeItem changeItem = new AdvancedCommerceSubscriptionModifyChangeItem("sku", "description", "display name",
-                "current", AdvancedCommerceEffective.IMMEDIATELY, 1000L, AdvancedCommerceReason.UPGRADE);
-        AdvancedCommerceSubscriptionModifyChangeItem rawChangeItem = new AdvancedCommerceSubscriptionModifyChangeItem("sku", "description", "display name",
-                "current", "IMMEDIATELY", 1000L, "UPGRADE");
-        for (AdvancedCommerceSubscriptionModifyChangeItem i : List.of(changeItem, rawChangeItem)) {
+        AdvancedCommerceSubscriptionModifyChangeItemV1 changeItem = new AdvancedCommerceSubscriptionModifyChangeItemV1("sku", "description", "display name",
+                "current", AdvancedCommerceEffective.IMMEDIATELY, AdvancedCommerceReason.UPGRADE).price(1000L);
+        AdvancedCommerceSubscriptionModifyChangeItemV1 rawChangeItem = new AdvancedCommerceSubscriptionModifyChangeItemV1("sku", "description", "display name",
+                "current", "IMMEDIATELY", "UPGRADE").price(1000L);
+        for (AdvancedCommerceSubscriptionModifyChangeItemV1 i : List.of(changeItem, rawChangeItem)) {
             Assertions.assertEquals("current", i.getCurrentSku());
             Assertions.assertEquals("description", i.getDescription());
             Assertions.assertEquals("display name", i.getDisplayName());
@@ -636,6 +686,12 @@ public class ConsistencyRulesTest {
         Assertions.assertEquals("display name", oneTimeChargeItem.getDisplayName());
         Assertions.assertEquals("sku", oneTimeChargeItem.getSku());
         Assertions.assertEquals(1000L, oneTimeChargeItem.getPrice());
+
+        AdvancedCommerceOneTimeChargeItemV1 oneTimeChargeItemV1 = new AdvancedCommerceOneTimeChargeItemV1("description", "display name", "sku", 1000L);
+        Assertions.assertEquals("description", oneTimeChargeItemV1.getDescription());
+        Assertions.assertEquals("display name", oneTimeChargeItemV1.getDisplayName());
+        Assertions.assertEquals("sku", oneTimeChargeItemV1.getSku());
+        Assertions.assertEquals(1000L, oneTimeChargeItemV1.getPrice());
 
         BulletPoint bulletPoint = new BulletPoint("text", UUID.fromString("b2c3d4e5-f6a7-8901-b2c3-d4e5f6a78901"), "alt text");
         Assertions.assertEquals("text", bulletPoint.getText());

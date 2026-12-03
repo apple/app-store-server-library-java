@@ -70,6 +70,21 @@ public class JWSRenewalInfoDecodedPayloadTest {
         Assertions.assertEquals(12990L, item.getPriceIncreaseInfo().getPrice());
         Assertions.assertEquals(AdvancedCommercePriceIncreaseInfoStatus.PENDING, item.getPriceIncreaseInfo().getStatus());
         Assertions.assertEquals("PENDING", item.getPriceIncreaseInfo().getRawStatus());
+        AdvancedCommerceBundleItem bundleItem = item.getBundleItem();
+        Assertions.assertNotNull(bundleItem);
+        Assertions.assertEquals("com.example.sku.news", bundleItem.getSku());
+        Assertions.assertEquals("News", bundleItem.getDisplayName());
+        Assertions.assertEquals("Daily news coverage", bundleItem.getDescription());
+        Assertions.assertEquals(4990L, bundleItem.getPrice());
+        Assertions.assertNull(bundleItem.getTaxCode());
+        Assertions.assertEquals(1, item.getPartners().size());
+        Assertions.assertEquals("partner-1", item.getPartners().get(0).getId());
+        Assertions.assertEquals("Example Partner", item.getPartners().get(0).getName());
+        Assertions.assertEquals(2, item.getSeatRenewalPriceTiers().size());
+        Assertions.assertEquals(5, item.getSeatRenewalPriceTiers().get(0).getMaximumSeatQuantity());
+        Assertions.assertEquals(12990L, item.getSeatRenewalPriceTiers().get(0).getPrice());
+        Assertions.assertNull(item.getSeatRenewalPriceTiers().get(1).getMaximumSeatQuantity());
+        Assertions.assertEquals(10990L, item.getSeatRenewalPriceTiers().get(1).getPrice());
         Assertions.assertNotNull(renewalInfo.getCommitmentInfo());
         RenewalCommitmentInfo commitment = renewalInfo.getCommitmentInfo();
         Assertions.assertEquals("com.example.product.commitment", commitment.getCommitmentAutoRenewProductId());
@@ -81,5 +96,10 @@ public class JWSRenewalInfoDecodedPayloadTest {
         Assertions.assertEquals(9990L, commitment.getCommitmentRenewalPrice());
         Assertions.assertEquals(RenewalBillingPlanType.MONTHLY, renewalInfo.getRenewalBillingPlanType());
         Assertions.assertEquals("MONTHLY", renewalInfo.getRawRenewalBillingPlanType());
+        Assertions.assertEquals(6, renewalInfo.getRenewalQuantity());
+        Assertions.assertNotNull(renewalInfo.getMultiSeatInfo());
+        Assertions.assertEquals(1, renewalInfo.getMultiSeatInfo().getRenewalPriceTiers().size());
+        Assertions.assertEquals(4490L, renewalInfo.getMultiSeatInfo().getRenewalPriceTiers().get(0).getPrice());
+        Assertions.assertEquals(6, renewalInfo.getMultiSeatInfo().getRenewalPriceTiers().get(0).getQuantity());
     }
 }

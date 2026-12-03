@@ -82,7 +82,7 @@ public class GroupEntry {
     }
 
     public GroupEntry roles(List<RoleEntry> roles) {
-        this.roles = roles;
+        this.roles = roles != null ? new ArrayList<>(roles) : null;
         return this;
     }
 
@@ -106,7 +106,7 @@ public class GroupEntry {
     }
 
     public void setRoles(List<RoleEntry> roles) {
-        this.roles = roles;
+        this.roles = roles != null ? new ArrayList<>(roles) : null;
     }
 
     public GroupEntry unknownFields(Map<String, Object> unknownFields) {

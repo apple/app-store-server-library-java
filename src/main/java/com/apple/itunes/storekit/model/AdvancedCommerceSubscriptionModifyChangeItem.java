@@ -5,6 +5,8 @@ package com.apple.itunes.storekit.model;
 import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
 
+import java.util.ArrayList;
+import java.util.List;
 import java.util.Objects;
 
 /**
@@ -13,114 +15,125 @@ import java.util.Objects;
  * @see <a href="https://developer.apple.com/documentation/advancedcommerceapi/subscriptionmodifychangeitem">SubscriptionModifyChangeItem</a>
  **/
 @JsonInclude(JsonInclude.Include.NON_NULL)
-public class AdvancedCommerceSubscriptionModifyChangeItem extends AbstractAdvancedCommerceItem {
+public class AdvancedCommerceSubscriptionModifyChangeItem {
+    private static final String SERIALIZED_NAME_SKU = "SKU";
+    private static final String SERIALIZED_NAME_BUNDLE_ITEMS = "bundleItems";
     private static final String SERIALIZED_NAME_CURRENT_SKU = "currentSKU";
-    private static final String SERIALIZED_NAME_EFFECTIVE = "effective";
+    private static final String SERIALIZED_NAME_DESCRIPTION = "description";
+    private static final String SERIALIZED_NAME_DISPLAY_NAME = "displayName";
+    private static final String SERIALIZED_NAME_FINAL_QUANTITY = "finalQuantity";
     private static final String SERIALIZED_NAME_OFFER = "offer";
+    private static final String SERIALIZED_NAME_PARTNERS = "partners";
+    private static final String SERIALIZED_NAME_PERIOD = "period";
     private static final String SERIALIZED_NAME_PRICE = "price";
-    private static final String SERIALIZED_NAME_PRORATED_PRICE = "proratedPrice";
-    private static final String SERIALIZED_NAME_REASON = "reason";
+    private static final String SERIALIZED_NAME_SEAT_PRICE_TIERS = "seatPriceTiers";
+    private static final String SERIALIZED_NAME_TAX_CODE = "taxCode";
+    private static final String SERIALIZED_NAME_TRANSACTION_ID = "transactionId";
 
+    @JsonProperty(SERIALIZED_NAME_SKU)
+    private String sku;
+    @JsonProperty(SERIALIZED_NAME_BUNDLE_ITEMS)
+    private List<AdvancedCommerceModifyBundleItem> bundleItems;
     @JsonProperty(value = SERIALIZED_NAME_CURRENT_SKU, required = true)
     private String currentSku;
-    @JsonProperty(value = SERIALIZED_NAME_EFFECTIVE, required = true)
-    private String effective;
+    @JsonProperty(value = SERIALIZED_NAME_DESCRIPTION, required = true)
+    private String description;
+    @JsonProperty(value = SERIALIZED_NAME_DISPLAY_NAME, required = true)
+    private String displayName;
+    @JsonProperty(SERIALIZED_NAME_FINAL_QUANTITY)
+    private Integer finalQuantity;
     @JsonProperty(SERIALIZED_NAME_OFFER)
     private AdvancedCommerceOffer offer;
-    @JsonProperty(value = SERIALIZED_NAME_PRICE, required = true)
+    @JsonProperty(SERIALIZED_NAME_PARTNERS)
+    private List<AdvancedCommercePartner> partners;
+    @JsonProperty(value = SERIALIZED_NAME_PERIOD, required = true)
+    private String period;
+    @JsonProperty(SERIALIZED_NAME_PRICE)
     private Long price;
-    @JsonProperty(SERIALIZED_NAME_PRORATED_PRICE)
-    private Long proratedPrice;
-    @JsonProperty(value = SERIALIZED_NAME_REASON, required = true)
-    private String reason;
+    @JsonProperty(SERIALIZED_NAME_SEAT_PRICE_TIERS)
+    private List<AdvancedCommerceSeatPriceTier> seatPriceTiers;
+    @JsonProperty(value = SERIALIZED_NAME_TAX_CODE, required = true)
+    private String taxCode;
+    @JsonProperty(SERIALIZED_NAME_TRANSACTION_ID)
+    private String transactionId;
+
+    private static final int MINIMUM_FINAL_QUANTITY = 1;
+    private static final int MAXIMUM_SEAT_PRICE_TIERS_COUNT = 5;
 
     protected AdvancedCommerceSubscriptionModifyChangeItem() {
-        super();
     }
 
     public AdvancedCommerceSubscriptionModifyChangeItem(
-            String sku,
+            String currentSku,
             String description,
             String displayName,
-            String currentSku,
-            AdvancedCommerceEffective effective,
-            Long price,
-            AdvancedCommerceReason reason
+            AdvancedCommercePeriod period,
+            String taxCode
     ) {
-        super(sku, description, displayName);
         this.currentSku = HelperValidationUtils.validateSku(Objects.requireNonNull(currentSku));
-        this.effective = Objects.requireNonNull(effective).getValue();
-        this.price = Objects.requireNonNull(price);
-        this.reason = Objects.requireNonNull(reason).getValue();
+        this.description = HelperValidationUtils.validateDescription(description);
+        this.displayName = HelperValidationUtils.validateDisplayName(displayName);
+        this.period = Objects.requireNonNull(period).getValue();
+        this.taxCode = Objects.requireNonNull(taxCode);
     }
 
     public AdvancedCommerceSubscriptionModifyChangeItem(
-            String sku,
+            String currentSku,
             String description,
             String displayName,
-            String currentSku,
-            String rawEffective,
-            Long price,
-            String rawReason
+            String rawPeriod,
+            String taxCode
     ) {
-        super(sku, description, displayName);
         this.currentSku = HelperValidationUtils.validateSku(Objects.requireNonNull(currentSku));
-        this.effective = Objects.requireNonNull(rawEffective);
-        this.price = Objects.requireNonNull(price);
-        this.reason = Objects.requireNonNull(rawReason);
+        this.description = HelperValidationUtils.validateDescription(description);
+        this.displayName = HelperValidationUtils.validateDisplayName(displayName);
+        this.period = Objects.requireNonNull(rawPeriod);
+        this.taxCode = Objects.requireNonNull(taxCode);
     }
 
-    @Override
-    protected AdvancedCommerceSubscriptionModifyChangeItem self() {
+    public AdvancedCommerceSubscriptionModifyChangeItem sku(String sku) {
+        this.sku = HelperValidationUtils.validateSku(sku);
         return this;
     }
 
-    @Override
-    public AdvancedCommerceSubscriptionModifyChangeItem sku(String sku) {
-        return (AdvancedCommerceSubscriptionModifyChangeItem) super.sku(sku);
-    }
-
-    @Override
-    public AdvancedCommerceSubscriptionModifyChangeItem description(String description) {
-        return (AdvancedCommerceSubscriptionModifyChangeItem) super.description(description);
-    }
-
-    @Override
-    public AdvancedCommerceSubscriptionModifyChangeItem displayName(String displayName) {
-        return (AdvancedCommerceSubscriptionModifyChangeItem) super.displayName(displayName);
-    }
-
     /**
-     * The product identifier of an Apple In-App Purchase product you manage in your own system.
+     * A new SKU for the item.
      *
      * @return SKU
      * @see <a href="https://developer.apple.com/documentation/advancedcommerceapi/sku">SKU</a>
      **/
-    @Override
     public String getSku() {
-        return super.getSku();
+        return sku;
+    }
+
+    public void setSku(String sku) {
+        this.sku = HelperValidationUtils.validateSku(sku);
+    }
+
+    public AdvancedCommerceSubscriptionModifyChangeItem bundleItems(List<AdvancedCommerceModifyBundleItem> bundleItems) {
+        this.bundleItems = bundleItems != null ? new ArrayList<>(HelperValidationUtils.validateItems(bundleItems)) : null;
+        return this;
+    }
+
+    public AdvancedCommerceSubscriptionModifyChangeItem addBundleItem(AdvancedCommerceModifyBundleItem bundleItem) {
+        Objects.requireNonNull(bundleItem);
+        if (this.bundleItems == null) {
+            this.bundleItems = new ArrayList<>();
+        }
+        this.bundleItems.add(bundleItem);
+        return this;
     }
 
     /**
-     * A string you provide that describes a SKU.
-     *
-     * @return description
-     * @see <a href="https://developer.apple.com/documentation/advancedcommerceapi/description">description</a>
+     * @return bundleItems
+     * @see <a href="https://developer.apple.com/documentation/advancedcommerceapi/modifybundleitem">ModifyBundleItem</a>
      **/
-    @Override
-    public String getDescription() {
-        return super.getDescription();
+    public List<AdvancedCommerceModifyBundleItem> getBundleItems() {
+        return bundleItems;
     }
 
-    /**
-     * A string with a product name that you can localize and is suitable for display to customers.
-     *
-     * @return displayName
-     * @see <a href="https://developer.apple.com/documentation/advancedcommerceapi/displayname">displayName</a>
-     **/
-    @Override
-    public String getDisplayName() {
-        return super.getDisplayName();
+    public void setBundleItems(List<AdvancedCommerceModifyBundleItem> bundleItems) {
+        this.bundleItems = bundleItems != null ? new ArrayList<>(HelperValidationUtils.validateItems(bundleItems)) : null;
     }
 
     public AdvancedCommerceSubscriptionModifyChangeItem currentSku(String currentSku) {
@@ -129,7 +142,7 @@ public class AdvancedCommerceSubscriptionModifyChangeItem extends AbstractAdvanc
     }
 
     /**
-     * The product identifier of an Apple In-App Purchase product you manage in your own system.
+     * The item’s current SKU.
      *
      * @return currentSKU
      * @see <a href="https://developer.apple.com/documentation/advancedcommerceapi/sku">SKU</a>
@@ -142,34 +155,68 @@ public class AdvancedCommerceSubscriptionModifyChangeItem extends AbstractAdvanc
         this.currentSku = HelperValidationUtils.validateSku(Objects.requireNonNull(currentSku));
     }
 
-    public AdvancedCommerceSubscriptionModifyChangeItem effective(AdvancedCommerceEffective effective) {
-        this.effective = Objects.requireNonNull(effective).getValue();
+    public AdvancedCommerceSubscriptionModifyChangeItem description(String description) {
+        this.description = HelperValidationUtils.validateDescription(description);
         return this;
     }
 
     /**
-     * A string value that indicates when a requested change to an auto-renewable subscription goes into effect.
+     * A string you provide that describes a SKU.
      *
-     * @return effective
-     * @see <a href="https://developer.apple.com/documentation/advancedcommerceapi/effective">effective</a>
+     * @return description
+     * @see <a href="https://developer.apple.com/documentation/advancedcommerceapi/description">description</a>
      **/
-    public AdvancedCommerceEffective getEffective() {
-        return AdvancedCommerceEffective.fromValue(effective);
+    public String getDescription() {
+        return description;
+    }
+
+    public void setDescription(String description) {
+        this.description = HelperValidationUtils.validateDescription(description);
+    }
+
+    public AdvancedCommerceSubscriptionModifyChangeItem displayName(String displayName) {
+        this.displayName = HelperValidationUtils.validateDisplayName(displayName);
+        return this;
     }
 
     /**
-     * @see #getEffective()
+     * A string with a product name that you can localize and is suitable for display to customers.
+     *
+     * @return displayName
+     * @see <a href="https://developer.apple.com/documentation/advancedcommerceapi/displayname">displayName</a>
      **/
-    public String getRawEffective() {
-        return effective;
+    public String getDisplayName() {
+        return displayName;
     }
 
-    public void setEffective(AdvancedCommerceEffective effective) {
-        this.effective = Objects.requireNonNull(effective).getValue();
+    public void setDisplayName(String displayName) {
+        this.displayName = HelperValidationUtils.validateDisplayName(displayName);
     }
 
-    public void setRawEffective(String rawEffective) {
-        this.effective = Objects.requireNonNull(rawEffective);
+    public AdvancedCommerceSubscriptionModifyChangeItem finalQuantity(Integer finalQuantity) {
+        this.finalQuantity = validateFinalQuantity(finalQuantity);
+        return this;
+    }
+
+    /**
+     * The total number of seats for an item that a customer buys as a multiseat purchase, after the change.
+     *
+     * @return finalQuantity
+     * @see <a href="https://developer.apple.com/documentation/advancedcommerceapi/finalquantity">finalQuantity</a>
+     **/
+    public Integer getFinalQuantity() {
+        return finalQuantity;
+    }
+
+    public void setFinalQuantity(Integer finalQuantity) {
+        this.finalQuantity = validateFinalQuantity(finalQuantity);
+    }
+
+    private Integer validateFinalQuantity(Integer finalQuantity) {
+        if (finalQuantity != null && finalQuantity < MINIMUM_FINAL_QUANTITY) {
+            throw new IllegalArgumentException("finalQuantity must be at least " + MINIMUM_FINAL_QUANTITY);
+        }
+        return finalQuantity;
     }
 
     public AdvancedCommerceSubscriptionModifyChangeItem offer(AdvancedCommerceOffer offer) {
@@ -191,13 +238,71 @@ public class AdvancedCommerceSubscriptionModifyChangeItem extends AbstractAdvanc
         this.offer = offer;
     }
 
-    public AdvancedCommerceSubscriptionModifyChangeItem price(Long price) {
-        this.price = Objects.requireNonNull(price);
+    public AdvancedCommerceSubscriptionModifyChangeItem partners(List<AdvancedCommercePartner> partners) {
+        this.partners = partners != null ? new ArrayList<>(HelperValidationUtils.validateItems(partners)) : null;
+        return this;
+    }
+
+    public AdvancedCommerceSubscriptionModifyChangeItem addPartner(AdvancedCommercePartner partner) {
+        Objects.requireNonNull(partner);
+        if (this.partners == null) {
+            this.partners = new ArrayList<>();
+        }
+        this.partners.add(partner);
         return this;
     }
 
     /**
-     * A price, in milliunits of a currency, for an Advanced Commerce API SKU.
+     * The identifier and name of a mini app partner associated with a purchase.
+     *
+     * @return partners
+     * @see <a href="https://developer.apple.com/documentation/advancedcommerceapi/partner">Partner</a>
+     **/
+    public List<AdvancedCommercePartner> getPartners() {
+        return partners;
+    }
+
+    public void setPartners(List<AdvancedCommercePartner> partners) {
+        this.partners = partners != null ? new ArrayList<>(HelperValidationUtils.validateItems(partners)) : null;
+    }
+
+    public AdvancedCommerceSubscriptionModifyChangeItem period(AdvancedCommercePeriod period) {
+        this.period = Objects.requireNonNull(period).getValue();
+        return this;
+    }
+
+    /**
+     * The duration of a single cycle of an auto-renewable subscription.
+     *
+     * @return period
+     * @see <a href="https://developer.apple.com/documentation/advancedcommerceapi/period">period</a>
+     **/
+    public AdvancedCommercePeriod getPeriod() {
+        return AdvancedCommercePeriod.fromValue(period);
+    }
+
+    /**
+     * @see #getPeriod()
+     **/
+    public String getRawPeriod() {
+        return period;
+    }
+
+    public void setPeriod(AdvancedCommercePeriod period) {
+        this.period = Objects.requireNonNull(period).getValue();
+    }
+
+    public void setRawPeriod(String rawPeriod) {
+        this.period = Objects.requireNonNull(rawPeriod);
+    }
+
+    public AdvancedCommerceSubscriptionModifyChangeItem price(Long price) {
+        this.price = price;
+        return this;
+    }
+
+    /**
+     * The price of the item.
      *
      * @return price
      * @see <a href="https://developer.apple.com/documentation/advancedcommerceapi/price">price</a>
@@ -207,54 +312,85 @@ public class AdvancedCommerceSubscriptionModifyChangeItem extends AbstractAdvanc
     }
 
     public void setPrice(Long price) {
-        this.price = Objects.requireNonNull(price);
+        this.price = price;
     }
 
-    public AdvancedCommerceSubscriptionModifyChangeItem proratedPrice(Long proratedPrice) {
-        this.proratedPrice = proratedPrice;
+    public AdvancedCommerceSubscriptionModifyChangeItem seatPriceTiers(List<AdvancedCommerceSeatPriceTier> seatPriceTiers) {
+        this.seatPriceTiers = seatPriceTiers != null ? new ArrayList<>(validateSeatPriceTiers(HelperValidationUtils.validateItems(seatPriceTiers))) : null;
+        return this;
+    }
+
+    public AdvancedCommerceSubscriptionModifyChangeItem addSeatPriceTier(AdvancedCommerceSeatPriceTier seatPriceTier) {
+        Objects.requireNonNull(seatPriceTier);
+        if (this.seatPriceTiers == null) {
+            this.seatPriceTiers = new ArrayList<>();
+        }
+        if (this.seatPriceTiers.size() >= MAXIMUM_SEAT_PRICE_TIERS_COUNT) {
+            throw new IllegalArgumentException("seatPriceTiers count exceeds the maximum allowed");
+        }
+        this.seatPriceTiers.add(seatPriceTier);
         return this;
     }
 
     /**
-     * A prorated price, in milliunits of a currency, for an Advanced Commerce API SKU.
+     * The volume price tiers for an item that a customer buys as a multiseat purchase, from the most expensive tier to the least expensive.
      *
-     * @return proratedPrice
-     * @see <a href="https://developer.apple.com/documentation/advancedcommerceapi/proratedprice">proratedPrice</a>
+     * @return seatPriceTiers
+     * @see <a href="https://developer.apple.com/documentation/advancedcommerceapi/seatpricetier">SeatPriceTier</a>
      **/
-    public Long getProratedPrice() {
-        return proratedPrice;
+    public List<AdvancedCommerceSeatPriceTier> getSeatPriceTiers() {
+        return seatPriceTiers;
     }
 
-    public void setProratedPrice(Long proratedPrice) {
-        this.proratedPrice = proratedPrice;
+    public void setSeatPriceTiers(List<AdvancedCommerceSeatPriceTier> seatPriceTiers) {
+        this.seatPriceTiers = seatPriceTiers != null ? new ArrayList<>(validateSeatPriceTiers(HelperValidationUtils.validateItems(seatPriceTiers))) : null;
     }
 
-    public AdvancedCommerceSubscriptionModifyChangeItem reason(AdvancedCommerceReason reason) {
-        this.reason = Objects.requireNonNull(reason).getValue();
+    private List<AdvancedCommerceSeatPriceTier> validateSeatPriceTiers(List<AdvancedCommerceSeatPriceTier> seatPriceTiers) {
+        if (seatPriceTiers != null) {
+            if (seatPriceTiers.size() > MAXIMUM_SEAT_PRICE_TIERS_COUNT) {
+                throw new IllegalArgumentException("seatPriceTiers count exceeds the maximum allowed");
+            }
+        }
+        return seatPriceTiers;
+    }
+
+    public AdvancedCommerceSubscriptionModifyChangeItem taxCode(String taxCode) {
+        this.taxCode = Objects.requireNonNull(taxCode);
         return this;
     }
 
     /**
-     * @return reason
-     * @see <a href="https://developer.apple.com/documentation/advancedcommerceapi/subscriptionmodifychangeitem">SubscriptionModifyChangeItem</a>
+     * A tax code that applies to a SKU.
+     *
+     * @return taxCode
+     * @see <a href="https://developer.apple.com/documentation/advancedcommerceapi/taxcode">taxCode</a>
      **/
-    public AdvancedCommerceReason getReason() {
-        return AdvancedCommerceReason.fromValue(reason);
+    public String getTaxCode() {
+        return taxCode;
+    }
+
+    public void setTaxCode(String taxCode) {
+        this.taxCode = Objects.requireNonNull(taxCode);
+    }
+
+    public AdvancedCommerceSubscriptionModifyChangeItem transactionId(String transactionId) {
+        this.transactionId = transactionId;
+        return this;
     }
 
     /**
-     * @see #getReason()
+     * A unique identifier that the App Store generates for a transaction.
+     *
+     * @return transactionId
+     * @see <a href="https://developer.apple.com/documentation/advancedcommerceapi/transactionid">transactionId</a>
      **/
-    public String getRawReason() {
-        return reason;
+    public String getTransactionId() {
+        return transactionId;
     }
 
-    public void setReason(AdvancedCommerceReason reason) {
-        this.reason = Objects.requireNonNull(reason).getValue();
-    }
-
-    public void setRawReason(String rawReason) {
-        this.reason = Objects.requireNonNull(rawReason);
+    public void setTransactionId(String transactionId) {
+        this.transactionId = transactionId;
     }
 
     @Override
@@ -265,35 +401,43 @@ public class AdvancedCommerceSubscriptionModifyChangeItem extends AbstractAdvanc
         if (o == null || getClass() != o.getClass()) {
             return false;
         }
-        if (!super.equals(o)) {
-            return false;
-        }
         AdvancedCommerceSubscriptionModifyChangeItem advancedCommerceSubscriptionModifyChangeItem = (AdvancedCommerceSubscriptionModifyChangeItem) o;
-        return Objects.equals(this.currentSku, advancedCommerceSubscriptionModifyChangeItem.currentSku) &&
-                Objects.equals(this.effective, advancedCommerceSubscriptionModifyChangeItem.effective) &&
+        return Objects.equals(this.sku, advancedCommerceSubscriptionModifyChangeItem.sku) &&
+                Objects.equals(this.bundleItems, advancedCommerceSubscriptionModifyChangeItem.bundleItems) &&
+                Objects.equals(this.currentSku, advancedCommerceSubscriptionModifyChangeItem.currentSku) &&
+                Objects.equals(this.description, advancedCommerceSubscriptionModifyChangeItem.description) &&
+                Objects.equals(this.displayName, advancedCommerceSubscriptionModifyChangeItem.displayName) &&
+                Objects.equals(this.finalQuantity, advancedCommerceSubscriptionModifyChangeItem.finalQuantity) &&
                 Objects.equals(this.offer, advancedCommerceSubscriptionModifyChangeItem.offer) &&
+                Objects.equals(this.partners, advancedCommerceSubscriptionModifyChangeItem.partners) &&
+                Objects.equals(this.period, advancedCommerceSubscriptionModifyChangeItem.period) &&
                 Objects.equals(this.price, advancedCommerceSubscriptionModifyChangeItem.price) &&
-                Objects.equals(this.proratedPrice, advancedCommerceSubscriptionModifyChangeItem.proratedPrice) &&
-                Objects.equals(this.reason, advancedCommerceSubscriptionModifyChangeItem.reason);
+                Objects.equals(this.seatPriceTiers, advancedCommerceSubscriptionModifyChangeItem.seatPriceTiers) &&
+                Objects.equals(this.taxCode, advancedCommerceSubscriptionModifyChangeItem.taxCode) &&
+                Objects.equals(this.transactionId, advancedCommerceSubscriptionModifyChangeItem.transactionId);
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(super.hashCode(), currentSku, effective, offer, price, proratedPrice, reason);
+        return Objects.hash(sku, bundleItems, currentSku, description, displayName, finalQuantity, offer, partners, period, price, seatPriceTiers, taxCode, transactionId);
     }
 
     @Override
     public String toString() {
         return "AdvancedCommerceSubscriptionModifyChangeItem{" +
-                "sku='" + getSku() + '\'' +
-                ", description='" + getDescription() + '\'' +
-                ", displayName='" + getDisplayName() + '\'' +
+                "sku='" + sku + '\'' +
+                ", bundleItems=" + bundleItems +
                 ", currentSku='" + currentSku + '\'' +
-                ", effective='" + effective + '\'' +
+                ", description='" + description + '\'' +
+                ", displayName='" + displayName + '\'' +
+                ", finalQuantity=" + finalQuantity +
                 ", offer=" + offer +
+                ", partners=" + partners +
+                ", period='" + period + '\'' +
                 ", price=" + price +
-                ", proratedPrice=" + proratedPrice +
-                ", reason='" + reason + '\'' +
+                ", seatPriceTiers=" + seatPriceTiers +
+                ", taxCode='" + taxCode + '\'' +
+                ", transactionId='" + transactionId + '\'' +
                 '}';
     }
 }

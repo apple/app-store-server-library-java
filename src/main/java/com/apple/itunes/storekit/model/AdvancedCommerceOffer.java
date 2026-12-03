@@ -28,7 +28,7 @@ public class AdvancedCommerceOffer {
     private Integer periodCount;
     @JsonProperty(value = SERIALIZED_NAME_PRICE, required = true)
     private Long price;
-    @JsonProperty(value = SERIALIZED_NAME_REASON, required = true)
+    @JsonProperty(SERIALIZED_NAME_REASON)
     private String reason;
     @JsonAnySetter
     private Map<String, Object> unknownFields;
@@ -36,29 +36,21 @@ public class AdvancedCommerceOffer {
     protected AdvancedCommerceOffer() {
     }
 
-    public AdvancedCommerceOffer(
-            AdvancedCommerceOfferPeriod period,
-            Integer periodCount,
-            Long price,
-            AdvancedCommerceOfferReason reason
-    ) {
+    public AdvancedCommerceOffer(AdvancedCommerceOfferPeriod period, Integer periodCount, Long price) {
         this.period = Objects.requireNonNull(period).getValue();
         this.periodCount = HelperValidationUtils.validatePeriodCount(periodCount);
         this.price = Objects.requireNonNull(price);
-        this.reason = Objects.requireNonNull(reason).getValue();
     }
 
     @JsonCreator
     public AdvancedCommerceOffer(
             @JsonProperty(value = SERIALIZED_NAME_PERIOD, required = true) String rawPeriod,
             @JsonProperty(value = SERIALIZED_NAME_PERIOD_COUNT, required = true) Integer periodCount,
-            @JsonProperty(value = SERIALIZED_NAME_PRICE, required = true) Long price,
-            @JsonProperty(value = SERIALIZED_NAME_REASON, required = true) String rawReason
+            @JsonProperty(value = SERIALIZED_NAME_PRICE, required = true) Long price
     ) {
         this.period = Objects.requireNonNull(rawPeriod);
         this.periodCount = HelperValidationUtils.validatePeriodCount(periodCount);
         this.price = Objects.requireNonNull(price);
-        this.reason = Objects.requireNonNull(rawReason);
     }
 
     public AdvancedCommerceOffer period(AdvancedCommerceOfferPeriod period) {
@@ -130,15 +122,13 @@ public class AdvancedCommerceOffer {
     }
 
     public AdvancedCommerceOffer reason(AdvancedCommerceOfferReason reason) {
-        this.reason = Objects.requireNonNull(reason).getValue();
+        this.reason = reason != null ? reason.getValue() : null;
         return this;
     }
 
     /**
-     * The reason for the offer.
-     *
      * @return reason
-     * @see <a href="https://developer.apple.com/documentation/advancedcommerceapi/offer">Offer</a>
+     * @see <a href="https://developer.apple.com/documentation/appstoreserverapi/advancedcommercereason">advancedCommerceReason</a>
      **/
     public AdvancedCommerceOfferReason getReason() {
         return AdvancedCommerceOfferReason.fromValue(reason);
@@ -152,11 +142,11 @@ public class AdvancedCommerceOffer {
     }
 
     public void setReason(AdvancedCommerceOfferReason reason) {
-        this.reason = Objects.requireNonNull(reason).getValue();
+        this.reason = reason != null ? reason.getValue() : null;
     }
 
     public void setRawReason(String rawReason) {
-        this.reason = Objects.requireNonNull(rawReason);
+        this.reason = rawReason;
     }
 
     public AdvancedCommerceOffer unknownFields(Map<String, Object> unknownFields) {

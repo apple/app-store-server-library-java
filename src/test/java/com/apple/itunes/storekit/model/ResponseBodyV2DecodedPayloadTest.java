@@ -218,4 +218,28 @@ public class ResponseBodyV2DecodedPayloadTest {
         Assertions.assertEquals("com.example", notification.getAppData().getBundleId());
         Assertions.assertEquals("signed_app_transaction_info_value", notification.getAppData().getSignedAppTransactionInfo());
     }
+
+    @Test
+    public void testUnclaimSeatsNotificationDecoding() throws IOException, NoSuchAlgorithmException, VerificationException {
+        String signedNotification = SignedDataCreator.createSignedDataFromJson("models/signedUnclaimSeatsNotification.json");
+
+        ResponseBodyV2DecodedPayload notification = TestingUtility.getSignedPayloadVerifier().verifyAndDecodeNotification(signedNotification);
+
+        Assertions.assertEquals(NotificationTypeV2.UNCLAIM_SEATS, notification.getNotificationType());
+        Assertions.assertEquals("UNCLAIM_SEATS", notification.getRawNotificationType());
+        Assertions.assertNull(notification.getSubtype());
+        Assertions.assertEquals("002e14d5-51f5-4503-b5a8-c3a1af68eb20", notification.getNotificationUUID());
+        Assertions.assertEquals("2.0", notification.getVersion());
+        Assertions.assertEquals(1698148900000L, notification.getSignedDate());
+        Assertions.assertNull(notification.getData());
+        Assertions.assertNull(notification.getAppData());
+        Assertions.assertNotNull(notification.getUnclaimInfo());
+        UnclaimInfo unclaimInfo = notification.getUnclaimInfo();
+        Assertions.assertEquals(41234L, unclaimInfo.getAppAppleId());
+        Assertions.assertEquals("com.example", unclaimInfo.getBundleId());
+        Assertions.assertEquals(Environment.LOCAL_TESTING, unclaimInfo.getEnvironment());
+        Assertions.assertEquals("LocalTesting", unclaimInfo.getRawEnvironment());
+        Assertions.assertEquals("12345", unclaimInfo.getOriginalTransactionId());
+        Assertions.assertEquals(List.of(UUID.fromString("8b2c4c4b-3a6f-4e1b-9d8e-6f0a1b2c3d4e"), UUID.fromString("1f0e2d3c-4b5a-4968-8776-655443322110")), unclaimInfo.getUnclaimSeatIds());
+    }
 }

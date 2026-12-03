@@ -20,6 +20,7 @@ public class ResponseBodyV2DecodedPayload implements DecodedSignedData {
     private static final String SERIALIZED_NAME_SUMMARY = "summary";
     private static final String SERIALIZED_NAME_EXTERNAL_PURCHASE_TOKEN = "externalPurchaseToken";
     private static final String SERIALIZED_NAME_APP_DATA = "appData";
+    private static final String SERIALIZED_NAME_UNCLAIM_INFO = "unclaimInfo";
     private static final String SERIALIZED_NAME_VERSION = "version";
     private static final String SERIALIZED_NAME_SIGNED_DATE = "signedDate";
     private static final String SERIALIZED_NAME_NOTIFICATION_UUID = "notificationUUID";
@@ -36,6 +37,8 @@ public class ResponseBodyV2DecodedPayload implements DecodedSignedData {
     private ExternalPurchaseToken externalPurchaseToken;
     @JsonProperty(SERIALIZED_NAME_APP_DATA)
     private AppData appData;
+    @JsonProperty(SERIALIZED_NAME_UNCLAIM_INFO)
+    private UnclaimInfo unclaimInfo;
     @JsonProperty(SERIALIZED_NAME_VERSION)
     private String version;
     @JsonProperty(SERIALIZED_NAME_SIGNED_DATE)
@@ -184,6 +187,25 @@ public class ResponseBodyV2DecodedPayload implements DecodedSignedData {
         this.appData = appData;
     }
 
+    public ResponseBodyV2DecodedPayload unclaimInfo(UnclaimInfo unclaimInfo) {
+        this.unclaimInfo = unclaimInfo;
+        return this;
+    }
+
+    /**
+     * The object that identifies the seats that the App Store unclaimed in a group subscription that uses developer-hosted invitations.
+     *
+     * @return unclaimInfo
+     * @see <a href="https://developer.apple.com/documentation/appstoreservernotifications/unclaiminfo">unclaimInfo</a>
+     **/
+    public UnclaimInfo getUnclaimInfo() {
+        return unclaimInfo;
+    }
+
+    public void setUnclaimInfo(UnclaimInfo unclaimInfo) {
+        this.unclaimInfo = unclaimInfo;
+    }
+
     public ResponseBodyV2DecodedPayload version(String version) {
         this.version = version;
         return this;
@@ -274,6 +296,7 @@ public class ResponseBodyV2DecodedPayload implements DecodedSignedData {
                 Objects.equals(this.summary, responseBodyV2DecodedPayload.summary) &&
                 Objects.equals(this.externalPurchaseToken, responseBodyV2DecodedPayload.externalPurchaseToken) &&
                 Objects.equals(this.appData, responseBodyV2DecodedPayload.appData) &&
+                Objects.equals(this.unclaimInfo, responseBodyV2DecodedPayload.unclaimInfo) &&
                 Objects.equals(this.version, responseBodyV2DecodedPayload.version) &&
                 Objects.equals(this.signedDate, responseBodyV2DecodedPayload.signedDate) &&
                 Objects.equals(this.notificationUUID, responseBodyV2DecodedPayload.notificationUUID) &&
@@ -282,7 +305,7 @@ public class ResponseBodyV2DecodedPayload implements DecodedSignedData {
 
     @Override
     public int hashCode() {
-        return Objects.hash(notificationType, subtype, data, summary, externalPurchaseToken, appData, version, signedDate, notificationUUID, unknownFields);
+        return Objects.hash(notificationType, subtype, data, summary, externalPurchaseToken, appData, unclaimInfo, version, signedDate, notificationUUID, unknownFields);
     }
 
     @Override
@@ -294,6 +317,7 @@ public class ResponseBodyV2DecodedPayload implements DecodedSignedData {
                 ", summary=" + summary +
                 ", externalPurchaseToken=" + externalPurchaseToken +
                 ", appData=" + appData +
+                ", unclaimInfo=" + unclaimInfo +
                 ", version='" + version + '\'' +
                 ", signedDate=" + signedDate +
                 ", notificationUUID='" + notificationUUID + '\'' +

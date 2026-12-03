@@ -5,7 +5,6 @@ package com.apple.itunes.storekit.model;
 import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
 
-import java.util.List;
 import java.util.Objects;
 
 /**
@@ -16,15 +15,15 @@ import java.util.Objects;
 @JsonInclude(JsonInclude.Include.NON_NULL)
 public class AdvancedCommerceRequestRefundRequest extends AdvancedCommerceRequest<AdvancedCommerceRequestRefundRequest> {
     private static final String SERIALIZED_NAME_CURRENCY = "currency";
-    private static final String SERIALIZED_NAME_ITEMS = "items";
+    private static final String SERIALIZED_NAME_REFUND_ITEM = "refundItem";
     private static final String SERIALIZED_NAME_REFUND_RISKING_PREFERENCE = "refundRiskingPreference";
     private static final String SERIALIZED_NAME_STOREFRONT = "storefront";
 
     @JsonProperty(SERIALIZED_NAME_CURRENCY)
     private String currency;
-    @JsonProperty(value = SERIALIZED_NAME_ITEMS, required = true)
-    private List<AdvancedCommerceRequestRefundItem> items;
-    @JsonProperty(value = SERIALIZED_NAME_REFUND_RISKING_PREFERENCE, required = true)
+    @JsonProperty(value = SERIALIZED_NAME_REFUND_ITEM, required = true)
+    private AdvancedCommerceRefundItem refundItem;
+    @JsonProperty(SERIALIZED_NAME_REFUND_RISKING_PREFERENCE)
     private Boolean refundRiskingPreference;
     @JsonProperty(SERIALIZED_NAME_STOREFRONT)
     private String storefront;
@@ -35,12 +34,10 @@ public class AdvancedCommerceRequestRefundRequest extends AdvancedCommerceReques
 
     public AdvancedCommerceRequestRefundRequest(
             AdvancedCommerceRequestInfo requestInfo,
-            List<AdvancedCommerceRequestRefundItem> items,
-            Boolean refundRiskingPreference
+            AdvancedCommerceRefundItem refundItem
     ) {
         super(requestInfo);
-        this.items = HelperValidationUtils.validateItems(items);
-        this.refundRiskingPreference = Objects.requireNonNull(refundRiskingPreference);
+        this.refundItem = Objects.requireNonNull(refundItem);
     }
 
     @Override
@@ -78,33 +75,27 @@ public class AdvancedCommerceRequestRefundRequest extends AdvancedCommerceReques
         this.currency = currency;
     }
 
-    public AdvancedCommerceRequestRefundRequest items(List<AdvancedCommerceRequestRefundItem> items) {
-        this.items = HelperValidationUtils.validateItems(items);
-        return this;
-    }
-
-    public AdvancedCommerceRequestRefundRequest addItem(AdvancedCommerceRequestRefundItem item) {
-        Objects.requireNonNull(item);
-        this.items.add(item);
+    public AdvancedCommerceRequestRefundRequest refundItem(AdvancedCommerceRefundItem refundItem) {
+        this.refundItem = Objects.requireNonNull(refundItem);
         return this;
     }
 
     /**
-     * Information about the refund request for an item, such as its SKU, the refund amount, reason, and type.
+     * Information about the item to refund, such as its SKU, the type of refund, and whether to revoke entitlement.
      *
-     * @return items
-     * @see <a href="https://developer.apple.com/documentation/advancedcommerceapi/requestrefunditem">RequestRefundItem</a>
+     * @return refundItem
+     * @see <a href="https://developer.apple.com/documentation/advancedcommerceapi/refunditem">RefundItem</a>
      **/
-    public List<AdvancedCommerceRequestRefundItem> getItems() {
-        return items;
+    public AdvancedCommerceRefundItem getRefundItem() {
+        return refundItem;
     }
 
-    public void setItems(List<AdvancedCommerceRequestRefundItem> items) {
-        this.items = HelperValidationUtils.validateItems(items);
+    public void setRefundItem(AdvancedCommerceRefundItem refundItem) {
+        this.refundItem = Objects.requireNonNull(refundItem);
     }
 
     public AdvancedCommerceRequestRefundRequest refundRiskingPreference(Boolean refundRiskingPreference) {
-        this.refundRiskingPreference = Objects.requireNonNull(refundRiskingPreference);
+        this.refundRiskingPreference = refundRiskingPreference;
         return this;
     }
 
@@ -119,7 +110,7 @@ public class AdvancedCommerceRequestRefundRequest extends AdvancedCommerceReques
     }
 
     public void setRefundRiskingPreference(Boolean refundRiskingPreference) {
-        this.refundRiskingPreference = Objects.requireNonNull(refundRiskingPreference);
+        this.refundRiskingPreference = refundRiskingPreference;
     }
 
     public AdvancedCommerceRequestRefundRequest storefront(String storefront) {
@@ -154,14 +145,14 @@ public class AdvancedCommerceRequestRefundRequest extends AdvancedCommerceReques
         }
         AdvancedCommerceRequestRefundRequest advancedCommerceRequestRefundRequest = (AdvancedCommerceRequestRefundRequest) o;
         return Objects.equals(this.currency, advancedCommerceRequestRefundRequest.currency) &&
-                Objects.equals(this.items, advancedCommerceRequestRefundRequest.items) &&
+                Objects.equals(this.refundItem, advancedCommerceRequestRefundRequest.refundItem) &&
                 Objects.equals(this.refundRiskingPreference, advancedCommerceRequestRefundRequest.refundRiskingPreference) &&
                 Objects.equals(this.storefront, advancedCommerceRequestRefundRequest.storefront);
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(super.hashCode(), currency, items, refundRiskingPreference, storefront);
+        return Objects.hash(super.hashCode(), currency, refundItem, refundRiskingPreference, storefront);
     }
 
     @Override
@@ -169,7 +160,7 @@ public class AdvancedCommerceRequestRefundRequest extends AdvancedCommerceReques
         return "AdvancedCommerceRequestRefundRequest{" +
                 "requestInfo=" + getRequestInfo() +
                 ", currency='" + currency + '\'' +
-                ", items=" + items +
+                ", refundItem=" + refundItem +
                 ", refundRiskingPreference=" + refundRiskingPreference +
                 ", storefront='" + storefront + '\'' +
                 '}';

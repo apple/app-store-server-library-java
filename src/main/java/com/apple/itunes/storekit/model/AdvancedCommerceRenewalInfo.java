@@ -74,7 +74,7 @@ public class AdvancedCommerceRenewalInfo {
     }
 
     public AdvancedCommerceRenewalInfo items(List<AdvancedCommerceRenewalItem> items) {
-        this.items = items;
+        this.items = items != null ? new ArrayList<>(items) : null;
         return this;
     }
 
@@ -96,7 +96,7 @@ public class AdvancedCommerceRenewalInfo {
     }
 
     public void setItems(List<AdvancedCommerceRenewalItem> items) {
-        this.items = items;
+        this.items = items != null ? new ArrayList<>(items) : null;
     }
 
     public AdvancedCommerceRenewalInfo period(AdvancedCommercePeriod period) {
@@ -133,6 +133,8 @@ public class AdvancedCommerceRenewalInfo {
     }
 
     /**
+     * The request reference identifier from the most recent Advanced Commerce API request that applies to the transaction.
+     *
      * @return requestReferenceId
      * @see <a href="https://developer.apple.com/documentation/appstoreserverapi/advancedcommercerequestreferenceid">advancedCommerceRequestReferenceId</a>
      **/

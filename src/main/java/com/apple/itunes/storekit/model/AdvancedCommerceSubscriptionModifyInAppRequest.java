@@ -17,37 +17,25 @@ import java.util.Objects;
 @JsonInclude(JsonInclude.Include.NON_NULL)
 public class AdvancedCommerceSubscriptionModifyInAppRequest extends AbstractAdvancedCommerceInAppRequest<AdvancedCommerceSubscriptionModifyInAppRequest> {
     private static final String OPERATION = "MODIFY_SUBSCRIPTION";
-    private static final String VERSION = "1";
+    private static final String VERSION = "2";
 
-    private static final String SERIALIZED_NAME_ADD_ITEMS = "addItems";
     private static final String SERIALIZED_NAME_CHANGE_ITEMS = "changeItems";
     private static final String SERIALIZED_NAME_CURRENCY = "currency";
-    private static final String SERIALIZED_NAME_DESCRIPTORS = "descriptors";
-    private static final String SERIALIZED_NAME_PERIOD_CHANGE = "periodChange";
-    private static final String SERIALIZED_NAME_REMOVE_ITEMS = "removeItems";
-    private static final String SERIALIZED_NAME_RETAIN_BILLING_CYCLE = "retainBillingCycle";
+    private static final String SERIALIZED_NAME_DISPLAY_NAME = "displayName";
+    private static final String SERIALIZED_NAME_EFFECTIVE = "effective";
     private static final String SERIALIZED_NAME_STOREFRONT = "storefront";
-    private static final String SERIALIZED_NAME_TAX_CODE = "taxCode";
     private static final String SERIALIZED_NAME_TRANSACTION_ID = "transactionId";
 
-    @JsonProperty(SERIALIZED_NAME_ADD_ITEMS)
-    private List<AdvancedCommerceSubscriptionModifyAddItem> addItems;
-    @JsonProperty(SERIALIZED_NAME_CHANGE_ITEMS)
+    @JsonProperty(value = SERIALIZED_NAME_CHANGE_ITEMS, required = true)
     private List<AdvancedCommerceSubscriptionModifyChangeItem> changeItems;
-    @JsonProperty(SERIALIZED_NAME_CURRENCY)
+    @JsonProperty(value = SERIALIZED_NAME_CURRENCY, required = true)
     private String currency;
-    @JsonProperty(SERIALIZED_NAME_DESCRIPTORS)
-    private AdvancedCommerceSubscriptionModifyDescriptors descriptors;
-    @JsonProperty(SERIALIZED_NAME_PERIOD_CHANGE)
-    private AdvancedCommerceSubscriptionModifyPeriodChange periodChange;
-    @JsonProperty(SERIALIZED_NAME_REMOVE_ITEMS)
-    private List<AdvancedCommerceSubscriptionModifyRemoveItem> removeItems;
-    @JsonProperty(value = SERIALIZED_NAME_RETAIN_BILLING_CYCLE, required = true)
-    private Boolean retainBillingCycle;
+    @JsonProperty(SERIALIZED_NAME_DISPLAY_NAME)
+    private String displayName;
+    @JsonProperty(value = SERIALIZED_NAME_EFFECTIVE, required = true)
+    private String effective;
     @JsonProperty(SERIALIZED_NAME_STOREFRONT)
     private String storefront;
-    @JsonProperty(SERIALIZED_NAME_TAX_CODE)
-    private String taxCode;
     @JsonProperty(value = SERIALIZED_NAME_TRANSACTION_ID, required = true)
     private String transactionId;
 
@@ -57,11 +45,29 @@ public class AdvancedCommerceSubscriptionModifyInAppRequest extends AbstractAdva
 
     public AdvancedCommerceSubscriptionModifyInAppRequest(
             AdvancedCommerceRequestInfo requestInfo,
-            Boolean retainBillingCycle,
+            List<AdvancedCommerceSubscriptionModifyChangeItem> changeItems,
+            String currency,
+            AdvancedCommerceEffective effective,
             String transactionId
     ) {
         super(OPERATION, VERSION, requestInfo);
-        this.retainBillingCycle = Objects.requireNonNull(retainBillingCycle);
+        this.changeItems = new ArrayList<>(HelperValidationUtils.validateItems(changeItems));
+        this.currency = Objects.requireNonNull(currency);
+        this.effective = Objects.requireNonNull(effective).getValue();
+        this.transactionId = Objects.requireNonNull(transactionId);
+    }
+
+    public AdvancedCommerceSubscriptionModifyInAppRequest(
+            AdvancedCommerceRequestInfo requestInfo,
+            List<AdvancedCommerceSubscriptionModifyChangeItem> changeItems,
+            String currency,
+            String rawEffective,
+            String transactionId
+    ) {
+        super(OPERATION, VERSION, requestInfo);
+        this.changeItems = new ArrayList<>(HelperValidationUtils.validateItems(changeItems));
+        this.currency = Objects.requireNonNull(currency);
+        this.effective = Objects.requireNonNull(rawEffective);
         this.transactionId = Objects.requireNonNull(transactionId);
     }
 
@@ -101,44 +107,13 @@ public class AdvancedCommerceSubscriptionModifyInAppRequest extends AbstractAdva
         return super.getRequestInfo();
     }
 
-    public AdvancedCommerceSubscriptionModifyInAppRequest addItems(List<AdvancedCommerceSubscriptionModifyAddItem> addItems) {
-        this.addItems = addItems != null ? HelperValidationUtils.validateItems(addItems) : null;
-        return this;
-    }
-
-    public AdvancedCommerceSubscriptionModifyInAppRequest addAddItem(AdvancedCommerceSubscriptionModifyAddItem addItem) {
-        Objects.requireNonNull(addItem);
-        if (this.addItems == null) {
-            this.addItems = new ArrayList<>();
-        }
-        this.addItems.add(addItem);
-        return this;
-    }
-
-    /**
-     * The data your app provides to add items when it makes changes to an auto-renewable subscription.
-     *
-     * @return addItems
-     * @see <a href="https://developer.apple.com/documentation/advancedcommerceapi/subscriptionmodifyadditem">SubscriptionModifyAddItem</a>
-     **/
-    public List<AdvancedCommerceSubscriptionModifyAddItem> getAddItems() {
-        return addItems;
-    }
-
-    public void setAddItems(List<AdvancedCommerceSubscriptionModifyAddItem> addItems) {
-        this.addItems = addItems != null ? HelperValidationUtils.validateItems(addItems) : null;
-    }
-
     public AdvancedCommerceSubscriptionModifyInAppRequest changeItems(List<AdvancedCommerceSubscriptionModifyChangeItem> changeItems) {
-        this.changeItems = changeItems != null ? HelperValidationUtils.validateItems(changeItems) : null;
+        this.changeItems = new ArrayList<>(HelperValidationUtils.validateItems(changeItems));
         return this;
     }
 
     public AdvancedCommerceSubscriptionModifyInAppRequest addChangeItem(AdvancedCommerceSubscriptionModifyChangeItem changeItem) {
         Objects.requireNonNull(changeItem);
-        if (this.changeItems == null) {
-            this.changeItems = new ArrayList<>();
-        }
         this.changeItems.add(changeItem);
         return this;
     }
@@ -154,11 +129,11 @@ public class AdvancedCommerceSubscriptionModifyInAppRequest extends AbstractAdva
     }
 
     public void setChangeItems(List<AdvancedCommerceSubscriptionModifyChangeItem> changeItems) {
-        this.changeItems = changeItems != null ? HelperValidationUtils.validateItems(changeItems) : null;
+        this.changeItems = new ArrayList<>(HelperValidationUtils.validateItems(changeItems));
     }
 
     public AdvancedCommerceSubscriptionModifyInAppRequest currency(String currency) {
-        this.currency = currency;
+        this.currency = Objects.requireNonNull(currency);
         return this;
     }
 
@@ -173,92 +148,56 @@ public class AdvancedCommerceSubscriptionModifyInAppRequest extends AbstractAdva
     }
 
     public void setCurrency(String currency) {
-        this.currency = currency;
+        this.currency = Objects.requireNonNull(currency);
     }
 
-    public AdvancedCommerceSubscriptionModifyInAppRequest descriptors(AdvancedCommerceSubscriptionModifyDescriptors descriptors) {
-        this.descriptors = descriptors;
+    public AdvancedCommerceSubscriptionModifyInAppRequest displayName(String displayName) {
+        this.displayName = displayName == null ? null : HelperValidationUtils.validateDisplayName(displayName);
         return this;
     }
 
     /**
-     * The data your app provides to change the description and display name of an auto-renewable subscription.
+     * A string with a product name that you can localize and is suitable for display to customers.
      *
-     * @return descriptors
-     * @see <a href="https://developer.apple.com/documentation/advancedcommerceapi/subscriptionmodifydescriptors">SubscriptionModifyDescriptors</a>
+     * @return displayName
+     * @see <a href="https://developer.apple.com/documentation/advancedcommerceapi/displayname">displayName</a>
      **/
-    public AdvancedCommerceSubscriptionModifyDescriptors getDescriptors() {
-        return descriptors;
+    public String getDisplayName() {
+        return displayName;
     }
 
-    public void setDescriptors(AdvancedCommerceSubscriptionModifyDescriptors descriptors) {
-        this.descriptors = descriptors;
+    public void setDisplayName(String displayName) {
+        this.displayName = displayName == null ? null : HelperValidationUtils.validateDisplayName(displayName);
     }
 
-    public AdvancedCommerceSubscriptionModifyInAppRequest periodChange(AdvancedCommerceSubscriptionModifyPeriodChange periodChange) {
-        this.periodChange = periodChange;
+    public AdvancedCommerceSubscriptionModifyInAppRequest effective(AdvancedCommerceEffective effective) {
+        this.effective = Objects.requireNonNull(effective).getValue();
         return this;
     }
 
     /**
-     * The data your app provides to change the period of an auto-renewable subscription.
+     * A string value that indicates when a requested change to an auto-renewable subscription goes into effect.
      *
-     * @return periodChange
-     * @see <a href="https://developer.apple.com/documentation/advancedcommerceapi/subscriptionmodifyperiodchange">SubscriptionModifyPeriodChange</a>
+     * @return effective
+     * @see <a href="https://developer.apple.com/documentation/advancedcommerceapi/effective">effective</a>
      **/
-    public AdvancedCommerceSubscriptionModifyPeriodChange getPeriodChange() {
-        return periodChange;
-    }
-
-    public void setPeriodChange(AdvancedCommerceSubscriptionModifyPeriodChange periodChange) {
-        this.periodChange = periodChange;
-    }
-
-    public AdvancedCommerceSubscriptionModifyInAppRequest removeItems(List<AdvancedCommerceSubscriptionModifyRemoveItem> removeItems) {
-        this.removeItems = removeItems != null ? HelperValidationUtils.validateItems(removeItems) : null;
-        return this;
-    }
-
-    public AdvancedCommerceSubscriptionModifyInAppRequest addRemoveItem(AdvancedCommerceSubscriptionModifyRemoveItem removeItem) {
-        Objects.requireNonNull(removeItem);
-        if (this.removeItems == null) {
-            this.removeItems = new ArrayList<>();
-        }
-        this.removeItems.add(removeItem);
-        return this;
+    public AdvancedCommerceEffective getEffective() {
+        return AdvancedCommerceEffective.fromValue(effective);
     }
 
     /**
-     * The data your app provides to remove an item from an auto-renewable subscription.
-     *
-     * @return removeItems
-     * @see <a href="https://developer.apple.com/documentation/advancedcommerceapi/subscriptionmodifyremoveitem">SubscriptionModifyRemoveItem</a>
+     * @see #getEffective()
      **/
-    public List<AdvancedCommerceSubscriptionModifyRemoveItem> getRemoveItems() {
-        return removeItems;
+    public String getRawEffective() {
+        return effective;
     }
 
-    public void setRemoveItems(List<AdvancedCommerceSubscriptionModifyRemoveItem> removeItems) {
-        this.removeItems = removeItems != null ? HelperValidationUtils.validateItems(removeItems) : null;
+    public void setEffective(AdvancedCommerceEffective effective) {
+        this.effective = Objects.requireNonNull(effective).getValue();
     }
 
-    public AdvancedCommerceSubscriptionModifyInAppRequest retainBillingCycle(Boolean retainBillingCycle) {
-        this.retainBillingCycle = Objects.requireNonNull(retainBillingCycle);
-        return this;
-    }
-
-    /**
-     * A Boolean value that determines whether to keep the existing billing cycle with the change you request.
-     *
-     * @return retainBillingCycle
-     * @see <a href="https://developer.apple.com/documentation/advancedcommerceapi/retainbillingcycle">retainBillingCycle</a>
-     **/
-    public Boolean getRetainBillingCycle() {
-        return retainBillingCycle;
-    }
-
-    public void setRetainBillingCycle(Boolean retainBillingCycle) {
-        this.retainBillingCycle = Objects.requireNonNull(retainBillingCycle);
+    public void setRawEffective(String rawEffective) {
+        this.effective = Objects.requireNonNull(rawEffective);
     }
 
     public AdvancedCommerceSubscriptionModifyInAppRequest storefront(String storefront) {
@@ -278,25 +217,6 @@ public class AdvancedCommerceSubscriptionModifyInAppRequest extends AbstractAdva
 
     public void setStorefront(String storefront) {
         this.storefront = storefront;
-    }
-
-    public AdvancedCommerceSubscriptionModifyInAppRequest taxCode(String taxCode) {
-        this.taxCode = taxCode;
-        return this;
-    }
-
-    /**
-     * A tax code that applies to a SKU.
-     *
-     * @return taxCode
-     * @see <a href="https://developer.apple.com/documentation/advancedcommerceapi/taxcode">taxCode</a>
-     **/
-    public String getTaxCode() {
-        return taxCode;
-    }
-
-    public void setTaxCode(String taxCode) {
-        this.taxCode = taxCode;
     }
 
     public AdvancedCommerceSubscriptionModifyInAppRequest transactionId(String transactionId) {
@@ -330,21 +250,17 @@ public class AdvancedCommerceSubscriptionModifyInAppRequest extends AbstractAdva
             return false;
         }
         AdvancedCommerceSubscriptionModifyInAppRequest advancedCommerceSubscriptionModifyInAppRequest = (AdvancedCommerceSubscriptionModifyInAppRequest) o;
-        return Objects.equals(this.addItems, advancedCommerceSubscriptionModifyInAppRequest.addItems) &&
-                Objects.equals(this.changeItems, advancedCommerceSubscriptionModifyInAppRequest.changeItems) &&
+        return Objects.equals(this.changeItems, advancedCommerceSubscriptionModifyInAppRequest.changeItems) &&
                 Objects.equals(this.currency, advancedCommerceSubscriptionModifyInAppRequest.currency) &&
-                Objects.equals(this.descriptors, advancedCommerceSubscriptionModifyInAppRequest.descriptors) &&
-                Objects.equals(this.periodChange, advancedCommerceSubscriptionModifyInAppRequest.periodChange) &&
-                Objects.equals(this.removeItems, advancedCommerceSubscriptionModifyInAppRequest.removeItems) &&
-                Objects.equals(this.retainBillingCycle, advancedCommerceSubscriptionModifyInAppRequest.retainBillingCycle) &&
+                Objects.equals(this.displayName, advancedCommerceSubscriptionModifyInAppRequest.displayName) &&
+                Objects.equals(this.effective, advancedCommerceSubscriptionModifyInAppRequest.effective) &&
                 Objects.equals(this.storefront, advancedCommerceSubscriptionModifyInAppRequest.storefront) &&
-                Objects.equals(this.taxCode, advancedCommerceSubscriptionModifyInAppRequest.taxCode) &&
                 Objects.equals(this.transactionId, advancedCommerceSubscriptionModifyInAppRequest.transactionId);
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(super.hashCode(), addItems, changeItems, currency, descriptors, periodChange, removeItems, retainBillingCycle, storefront, taxCode, transactionId);
+        return Objects.hash(super.hashCode(), changeItems, currency, displayName, effective, storefront, transactionId);
     }
 
     @Override
@@ -353,15 +269,11 @@ public class AdvancedCommerceSubscriptionModifyInAppRequest extends AbstractAdva
                 "operation='" + getOperation() + '\'' +
                 ", version='" + getVersion() + '\'' +
                 ", requestInfo=" + getRequestInfo() +
-                ", addItems=" + addItems +
                 ", changeItems=" + changeItems +
                 ", currency='" + currency + '\'' +
-                ", descriptors=" + descriptors +
-                ", periodChange=" + periodChange +
-                ", removeItems=" + removeItems +
-                ", retainBillingCycle=" + retainBillingCycle +
+                ", displayName='" + displayName + '\'' +
+                ", effective='" + effective + '\'' +
                 ", storefront='" + storefront + '\'' +
-                ", taxCode='" + taxCode + '\'' +
                 ", transactionId='" + transactionId + '\'' +
                 '}';
     }

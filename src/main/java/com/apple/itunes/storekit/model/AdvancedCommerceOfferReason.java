@@ -5,9 +5,8 @@ package com.apple.itunes.storekit.model;
 import com.fasterxml.jackson.annotation.JsonValue;
 
 /**
- * The reason for the offer.
- *
- * @see <a href="https://developer.apple.com/documentation/advancedcommerceapi/offer">Offer</a>
+ * @see <a href="https://developer.apple.com/documentation/advancedcommerceapi/offer">offer</a>
+ * @see <a href="https://developer.apple.com/documentation/advancedcommerceapi/offerv1">OfferV1</a>
  **/
 public enum AdvancedCommerceOfferReason {
 

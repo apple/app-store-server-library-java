@@ -42,7 +42,28 @@
           ],
           "price": 12990,
           "status": "PENDING"
-        }
+        },
+        "bundleItem": {
+          "SKU": "com.example.sku.news",
+          "displayName": "News",
+          "description": "Daily news coverage",
+          "price": 4990
+        },
+        "partners": [
+          {
+            "id": "partner-1",
+            "name": "Example Partner"
+          }
+        ],
+        "seatRenewalPriceTiers": [
+          {
+            "maximumSeatQuantity": 5,
+            "price": 12990
+          },
+          {
+            "price": 10990
+          }
+        ]
       }
     ],
     "period": "P1M",
@@ -56,5 +77,14 @@
     "commitmentRenewalDate": 1698149500000,
     "commitmentRenewalPrice": 9990
   },
-  "renewalBillingPlanType": "MONTHLY"
+  "renewalBillingPlanType": "MONTHLY",
+  "renewalQuantity": 6,
+  "multiSeatInfo": {
+    "renewalPriceTiers": [
+      {
+        "price": 4490,
+        "quantity": 6
+      }
+    ]
+  }
 }

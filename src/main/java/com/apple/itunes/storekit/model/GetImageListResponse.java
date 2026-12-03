@@ -27,7 +27,7 @@ public class GetImageListResponse {
     }
 
     public GetImageListResponse imageIdentifiers(List<GetImageListResponseItem> imageIdentifiers) {
-        this.imageIdentifiers = imageIdentifiers;
+        this.imageIdentifiers = imageIdentifiers != null ? new ArrayList<>(imageIdentifiers) : null;
         return this;
     }
 
@@ -51,7 +51,7 @@ public class GetImageListResponse {
     }
 
     public void setImageIdentifiers(List<GetImageListResponseItem> imageIdentifiers) {
-        this.imageIdentifiers = imageIdentifiers;
+        this.imageIdentifiers = imageIdentifiers != null ? new ArrayList<>(imageIdentifiers) : null;
     }
 
     public GetImageListResponse unknownFields(Map<String, Object> unknownFields) {

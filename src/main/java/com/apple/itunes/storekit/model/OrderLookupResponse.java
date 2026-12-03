@@ -60,7 +60,7 @@ public class OrderLookupResponse {
     }
 
     public OrderLookupResponse signedTransactions(List<String> signedTransactions) {
-        this.signedTransactions = signedTransactions;
+        this.signedTransactions = signedTransactions != null ? new ArrayList<>(signedTransactions) : null;
         return this;
     }
 
@@ -84,7 +84,7 @@ public class OrderLookupResponse {
     }
 
     public void setSignedTransactions(List<String> signedTransactions) {
-        this.signedTransactions = signedTransactions;
+        this.signedTransactions = signedTransactions != null ? new ArrayList<>(signedTransactions) : null;
     }
 
     public OrderLookupResponse unknownFields(Map<String, Object> unknownFields) {

@@ -5,6 +5,8 @@ package com.apple.itunes.storekit.model;
 import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
 
+import java.util.ArrayList;
+import java.util.List;
 import java.util.Objects;
 
 /**
@@ -14,21 +16,47 @@ import java.util.Objects;
  **/
 @JsonInclude(JsonInclude.Include.NON_NULL)
 public class AdvancedCommerceSubscriptionCreateItem extends AbstractAdvancedCommerceItem {
+    private static final String SERIALIZED_NAME_BUNDLE_ITEMS = "bundleItems";
+    private static final String SERIALIZED_NAME_FINAL_QUANTITY = "finalQuantity";
+    private static final String SERIALIZED_NAME_IS_UNBUNDLEABLE = "isUnbundleable";
     private static final String SERIALIZED_NAME_OFFER = "offer";
+    private static final String SERIALIZED_NAME_PARTNERS = "partners";
+    private static final String SERIALIZED_NAME_PERIOD = "period";
+    private static final String SERIALIZED_NAME_PREVIOUS_TRANSACTION_ID = "previousTransactionId";
     private static final String SERIALIZED_NAME_PRICE = "price";
+    private static final String SERIALIZED_NAME_SEAT_PRICE_TIERS = "seatPriceTiers";
+    private static final String SERIALIZED_NAME_TAX_CODE = "taxCode";
 
+    @JsonProperty(SERIALIZED_NAME_BUNDLE_ITEMS)
+    private List<AdvancedCommerceBundleItem> bundleItems;
+    @JsonProperty(SERIALIZED_NAME_FINAL_QUANTITY)
+    private Integer finalQuantity;
+    @JsonProperty(SERIALIZED_NAME_IS_UNBUNDLEABLE)
+    private Boolean isUnbundleable;
     @JsonProperty(SERIALIZED_NAME_OFFER)
     private AdvancedCommerceOffer offer;
-    @JsonProperty(value = SERIALIZED_NAME_PRICE, required = true)
+    @JsonProperty(SERIALIZED_NAME_PARTNERS)
+    private List<AdvancedCommercePartner> partners;
+    @JsonProperty(SERIALIZED_NAME_PERIOD)
+    private String period;
+    @JsonProperty(SERIALIZED_NAME_PREVIOUS_TRANSACTION_ID)
+    private String previousTransactionId;
+    @JsonProperty(SERIALIZED_NAME_PRICE)
     private Long price;
+    @JsonProperty(SERIALIZED_NAME_SEAT_PRICE_TIERS)
+    private List<AdvancedCommerceSeatPriceTier> seatPriceTiers;
+    @JsonProperty(SERIALIZED_NAME_TAX_CODE)
+    private String taxCode;
+
+    private static final int MINIMUM_FINAL_QUANTITY = 1;
+    private static final int MAXIMUM_SEAT_PRICE_TIERS_COUNT = 5;
 
     protected AdvancedCommerceSubscriptionCreateItem() {
         super();
     }
 
-    public AdvancedCommerceSubscriptionCreateItem(String sku, String description, String displayName, Long price) {
+    public AdvancedCommerceSubscriptionCreateItem(String sku, String description, String displayName) {
         super(sku, description, displayName);
-        this.price = Objects.requireNonNull(price);
     }
 
     @Override
@@ -84,6 +112,75 @@ public class AdvancedCommerceSubscriptionCreateItem extends AbstractAdvancedComm
         return super.getDisplayName();
     }
 
+    public AdvancedCommerceSubscriptionCreateItem bundleItems(List<AdvancedCommerceBundleItem> bundleItems) {
+        this.bundleItems = bundleItems != null ? new ArrayList<>(HelperValidationUtils.validateItems(bundleItems)) : null;
+        return this;
+    }
+
+    public AdvancedCommerceSubscriptionCreateItem addBundleItem(AdvancedCommerceBundleItem bundleItem) {
+        Objects.requireNonNull(bundleItem);
+        if (this.bundleItems == null) {
+            this.bundleItems = new ArrayList<>();
+        }
+        this.bundleItems.add(bundleItem);
+        return this;
+    }
+
+    /**
+     * @return bundleItems
+     * @see <a href="https://developer.apple.com/documentation/advancedcommerceapi/bundleitem">BundleItem</a>
+     **/
+    public List<AdvancedCommerceBundleItem> getBundleItems() {
+        return bundleItems;
+    }
+
+    public void setBundleItems(List<AdvancedCommerceBundleItem> bundleItems) {
+        this.bundleItems = bundleItems != null ? new ArrayList<>(HelperValidationUtils.validateItems(bundleItems)) : null;
+    }
+
+    public AdvancedCommerceSubscriptionCreateItem finalQuantity(Integer finalQuantity) {
+        this.finalQuantity = validateFinalQuantity(finalQuantity);
+        return this;
+    }
+
+    /**
+     * The number of seats for an item that a customer buys as a multiseat purchase.
+     *
+     * @return finalQuantity
+     * @see <a href="https://developer.apple.com/documentation/advancedcommerceapi/finalquantity">finalQuantity</a>
+     **/
+    public Integer getFinalQuantity() {
+        return finalQuantity;
+    }
+
+    public void setFinalQuantity(Integer finalQuantity) {
+        this.finalQuantity = validateFinalQuantity(finalQuantity);
+    }
+
+    private Integer validateFinalQuantity(Integer finalQuantity) {
+        if (finalQuantity != null && finalQuantity < MINIMUM_FINAL_QUANTITY) {
+            throw new IllegalArgumentException("finalQuantity must be at least " + MINIMUM_FINAL_QUANTITY);
+        }
+        return finalQuantity;
+    }
+
+    public AdvancedCommerceSubscriptionCreateItem isUnbundleable(Boolean isUnbundleable) {
+        this.isUnbundleable = isUnbundleable;
+        return this;
+    }
+
+    /**
+     * @return isUnbundleable
+     * @see <a href="https://developer.apple.com/documentation/advancedcommerceapi/subscriptioncreateitem">SubscriptionCreateItem</a>
+     **/
+    public Boolean getIsUnbundleable() {
+        return isUnbundleable;
+    }
+
+    public void setIsUnbundleable(Boolean isUnbundleable) {
+        this.isUnbundleable = isUnbundleable;
+    }
+
     public AdvancedCommerceSubscriptionCreateItem offer(AdvancedCommerceOffer offer) {
         this.offer = offer;
         return this;
@@ -103,13 +200,90 @@ public class AdvancedCommerceSubscriptionCreateItem extends AbstractAdvancedComm
         this.offer = offer;
     }
 
-    public AdvancedCommerceSubscriptionCreateItem price(Long price) {
-        this.price = Objects.requireNonNull(price);
+    public AdvancedCommerceSubscriptionCreateItem partners(List<AdvancedCommercePartner> partners) {
+        this.partners = partners != null ? new ArrayList<>(HelperValidationUtils.validateItems(partners)) : null;
+        return this;
+    }
+
+    public AdvancedCommerceSubscriptionCreateItem addPartner(AdvancedCommercePartner partner) {
+        Objects.requireNonNull(partner);
+        if (this.partners == null) {
+            this.partners = new ArrayList<>();
+        }
+        this.partners.add(partner);
         return this;
     }
 
     /**
-     * A price, in milliunits of a currency, for an Advanced Commerce API SKU.
+     * The identifier and name of a mini app partner associated with a purchase.
+     *
+     * @return partners
+     * @see <a href="https://developer.apple.com/documentation/advancedcommerceapi/partner">Partner</a>
+     **/
+    public List<AdvancedCommercePartner> getPartners() {
+        return partners;
+    }
+
+    public void setPartners(List<AdvancedCommercePartner> partners) {
+        this.partners = partners != null ? new ArrayList<>(HelperValidationUtils.validateItems(partners)) : null;
+    }
+
+    public AdvancedCommerceSubscriptionCreateItem period(AdvancedCommercePeriod period) {
+        this.period = period != null ? period.getValue() : null;
+        return this;
+    }
+
+    /**
+     * The duration of a single cycle of an auto-renewable subscription.
+     *
+     * @return period
+     * @see <a href="https://developer.apple.com/documentation/advancedcommerceapi/period">period</a>
+     **/
+    public AdvancedCommercePeriod getPeriod() {
+        return AdvancedCommercePeriod.fromValue(period);
+    }
+
+    /**
+     * @see #getPeriod()
+     **/
+    public String getRawPeriod() {
+        return period;
+    }
+
+    public void setPeriod(AdvancedCommercePeriod period) {
+        this.period = period != null ? period.getValue() : null;
+    }
+
+    public void setRawPeriod(String rawPeriod) {
+        this.period = rawPeriod;
+    }
+
+    public AdvancedCommerceSubscriptionCreateItem previousTransactionId(String previousTransactionId) {
+        this.previousTransactionId = previousTransactionId;
+        return this;
+    }
+
+    /**
+     * A unique identifier that the App Store generates for a transaction.
+     *
+     * @return previousTransactionId
+     * @see <a href="https://developer.apple.com/documentation/advancedcommerceapi/transactionid">transactionId</a>
+     **/
+    public String getPreviousTransactionId() {
+        return previousTransactionId;
+    }
+
+    public void setPreviousTransactionId(String previousTransactionId) {
+        this.previousTransactionId = previousTransactionId;
+    }
+
+    public AdvancedCommerceSubscriptionCreateItem price(Long price) {
+        this.price = price;
+        return this;
+    }
+
+    /**
+     * The price of the item.
      *
      * @return price
      * @see <a href="https://developer.apple.com/documentation/advancedcommerceapi/price">price</a>
@@ -119,7 +293,66 @@ public class AdvancedCommerceSubscriptionCreateItem extends AbstractAdvancedComm
     }
 
     public void setPrice(Long price) {
-        this.price = Objects.requireNonNull(price);
+        this.price = price;
+    }
+
+    public AdvancedCommerceSubscriptionCreateItem seatPriceTiers(List<AdvancedCommerceSeatPriceTier> seatPriceTiers) {
+        this.seatPriceTiers = seatPriceTiers != null ? new ArrayList<>(validateSeatPriceTiers(HelperValidationUtils.validateItems(seatPriceTiers))) : null;
+        return this;
+    }
+
+    public AdvancedCommerceSubscriptionCreateItem addSeatPriceTier(AdvancedCommerceSeatPriceTier seatPriceTier) {
+        Objects.requireNonNull(seatPriceTier);
+        if (this.seatPriceTiers == null) {
+            this.seatPriceTiers = new ArrayList<>();
+        }
+        if (this.seatPriceTiers.size() >= MAXIMUM_SEAT_PRICE_TIERS_COUNT) {
+            throw new IllegalArgumentException("seatPriceTiers count exceeds the maximum allowed");
+        }
+        this.seatPriceTiers.add(seatPriceTier);
+        return this;
+    }
+
+    /**
+     * The volume price tiers for an item that a customer buys as a multiseat purchase, from the most expensive tier to the least expensive.
+     *
+     * @return seatPriceTiers
+     * @see <a href="https://developer.apple.com/documentation/advancedcommerceapi/seatpricetier">SeatPriceTier</a>
+     **/
+    public List<AdvancedCommerceSeatPriceTier> getSeatPriceTiers() {
+        return seatPriceTiers;
+    }
+
+    public void setSeatPriceTiers(List<AdvancedCommerceSeatPriceTier> seatPriceTiers) {
+        this.seatPriceTiers = seatPriceTiers != null ? new ArrayList<>(validateSeatPriceTiers(HelperValidationUtils.validateItems(seatPriceTiers))) : null;
+    }
+
+    private List<AdvancedCommerceSeatPriceTier> validateSeatPriceTiers(List<AdvancedCommerceSeatPriceTier> seatPriceTiers) {
+        if (seatPriceTiers != null) {
+            if (seatPriceTiers.size() > MAXIMUM_SEAT_PRICE_TIERS_COUNT) {
+                throw new IllegalArgumentException("seatPriceTiers count exceeds the maximum allowed");
+            }
+        }
+        return seatPriceTiers;
+    }
+
+    public AdvancedCommerceSubscriptionCreateItem taxCode(String taxCode) {
+        this.taxCode = taxCode;
+        return this;
+    }
+
+    /**
+     * A tax code that applies to a SKU.
+     *
+     * @return taxCode
+     * @see <a href="https://developer.apple.com/documentation/advancedcommerceapi/taxcode">taxCode</a>
+     **/
+    public String getTaxCode() {
+        return taxCode;
+    }
+
+    public void setTaxCode(String taxCode) {
+        this.taxCode = taxCode;
     }
 
     @Override
@@ -134,13 +367,21 @@ public class AdvancedCommerceSubscriptionCreateItem extends AbstractAdvancedComm
             return false;
         }
         AdvancedCommerceSubscriptionCreateItem advancedCommerceSubscriptionCreateItem = (AdvancedCommerceSubscriptionCreateItem) o;
-        return Objects.equals(this.offer, advancedCommerceSubscriptionCreateItem.offer) &&
-                Objects.equals(this.price, advancedCommerceSubscriptionCreateItem.price);
+        return Objects.equals(this.bundleItems, advancedCommerceSubscriptionCreateItem.bundleItems) &&
+                Objects.equals(this.finalQuantity, advancedCommerceSubscriptionCreateItem.finalQuantity) &&
+                Objects.equals(this.isUnbundleable, advancedCommerceSubscriptionCreateItem.isUnbundleable) &&
+                Objects.equals(this.offer, advancedCommerceSubscriptionCreateItem.offer) &&
+                Objects.equals(this.partners, advancedCommerceSubscriptionCreateItem.partners) &&
+                Objects.equals(this.period, advancedCommerceSubscriptionCreateItem.period) &&
+                Objects.equals(this.previousTransactionId, advancedCommerceSubscriptionCreateItem.previousTransactionId) &&
+                Objects.equals(this.price, advancedCommerceSubscriptionCreateItem.price) &&
+                Objects.equals(this.seatPriceTiers, advancedCommerceSubscriptionCreateItem.seatPriceTiers) &&
+                Objects.equals(this.taxCode, advancedCommerceSubscriptionCreateItem.taxCode);
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(super.hashCode(), offer, price);
+        return Objects.hash(super.hashCode(), bundleItems, finalQuantity, isUnbundleable, offer, partners, period, previousTransactionId, price, seatPriceTiers, taxCode);
     }
 
     @Override
@@ -149,8 +390,16 @@ public class AdvancedCommerceSubscriptionCreateItem extends AbstractAdvancedComm
                 "sku='" + getSku() + '\'' +
                 ", description='" + getDescription() + '\'' +
                 ", displayName='" + getDisplayName() + '\'' +
+                ", bundleItems=" + bundleItems +
+                ", finalQuantity=" + finalQuantity +
+                ", isUnbundleable=" + isUnbundleable +
                 ", offer=" + offer +
+                ", partners=" + partners +
+                ", period='" + period + '\'' +
+                ", previousTransactionId='" + previousTransactionId + '\'' +
                 ", price=" + price +
+                ", seatPriceTiers=" + seatPriceTiers +
+                ", taxCode='" + taxCode + '\'' +
                 '}';
     }
 }

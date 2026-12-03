@@ -30,7 +30,7 @@ public class CheckTestNotificationResponse {
     }
 
     public CheckTestNotificationResponse sendAttempts(List<SendAttemptItem> sendAttempts) {
-        this.sendAttempts = sendAttempts;
+        this.sendAttempts = sendAttempts != null ? new ArrayList<>(sendAttempts) : null;
         return this;
     }
 
@@ -54,7 +54,7 @@ public class CheckTestNotificationResponse {
     }
 
     public void setSendAttempts(List<SendAttemptItem> sendAttempts) {
-        this.sendAttempts = sendAttempts;
+        this.sendAttempts = sendAttempts != null ? new ArrayList<>(sendAttempts) : null;
     }
 
     public CheckTestNotificationResponse signedPayload(String signedPayload) {

@@ -10,7 +10,7 @@ import java.util.List;
 import java.util.Objects;
 
 /**
- * The request body for uploading a message, which includes the message text and an optional image reference and bullet points.
+ * The request body for uploading a retention message, which includes the message text and an optional image reference and bullet points.
  *
  * @see <a href="https://developer.apple.com/documentation/retentionmessaging/uploadmessagerequestbody">UploadMessageRequestBody</a>
  **/
@@ -119,7 +119,7 @@ public class UploadMessageRequestBody {
     }
 
     public UploadMessageRequestBody bulletPoints(List<BulletPoint> bulletPoints) {
-        this.bulletPoints = validateBulletPoints(bulletPoints);
+        this.bulletPoints = bulletPoints != null ? new ArrayList<>(validateBulletPoints(bulletPoints)) : null;
         return this;
     }
 
@@ -146,7 +146,7 @@ public class UploadMessageRequestBody {
     }
 
     public void setBulletPoints(List<BulletPoint> bulletPoints) {
-        this.bulletPoints = validateBulletPoints(bulletPoints);
+        this.bulletPoints = bulletPoints != null ? new ArrayList<>(validateBulletPoints(bulletPoints)) : null;
     }
 
     private List<BulletPoint> validateBulletPoints(List<BulletPoint> bulletPoints) {

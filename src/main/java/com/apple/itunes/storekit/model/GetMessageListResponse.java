@@ -27,7 +27,7 @@ public class GetMessageListResponse {
     }
 
     public GetMessageListResponse messageIdentifiers(List<GetMessageListResponseItem> messageIdentifiers) {
-        this.messageIdentifiers = messageIdentifiers;
+        this.messageIdentifiers = messageIdentifiers != null ? new ArrayList<>(messageIdentifiers) : null;
         return this;
     }
 
@@ -51,7 +51,7 @@ public class GetMessageListResponse {
     }
 
     public void setMessageIdentifiers(List<GetMessageListResponseItem> messageIdentifiers) {
-        this.messageIdentifiers = messageIdentifiers;
+        this.messageIdentifiers = messageIdentifiers != null ? new ArrayList<>(messageIdentifiers) : null;
     }
 
     public GetMessageListResponse unknownFields(Map<String, Object> unknownFields) {

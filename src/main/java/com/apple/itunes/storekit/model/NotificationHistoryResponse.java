@@ -33,7 +33,7 @@ public class NotificationHistoryResponse {
     }
 
     public NotificationHistoryResponse notificationHistory(List<NotificationHistoryResponseItem> notificationHistory) {
-        this.notificationHistory = notificationHistory;
+        this.notificationHistory = notificationHistory != null ? new ArrayList<>(notificationHistory) : null;
         return this;
     }
 
@@ -57,7 +57,7 @@ public class NotificationHistoryResponse {
     }
 
     public void setNotificationHistory(List<NotificationHistoryResponseItem> notificationHistory) {
-        this.notificationHistory = notificationHistory;
+        this.notificationHistory = notificationHistory != null ? new ArrayList<>(notificationHistory) : null;
     }
 
     public NotificationHistoryResponse hasMore(Boolean hasMore) {

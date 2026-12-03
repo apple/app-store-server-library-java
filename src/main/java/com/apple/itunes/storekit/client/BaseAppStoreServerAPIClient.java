@@ -2,20 +2,29 @@
 
 package com.apple.itunes.storekit.client;
 
+import com.apple.itunes.storekit.model.AdvancedCommerceBundleItemsDetailsResponse;
 import com.apple.itunes.storekit.model.AdvancedCommerceRequestRefundRequest;
+import com.apple.itunes.storekit.model.AdvancedCommerceRequestRefundRequestV1;
 import com.apple.itunes.storekit.model.AdvancedCommerceRequestRefundResponse;
 import com.apple.itunes.storekit.model.AdvancedCommerceSubscriptionCancelRequest;
 import com.apple.itunes.storekit.model.AdvancedCommerceSubscriptionCancelResponse;
 import com.apple.itunes.storekit.model.AdvancedCommerceSubscriptionChangeMetadataRequest;
+import com.apple.itunes.storekit.model.AdvancedCommerceSubscriptionChangeMetadataRequestV1;
 import com.apple.itunes.storekit.model.AdvancedCommerceSubscriptionChangeMetadataResponse;
 import com.apple.itunes.storekit.model.AdvancedCommerceSubscriptionMigrateRequest;
+import com.apple.itunes.storekit.model.AdvancedCommerceSubscriptionMigrateRequestV1;
 import com.apple.itunes.storekit.model.AdvancedCommerceSubscriptionMigrateResponse;
 import com.apple.itunes.storekit.model.AdvancedCommerceSubscriptionPriceChangeRequest;
+import com.apple.itunes.storekit.model.AdvancedCommerceSubscriptionPriceChangeRequestV1;
 import com.apple.itunes.storekit.model.AdvancedCommerceSubscriptionPriceChangeResponse;
 import com.apple.itunes.storekit.model.AdvancedCommerceSubscriptionRevokeRequest;
 import com.apple.itunes.storekit.model.AdvancedCommerceSubscriptionRevokeResponse;
+import com.apple.itunes.storekit.model.AdvancedCommerceTransactionsResponse;
 import com.apple.itunes.storekit.model.AppTransactionInfoResponse;
+import com.apple.itunes.storekit.model.AssociateSeatRequest;
 import com.apple.itunes.storekit.model.CheckTestNotificationResponse;
+import com.apple.itunes.storekit.model.ClaimSeatRequest;
+import com.apple.itunes.storekit.model.ClaimSeatResponse;
 import com.apple.itunes.storekit.model.ConsumptionRequest;
 import com.apple.itunes.storekit.model.ConsumptionRequestV1;
 import com.apple.itunes.storekit.model.DefaultConfigurationRequest;
@@ -28,6 +37,7 @@ import com.apple.itunes.storekit.model.GetCustomerGroupsResponse;
 import com.apple.itunes.storekit.model.GetGroupMembersResponse;
 import com.apple.itunes.storekit.model.GetImageListResponse;
 import com.apple.itunes.storekit.model.GetMessageListResponse;
+import com.apple.itunes.storekit.model.GetSeatInfoResponse;
 import com.apple.itunes.storekit.model.HistoryResponse;
 import com.apple.itunes.storekit.model.ImageSize;
 import com.apple.itunes.storekit.model.MassExtendRenewalDateRequest;
@@ -664,10 +674,24 @@ public abstract class BaseAppStoreServerAPIClient {
      * @return A response that contains signed JWS renewal and JWS transaction information after a subscription price change request.
      * @throws APIException If a response was returned indicating the request could not be processed
      * @throws IOException  If an exception was thrown while making the request
+     * @see <a href="https://developer.apple.com/documentation/advancedcommerceapi/change-subscription-price-v1">Change Subscription Price V1</a>
+     */
+    public AdvancedCommerceSubscriptionPriceChangeResponse changeSubscriptionPriceV1(String transactionId, AdvancedCommerceSubscriptionPriceChangeRequestV1 subscriptionPriceChangeRequest) throws APIException, IOException {
+        return makeHttpCall(path("/advancedCommerce/v1/subscription/changePrice/{}", transactionId), "POST", Map.of(), subscriptionPriceChangeRequest, AdvancedCommerceSubscriptionPriceChangeResponse.class, JSON);
+    }
+
+    /**
+     * Increase or decrease the price of an auto-renewable subscription at the next renewal.
+     *
+     * @param transactionId A transaction identifier of the auto-renewable subscription that is subject to the price change.
+     * @param subscriptionPriceChangeRequest The request body that contains the details of the price change.
+     * @return A response that contains the signed transaction information of the transactions the request affects.
+     * @throws APIException If a response was returned indicating the request could not be processed
+     * @throws IOException  If an exception was thrown while making the request
      * @see <a href="https://developer.apple.com/documentation/advancedcommerceapi/change-subscription-price">Change Subscription Price</a>
      */
-    public AdvancedCommerceSubscriptionPriceChangeResponse changeSubscriptionPrice(String transactionId, AdvancedCommerceSubscriptionPriceChangeRequest subscriptionPriceChangeRequest) throws APIException, IOException {
-        return makeHttpCall(path("/advancedCommerce/v1/subscription/changePrice/{}", transactionId), "POST", Map.of(), subscriptionPriceChangeRequest, AdvancedCommerceSubscriptionPriceChangeResponse.class, JSON);
+    public AdvancedCommerceTransactionsResponse changeSubscriptionPrice(String transactionId, AdvancedCommerceSubscriptionPriceChangeRequest subscriptionPriceChangeRequest) throws APIException, IOException {
+        return makeHttpCall(path("/advancedCommerce/v2/subscription/changePrice/{}", transactionId), "POST", Map.of(), subscriptionPriceChangeRequest, AdvancedCommerceTransactionsResponse.class, JSON);
     }
 
     /**
@@ -706,10 +730,24 @@ public abstract class BaseAppStoreServerAPIClient {
      * @return The response body for a transaction refund request.
      * @throws APIException If a response was returned indicating the request could not be processed
      * @throws IOException  If an exception was thrown while making the request
+     * @see <a href="https://developer.apple.com/documentation/advancedcommerceapi/request-transaction-refund-v1">Request Transaction Refund V1</a>
+     */
+    public AdvancedCommerceRequestRefundResponse requestTransactionRefundV1(String transactionId, AdvancedCommerceRequestRefundRequestV1 requestRefundRequest) throws APIException, IOException {
+        return makeHttpCall(path("/advancedCommerce/v1/transaction/requestRefund/{}", transactionId), "POST", Map.of(), requestRefundRequest, AdvancedCommerceRequestRefundResponse.class, JSON);
+    }
+
+    /**
+     * Request a refund for a one-time charge or subscription transaction.
+     *
+     * @param transactionId The transaction identifier for which you request a refund.
+     * @param requestRefundRequest The request body for requesting a refund for a transaction.
+     * @return A response that contains the signed transaction information of the transactions the request affects.
+     * @throws APIException If a response was returned indicating the request could not be processed
+     * @throws IOException  If an exception was thrown while making the request
      * @see <a href="https://developer.apple.com/documentation/advancedcommerceapi/request-transaction-refund">Request Transaction Refund</a>
      */
-    public AdvancedCommerceRequestRefundResponse requestTransactionRefund(String transactionId, AdvancedCommerceRequestRefundRequest requestRefundRequest) throws APIException, IOException {
-        return makeHttpCall(path("/advancedCommerce/v1/transaction/requestRefund/{}", transactionId), "POST", Map.of(), requestRefundRequest, AdvancedCommerceRequestRefundResponse.class, JSON);
+    public AdvancedCommerceTransactionsResponse requestTransactionRefund(String transactionId, AdvancedCommerceRequestRefundRequest requestRefundRequest) throws APIException, IOException {
+        return makeHttpCall(path("/advancedCommerce/v2/transaction/requestRefund/{}", transactionId), "POST", Map.of(), requestRefundRequest, AdvancedCommerceTransactionsResponse.class, JSON);
     }
 
     /**
@@ -720,10 +758,24 @@ public abstract class BaseAppStoreServerAPIClient {
      * @return The response body for a successful subscription metadata change.
      * @throws APIException If a response was returned indicating the request could not be processed
      * @throws IOException  If an exception was thrown while making the request
+     * @see <a href="https://developer.apple.com/documentation/advancedcommerceapi/change-subscription-metadata-v1">Change Subscription Metadata V1</a>
+     */
+    public AdvancedCommerceSubscriptionChangeMetadataResponse changeSubscriptionMetadataV1(String transactionId, AdvancedCommerceSubscriptionChangeMetadataRequestV1 subscriptionChangeMetadataRequest) throws APIException, IOException {
+        return makeHttpCall(path("/advancedCommerce/v1/subscription/changeMetadata/{}", transactionId), "POST", Map.of(), subscriptionChangeMetadataRequest, AdvancedCommerceSubscriptionChangeMetadataResponse.class, JSON);
+    }
+
+    /**
+     * Update the SKU, display name, and description associated with a subscription, without affecting the subscription’s billing or its service.
+     *
+     * @param transactionId The transaction identifier of the auto-renewable subscription to get changes to its metadata.
+     * @param subscriptionChangeMetadataRequest The request body that contains the metadata changes.
+     * @return A response that contains the signed transaction information of the transactions the request affects.
+     * @throws APIException If a response was returned indicating the request could not be processed
+     * @throws IOException  If an exception was thrown while making the request
      * @see <a href="https://developer.apple.com/documentation/advancedcommerceapi/change-subscription-metadata">Change Subscription Metadata</a>
      */
-    public AdvancedCommerceSubscriptionChangeMetadataResponse changeSubscriptionMetadata(String transactionId, AdvancedCommerceSubscriptionChangeMetadataRequest subscriptionChangeMetadataRequest) throws APIException, IOException {
-        return makeHttpCall(path("/advancedCommerce/v1/subscription/changeMetadata/{}", transactionId), "POST", Map.of(), subscriptionChangeMetadataRequest, AdvancedCommerceSubscriptionChangeMetadataResponse.class, JSON);
+    public AdvancedCommerceTransactionsResponse changeSubscriptionMetadata(String transactionId, AdvancedCommerceSubscriptionChangeMetadataRequest subscriptionChangeMetadataRequest) throws APIException, IOException {
+        return makeHttpCall(path("/advancedCommerce/v2/subscription/changeMetadata/{}", transactionId), "POST", Map.of(), subscriptionChangeMetadataRequest, AdvancedCommerceTransactionsResponse.class, JSON);
     }
 
     /**
@@ -734,10 +786,35 @@ public abstract class BaseAppStoreServerAPIClient {
      * @return A response that contains signed renewal and transaction information after a subscription successfully migrates to the Advanced Commerce API.
      * @throws APIException If a response was returned indicating the request could not be processed
      * @throws IOException  If an exception was thrown while making the request
+     * @see <a href="https://developer.apple.com/documentation/advancedcommerceapi/migrate-subscription-to-advanced-commerce-api-v1">Migrate Subscription to Advanced Commerce API V1</a>
+     */
+    public AdvancedCommerceSubscriptionMigrateResponse migrateSubscriptionToAdvancedCommerceAPIV1(String transactionId, AdvancedCommerceSubscriptionMigrateRequestV1 subscriptionMigrateRequest) throws APIException, IOException {
+        return makeHttpCall(path("/advancedCommerce/v1/subscription/migrate/{}", transactionId), "POST", Map.of(), subscriptionMigrateRequest, AdvancedCommerceSubscriptionMigrateResponse.class, JSON);
+    }
+
+    /**
+     * Migrate a subscription that a customer purchased through Apple In-App Purchase to a subscription you manage using the Advanced Commerce API.
+     *
+     * @param transactionId The transaction identifier of the auto-renewable subscription to migrate.
+     * @param subscriptionMigrateRequest The request body that contains the details for the migration.
+     * @return A response that contains the signed transaction information of the transactions the request affects.
+     * @throws APIException If a response was returned indicating the request could not be processed
+     * @throws IOException  If an exception was thrown while making the request
      * @see <a href="https://developer.apple.com/documentation/advancedcommerceapi/migrate-subscription-to-advanced-commerce-api">Migrate a Subscription to Advanced Commerce API</a>
      */
-    public AdvancedCommerceSubscriptionMigrateResponse migrateSubscriptionToAdvancedCommerceAPI(String transactionId, AdvancedCommerceSubscriptionMigrateRequest subscriptionMigrateRequest) throws APIException, IOException {
-        return makeHttpCall(path("/advancedCommerce/v1/subscription/migrate/{}", transactionId), "POST", Map.of(), subscriptionMigrateRequest, AdvancedCommerceSubscriptionMigrateResponse.class, JSON);
+    public AdvancedCommerceTransactionsResponse migrateSubscriptionToAdvancedCommerceAPI(String transactionId, AdvancedCommerceSubscriptionMigrateRequest subscriptionMigrateRequest) throws APIException, IOException {
+        return makeHttpCall(path("/advancedCommerce/v2/subscription/migrate/{}", transactionId), "POST", Map.of(), subscriptionMigrateRequest, AdvancedCommerceTransactionsResponse.class, JSON);
+    }
+
+    /**
+     * @param transactionId The transaction identifier of the bundle.
+     * @return The response body that contains the items of the bundle.
+     * @throws APIException If a response was returned indicating the request could not be processed
+     * @throws IOException  If an exception was thrown while making the request
+     * @see <a href="https://developer.apple.com/documentation/advancedcommerceapi/bundle-items-details">Bundle Items Details</a>
+     */
+    public AdvancedCommerceBundleItemsDetailsResponse getBundleItemsDetails(String transactionId) throws APIException, IOException {
+        return makeHttpCall(path("/advancedCommerce/v2/bundleItems/details/{}", transactionId), "GET", Map.of(), null, AdvancedCommerceBundleItemsDetailsResponse.class, null);
     }
 
     /**
@@ -773,6 +850,60 @@ public abstract class BaseAppStoreServerAPIClient {
             queryParameters.put("limit", List.of(limit.toString()));
         }
         return makeHttpCall(path("/groups/v1/group/{}", groupId), "GET", queryParameters, null, GetGroupMembersResponse.class, null);
+    }
+
+    /**
+     * Get the seat counts and the seat claims of a group subscription that uses developer-hosted invitations.
+     *
+     * @param originalTransactionId The original transaction identifier of the group purchaser's subscription.
+     * @return A response that contains the seat counts and the identifiers of the active seat claims.
+     * @throws APIException If a response was returned indicating the request could not be processed
+     * @throws IOException  If an exception was thrown while making the request
+     * @see <a href="https://developer.apple.com/documentation/appstoreserverapi/get-seat-info">Get Seat Info</a>
+     */
+    public GetSeatInfoResponse getSeatInfo(String originalTransactionId) throws APIException, IOException {
+        return makeHttpCall(path("/groups/v1/transactions/{}/seats", originalTransactionId), "GET", Map.of(), null, GetSeatInfoResponse.class, null);
+    }
+
+    /**
+     * Claim a seat for a customer in a group subscription that uses developer-hosted invitations.
+     *
+     * @param originalTransactionId The original transaction identifier of the group purchaser's subscription.
+     * @param claimSeatRequest The request body that contains a request identifier, and optionally, the app transaction identifier of the customer who occupies the seat.
+     * @return A response that contains the identifier of the seat claim.
+     * @throws APIException If a response was returned indicating the request could not be processed
+     * @throws IOException  If an exception was thrown while making the request
+     * @see <a href="https://developer.apple.com/documentation/appstoreserverapi/claim-seat">Claim Seat</a>
+     */
+    public ClaimSeatResponse claimSeat(String originalTransactionId, ClaimSeatRequest claimSeatRequest) throws APIException, IOException {
+        return makeHttpCall(path("/groups/v1/transactions/{}/seats", originalTransactionId), "POST", Map.of(), claimSeatRequest, ClaimSeatResponse.class, JSON);
+    }
+
+    /**
+     * Release a claimed seat in a group subscription that uses developer-hosted invitations.
+     *
+     * @param originalTransactionId The original transaction identifier of the group purchaser's subscription.
+     * @param seatClaimId The identifier of the seat claim, which the Claim Seat endpoint returns.
+     * @throws APIException If a response was returned indicating the request could not be processed
+     * @throws IOException  If an exception was thrown while making the request
+     * @see <a href="https://developer.apple.com/documentation/appstoreserverapi/unclaim-seat">Unclaim Seat</a>
+     */
+    public void unclaimSeat(String originalTransactionId, UUID seatClaimId) throws APIException, IOException {
+        makeHttpCall(path("/groups/v1/transactions/{}/seats/{}", originalTransactionId, seatClaimId.toString()), "DELETE", Map.of(), null, Void.class, null);
+    }
+
+    /**
+     * Associate a customer with a claimed seat in a group subscription that uses developer-hosted invitations.
+     *
+     * @param originalTransactionId The original transaction identifier of the group purchaser's subscription.
+     * @param seatClaimId The identifier of the seat claim, which the Claim Seat endpoint returns.
+     * @param associateSeatRequest The request body that contains the app transaction identifier of the customer who occupies the seat.
+     * @throws APIException If a response was returned indicating the request could not be processed
+     * @throws IOException  If an exception was thrown while making the request
+     * @see <a href="https://developer.apple.com/documentation/appstoreserverapi/associate-seat">Associate Seat</a>
+     */
+    public void associateSeat(String originalTransactionId, UUID seatClaimId, AssociateSeatRequest associateSeatRequest) throws APIException, IOException {
+        makeHttpCall(path("/groups/v1/transactions/{}/seats/{}/associate", originalTransactionId, seatClaimId.toString()), "POST", Map.of(), associateSeatRequest, Void.class, JSON);
     }
 
     protected interface HttpResponseInterface extends Closeable {

@@ -44,10 +44,36 @@
             "refundAmount": 5000,
             "refundDate": 1698149100000,
             "refundReason": "FULFILLMENT_ISSUE",
-            "refundType": "PRORATED"
+            "refundType": "PRORATED",
+            "revokedSeatQuantity": 2
           }
         ],
-        "revocationDate": 1698149200000
+        "revocationDate": 1698149200000,
+        "bundleItem": {
+          "SKU": "com.example.sku.news",
+          "displayName": "News",
+          "description": "Daily news coverage",
+          "price": 4990,
+          "taxCode": "C003-00-1",
+          "previousTransactionId": "123456",
+          "appAppleId": 1234567890,
+          "appleProductId": "com.example.news"
+        },
+        "partners": [
+          {
+            "id": "partner-1",
+            "name": "Example Partner"
+          }
+        ],
+        "seatPriceTiers": [
+          {
+            "maximumSeatQuantity": 5,
+            "price": 9990
+          },
+          {
+            "price": 7990
+          }
+        ]
       }
     ],
     "period": "P1M",
@@ -63,5 +89,16 @@
     "commitmentPrice": 119880,
     "totalBillingPeriods": 12
   },
-  "previousOriginalTransactionId": "11111"
+  "previousOriginalTransactionId": "11111",
+  "additionalTransactionReason": "SEAT_ADDITION",
+  "multiSeatInfo": {
+    "invitationManagement": "DEVELOPER",
+    "priceTiers": [
+      {
+        "price": 4990,
+        "quantity": 5
+      }
+    ],
+    "revokedSeatQuantity": 1
+  }
 }

@@ -16,21 +16,22 @@ import java.util.Objects;
  **/
 @JsonInclude(JsonInclude.Include.NON_NULL)
 public class AdvancedCommerceSubscriptionPriceChangeItem extends AbstractAdvancedCommerceBaseItem {
-    private static final String SERIALIZED_NAME_DEPENDENT_SKUS = "dependentSKUs";
     private static final String SERIALIZED_NAME_PRICE = "price";
+    private static final String SERIALIZED_NAME_SEAT_PRICE_TIERS = "seatPriceTiers";
 
-    @JsonProperty(SERIALIZED_NAME_DEPENDENT_SKUS)
-    private List<String> dependentSKUs;
-    @JsonProperty(value = SERIALIZED_NAME_PRICE, required = true)
+    @JsonProperty(SERIALIZED_NAME_PRICE)
     private Long price;
+    @JsonProperty(SERIALIZED_NAME_SEAT_PRICE_TIERS)
+    private List<AdvancedCommerceSeatPriceTier> seatPriceTiers;
+
+    private static final int MAXIMUM_SEAT_PRICE_TIERS_COUNT = 5;
 
     protected AdvancedCommerceSubscriptionPriceChangeItem() {
         super();
     }
 
-    public AdvancedCommerceSubscriptionPriceChangeItem(String sku, Long price) {
+    public AdvancedCommerceSubscriptionPriceChangeItem(String sku) {
         super(sku);
-        this.price = Objects.requireNonNull(price);
     }
 
     @Override
@@ -54,52 +55,13 @@ public class AdvancedCommerceSubscriptionPriceChangeItem extends AbstractAdvance
         return super.getSku();
     }
 
-    public AdvancedCommerceSubscriptionPriceChangeItem dependentSKUs(List<String> dependentSKUs) {
-        validateDependentSKUs(dependentSKUs);
-        this.dependentSKUs = dependentSKUs;
-        return this;
-    }
-
-    public AdvancedCommerceSubscriptionPriceChangeItem addDependentSKU(String dependentSKU) {
-        Objects.requireNonNull(dependentSKU);
-        HelperValidationUtils.validateSku(dependentSKU);
-        if (this.dependentSKUs == null) {
-            this.dependentSKUs = new ArrayList<>();
-        }
-        this.dependentSKUs.add(dependentSKU);
-        return this;
-    }
-
-    /**
-     * The product identifier of a dependent SKU in a subscription price change.
-     *
-     * @return dependentSKUs
-     * @see <a href="https://developer.apple.com/documentation/advancedcommerceapi/dependentsku">dependentSKU</a>
-     **/
-    public List<String> getDependentSKUs() {
-        return dependentSKUs;
-    }
-
-    public void setDependentSKUs(List<String> dependentSKUs) {
-        validateDependentSKUs(dependentSKUs);
-        this.dependentSKUs = dependentSKUs;
-    }
-
-    private void validateDependentSKUs(List<String> dependentSKUs) {
-        if (dependentSKUs != null) {
-            for (String sku : dependentSKUs) {
-                HelperValidationUtils.validateSku(sku);
-            }
-        }
-    }
-
     public AdvancedCommerceSubscriptionPriceChangeItem price(Long price) {
-        this.price = Objects.requireNonNull(price);
+        this.price = price;
         return this;
     }
 
     /**
-     * A price, in milliunits of a currency, for an Advanced Commerce API SKU.
+     * The new price of the item.
      *
      * @return price
      * @see <a href="https://developer.apple.com/documentation/advancedcommerceapi/price">price</a>
@@ -109,7 +71,47 @@ public class AdvancedCommerceSubscriptionPriceChangeItem extends AbstractAdvance
     }
 
     public void setPrice(Long price) {
-        this.price = Objects.requireNonNull(price);
+        this.price = price;
+    }
+
+    public AdvancedCommerceSubscriptionPriceChangeItem seatPriceTiers(List<AdvancedCommerceSeatPriceTier> seatPriceTiers) {
+        this.seatPriceTiers = seatPriceTiers != null ? new ArrayList<>(validateSeatPriceTiers(HelperValidationUtils.validateItems(seatPriceTiers))) : null;
+        return this;
+    }
+
+    public AdvancedCommerceSubscriptionPriceChangeItem addSeatPriceTier(AdvancedCommerceSeatPriceTier seatPriceTier) {
+        Objects.requireNonNull(seatPriceTier);
+        if (this.seatPriceTiers == null) {
+            this.seatPriceTiers = new ArrayList<>();
+        }
+        if (this.seatPriceTiers.size() >= MAXIMUM_SEAT_PRICE_TIERS_COUNT) {
+            throw new IllegalArgumentException("seatPriceTiers count exceeds the maximum allowed");
+        }
+        this.seatPriceTiers.add(seatPriceTier);
+        return this;
+    }
+
+    /**
+     * The new volume price tiers for an item that a customer buys as a multiseat purchase, from the most expensive tier to the least expensive.
+     *
+     * @return seatPriceTiers
+     * @see <a href="https://developer.apple.com/documentation/advancedcommerceapi/seatpricetier">SeatPriceTier</a>
+     **/
+    public List<AdvancedCommerceSeatPriceTier> getSeatPriceTiers() {
+        return seatPriceTiers;
+    }
+
+    public void setSeatPriceTiers(List<AdvancedCommerceSeatPriceTier> seatPriceTiers) {
+        this.seatPriceTiers = seatPriceTiers != null ? new ArrayList<>(validateSeatPriceTiers(HelperValidationUtils.validateItems(seatPriceTiers))) : null;
+    }
+
+    private List<AdvancedCommerceSeatPriceTier> validateSeatPriceTiers(List<AdvancedCommerceSeatPriceTier> seatPriceTiers) {
+        if (seatPriceTiers != null) {
+            if (seatPriceTiers.size() > MAXIMUM_SEAT_PRICE_TIERS_COUNT) {
+                throw new IllegalArgumentException("seatPriceTiers count exceeds the maximum allowed");
+            }
+        }
+        return seatPriceTiers;
     }
 
     @Override
@@ -124,21 +126,21 @@ public class AdvancedCommerceSubscriptionPriceChangeItem extends AbstractAdvance
             return false;
         }
         AdvancedCommerceSubscriptionPriceChangeItem advancedCommerceSubscriptionPriceChangeItem = (AdvancedCommerceSubscriptionPriceChangeItem) o;
-        return Objects.equals(this.dependentSKUs, advancedCommerceSubscriptionPriceChangeItem.dependentSKUs) &&
-                Objects.equals(this.price, advancedCommerceSubscriptionPriceChangeItem.price);
+        return Objects.equals(this.price, advancedCommerceSubscriptionPriceChangeItem.price) &&
+                Objects.equals(this.seatPriceTiers, advancedCommerceSubscriptionPriceChangeItem.seatPriceTiers);
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(super.hashCode(), dependentSKUs, price);
+        return Objects.hash(super.hashCode(), price, seatPriceTiers);
     }
 
     @Override
     public String toString() {
         return "AdvancedCommerceSubscriptionPriceChangeItem{" +
                 "sku='" + getSku() + '\'' +
-                ", dependentSKUs=" + dependentSKUs +
                 ", price=" + price +
+                ", seatPriceTiers=" + seatPriceTiers +
                 '}';
     }
 }
