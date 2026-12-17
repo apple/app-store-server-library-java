@@ -6,6 +6,7 @@ import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
 
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.List;
 import java.util.Objects;
 
@@ -77,7 +78,8 @@ public class AdvancedCommerceSubscriptionReactivateInAppRequestV1 extends Abstra
     }
 
     public AdvancedCommerceSubscriptionReactivateInAppRequestV1 items(List<AdvancedCommerceSubscriptionReactivateItem> items) {
-        this.items = items != null ? new ArrayList<>(HelperValidationUtils.validateItems(items)) : null;
+        validateItems(items);
+        this.items = items != null ? new ArrayList<>(items) : null;
         return this;
     }
 
@@ -97,11 +99,22 @@ public class AdvancedCommerceSubscriptionReactivateInAppRequestV1 extends Abstra
      * @see <a href="https://developer.apple.com/documentation/advancedcommerceapi/subscriptionreactivateitem">SubscriptionReactivateItem</a>
      **/
     public List<AdvancedCommerceSubscriptionReactivateItem> getItems() {
-        return items;
+        return items != null ? Collections.unmodifiableList(items) : null;
     }
 
     public void setItems(List<AdvancedCommerceSubscriptionReactivateItem> items) {
-        this.items = items != null ? new ArrayList<>(HelperValidationUtils.validateItems(items)) : null;
+        validateItems(items);
+        this.items = items != null ? new ArrayList<>(items) : null;
+    }
+
+    private void validateItems(List<AdvancedCommerceSubscriptionReactivateItem> items) {
+        if (items != null) {
+            for (AdvancedCommerceSubscriptionReactivateItem item : items) {
+                if (item == null) {
+                    throw new IllegalArgumentException("Item in the list cannot be null");
+                }
+            }
+        }
     }
 
     public AdvancedCommerceSubscriptionReactivateInAppRequestV1 storefront(String storefront) {

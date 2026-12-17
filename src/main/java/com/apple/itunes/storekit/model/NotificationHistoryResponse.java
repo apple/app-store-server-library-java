@@ -4,8 +4,10 @@ package com.apple.itunes.storekit.model;
 
 import com.fasterxml.jackson.annotation.JsonAnySetter;
 import com.fasterxml.jackson.annotation.JsonProperty;
+import com.fasterxml.jackson.annotation.JsonSetter;
 
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.List;
 import java.util.Map;
 import java.util.Objects;
@@ -33,6 +35,7 @@ public class NotificationHistoryResponse {
     }
 
     public NotificationHistoryResponse notificationHistory(List<NotificationHistoryResponseItem> notificationHistory) {
+        validateNotificationHistory(notificationHistory);
         this.notificationHistory = notificationHistory != null ? new ArrayList<>(notificationHistory) : null;
         return this;
     }
@@ -53,11 +56,23 @@ public class NotificationHistoryResponse {
      * @see <a href="https://developer.apple.com/documentation/appstoreserverapi/notificationhistoryresponseitem">notificationHistoryResponseItem</a>
      **/
     public List<NotificationHistoryResponseItem> getNotificationHistory() {
-        return notificationHistory;
+        return notificationHistory != null ? Collections.unmodifiableList(notificationHistory) : null;
     }
 
+    @JsonSetter(SERIALIZED_NAME_NOTIFICATION_HISTORY)
     public void setNotificationHistory(List<NotificationHistoryResponseItem> notificationHistory) {
+        validateNotificationHistory(notificationHistory);
         this.notificationHistory = notificationHistory != null ? new ArrayList<>(notificationHistory) : null;
+    }
+
+    private void validateNotificationHistory(List<NotificationHistoryResponseItem> notificationHistory) {
+        if (notificationHistory != null) {
+            for (NotificationHistoryResponseItem item : notificationHistory) {
+                if (item == null) {
+                    throw new IllegalArgumentException("Item in the list cannot be null");
+                }
+            }
+        }
     }
 
     public NotificationHistoryResponse hasMore(Boolean hasMore) {

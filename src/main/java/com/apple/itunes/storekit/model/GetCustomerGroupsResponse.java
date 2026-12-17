@@ -4,8 +4,10 @@ package com.apple.itunes.storekit.model;
 
 import com.fasterxml.jackson.annotation.JsonAnySetter;
 import com.fasterxml.jackson.annotation.JsonProperty;
+import com.fasterxml.jackson.annotation.JsonSetter;
 
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.List;
 import java.util.Map;
 import java.util.Objects;
@@ -27,6 +29,7 @@ public class GetCustomerGroupsResponse {
     }
 
     public GetCustomerGroupsResponse groups(List<GroupEntry> groups) {
+        validateGroups(groups);
         this.groups = groups != null ? new ArrayList<>(groups) : null;
         return this;
     }
@@ -47,11 +50,23 @@ public class GetCustomerGroupsResponse {
      * @see <a href="https://developer.apple.com/documentation/appstoreserverapi/groupentry">GroupEntry</a>
      **/
     public List<GroupEntry> getGroups() {
-        return groups;
+        return groups != null ? Collections.unmodifiableList(groups) : null;
     }
 
+    @JsonSetter(SERIALIZED_NAME_GROUPS)
     public void setGroups(List<GroupEntry> groups) {
+        validateGroups(groups);
         this.groups = groups != null ? new ArrayList<>(groups) : null;
+    }
+
+    private void validateGroups(List<GroupEntry> groups) {
+        if (groups != null) {
+            for (GroupEntry group : groups) {
+                if (group == null) {
+                    throw new IllegalArgumentException("Item in the list cannot be null");
+                }
+            }
+        }
     }
 
     public GetCustomerGroupsResponse unknownFields(Map<String, Object> unknownFields) {

@@ -4,8 +4,10 @@ package com.apple.itunes.storekit.model;
 
 import com.fasterxml.jackson.annotation.JsonCreator;
 import com.fasterxml.jackson.annotation.JsonProperty;
+import com.fasterxml.jackson.annotation.JsonSetter;
 
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.List;
 import java.util.Map;
 import java.util.Objects;
@@ -90,6 +92,7 @@ public class AdvancedCommerceSubscriptionRevokeResponse extends AbstractAdvanced
     }
 
     public AdvancedCommerceSubscriptionRevokeResponse transactions(List<AdvancedCommerceBundleTransaction> transactions) {
+        validateTransactions(transactions);
         this.transactions = transactions != null ? new ArrayList<>(transactions) : null;
         return this;
     }
@@ -108,11 +111,23 @@ public class AdvancedCommerceSubscriptionRevokeResponse extends AbstractAdvanced
      * @see <a href="https://developer.apple.com/documentation/advancedcommerceapi/bundletransaction">BundleTransaction</a>
      **/
     public List<AdvancedCommerceBundleTransaction> getTransactions() {
-        return transactions;
+        return transactions != null ? Collections.unmodifiableList(transactions) : null;
     }
 
+    @JsonSetter(SERIALIZED_NAME_TRANSACTIONS)
     public void setTransactions(List<AdvancedCommerceBundleTransaction> transactions) {
+        validateTransactions(transactions);
         this.transactions = transactions != null ? new ArrayList<>(transactions) : null;
+    }
+
+    private void validateTransactions(List<AdvancedCommerceBundleTransaction> transactions) {
+        if (transactions != null) {
+            for (AdvancedCommerceBundleTransaction transaction : transactions) {
+                if (transaction == null) {
+                    throw new IllegalArgumentException("Item in the list cannot be null");
+                }
+            }
+        }
     }
 
     @Override

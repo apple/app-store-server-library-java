@@ -7,6 +7,7 @@ import com.fasterxml.jackson.annotation.JsonCreator;
 import com.fasterxml.jackson.annotation.JsonProperty;
 
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.List;
 import java.util.Map;
 import java.util.Objects;
@@ -35,6 +36,7 @@ public class AdvancedCommerceTransactionsResponse {
     public AdvancedCommerceTransactionsResponse(
             @JsonProperty(value = SERIALIZED_NAME_TRANSACTIONS, required = true) List<AdvancedCommerceTransaction> transactions
     ) {
+        validateTransactions(transactions);
         this.transactions = new ArrayList<>(Objects.requireNonNull(transactions));
     }
 
@@ -77,6 +79,7 @@ public class AdvancedCommerceTransactionsResponse {
     }
 
     public AdvancedCommerceTransactionsResponse transactions(List<AdvancedCommerceTransaction> transactions) {
+        validateTransactions(transactions);
         this.transactions = new ArrayList<>(Objects.requireNonNull(transactions));
         return this;
     }
@@ -92,11 +95,22 @@ public class AdvancedCommerceTransactionsResponse {
      * @see <a href="https://developer.apple.com/documentation/advancedcommerceapi/transaction">Transaction</a>
      **/
     public List<AdvancedCommerceTransaction> getTransactions() {
-        return transactions;
+        return Collections.unmodifiableList(transactions);
     }
 
     public void setTransactions(List<AdvancedCommerceTransaction> transactions) {
+        validateTransactions(transactions);
         this.transactions = new ArrayList<>(Objects.requireNonNull(transactions));
+    }
+
+    private void validateTransactions(List<AdvancedCommerceTransaction> transactions) {
+        if (transactions != null) {
+            for (AdvancedCommerceTransaction transaction : transactions) {
+                if (transaction == null) {
+                    throw new IllegalArgumentException("Item in the list cannot be null");
+                }
+            }
+        }
     }
 
     public AdvancedCommerceTransactionsResponse unknownFields(Map<String, Object> unknownFields) {

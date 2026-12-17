@@ -6,6 +6,7 @@ import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
 
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.List;
 import java.util.Objects;
 
@@ -191,7 +192,7 @@ public class MassExtendRenewalDateRequest {
      * @see <a href="https://developer.apple.com/documentation/appstoreserverapi/storefrontcountrycodes">storefrontCountryCodes</a>
      **/
     public List<String> getStorefrontCountryCodes() {
-        return storefrontCountryCodes;
+        return storefrontCountryCodes != null ? Collections.unmodifiableList(storefrontCountryCodes) : null;
     }
 
     public void setStorefrontCountryCodes(List<String> storefrontCountryCodes) {
@@ -202,6 +203,9 @@ public class MassExtendRenewalDateRequest {
     private void validateStorefrontCountryCodes(List<String> storefrontCountryCodes) {
         if (storefrontCountryCodes != null) {
             for (String storefrontCountryCode : storefrontCountryCodes) {
+                if (storefrontCountryCode == null) {
+                    throw new IllegalArgumentException("Item in the list cannot be null");
+                }
                 validateStorefrontCountryCode(storefrontCountryCode);
             }
         }

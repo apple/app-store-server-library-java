@@ -6,6 +6,7 @@ import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
 
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.List;
 import java.util.Objects;
 
@@ -125,7 +126,7 @@ public class AdvancedCommerceSubscriptionModifyInAppRequest extends AbstractAdva
      * @see <a href="https://developer.apple.com/documentation/advancedcommerceapi/subscriptionmodifychangeitem">SubscriptionModifyChangeItem</a>
      **/
     public List<AdvancedCommerceSubscriptionModifyChangeItem> getChangeItems() {
-        return changeItems;
+        return Collections.unmodifiableList(changeItems);
     }
 
     public void setChangeItems(List<AdvancedCommerceSubscriptionModifyChangeItem> changeItems) {

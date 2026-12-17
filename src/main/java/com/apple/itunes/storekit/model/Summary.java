@@ -7,6 +7,7 @@ import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.annotation.JsonSetter;
 
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.List;
 import java.util.Map;
 import java.util.Objects;
@@ -180,7 +181,7 @@ public class Summary {
      * @see <a href="https://developer.apple.com/documentation/appstoreservernotifications/storefrontcountrycodes">storefrontCountryCodes</a>
      **/
     public List<String> getStorefrontCountryCodes() {
-        return storefrontCountryCodes;
+        return storefrontCountryCodes != null ? Collections.unmodifiableList(storefrontCountryCodes) : null;
     }
 
     @JsonSetter(SERIALIZED_NAME_STOREFRONT_COUNTRY_CODES)
@@ -192,6 +193,9 @@ public class Summary {
     private void validateStorefrontCountryCodes(List<String> storefrontCountryCodes) {
         if (storefrontCountryCodes != null) {
             for (String storefrontCountryCode : storefrontCountryCodes) {
+                if (storefrontCountryCode == null) {
+                    throw new IllegalArgumentException("Item in the list cannot be null");
+                }
                 validateStorefrontCountryCode(storefrontCountryCode);
             }
         }

@@ -6,6 +6,7 @@ import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
 
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.List;
 import java.util.Objects;
 
@@ -17,15 +18,15 @@ import java.util.Objects;
 @JsonInclude(JsonInclude.Include.NON_NULL)
 public class AdvancedCommerceOneTimeChargeItem extends AbstractAdvancedCommerceItem {
     private static final String SERIALIZED_NAME_PRICE = "price";
-    private static final String SERIALIZED_NAME_PARTNERS = "partners";
     private static final String SERIALIZED_NAME_TAX_CODE = "taxCode";
+    private static final String SERIALIZED_NAME_PARTNERS = "partners";
 
     @JsonProperty(value = SERIALIZED_NAME_PRICE, required = true)
     private Long price;
-    @JsonProperty(SERIALIZED_NAME_PARTNERS)
-    private List<AdvancedCommercePartner> partners;
     @JsonProperty(SERIALIZED_NAME_TAX_CODE)
     private String taxCode;
+    @JsonProperty(SERIALIZED_NAME_PARTNERS)
+    private List<AdvancedCommercePartner> partners;
 
     protected AdvancedCommerceOneTimeChargeItem() {
         super();
@@ -108,8 +109,28 @@ public class AdvancedCommerceOneTimeChargeItem extends AbstractAdvancedCommerceI
         this.price = Objects.requireNonNull(price);
     }
 
+    public AdvancedCommerceOneTimeChargeItem taxCode(String taxCode) {
+        this.taxCode = taxCode;
+        return this;
+    }
+
+    /**
+     * The tax code for the item.
+     *
+     * @return taxCode
+     * @see <a href="https://developer.apple.com/documentation/advancedcommerceapi/taxcode">taxCode</a>
+     **/
+    public String getTaxCode() {
+        return taxCode;
+    }
+
+    public void setTaxCode(String taxCode) {
+        this.taxCode = taxCode;
+    }
+
     public AdvancedCommerceOneTimeChargeItem partners(List<AdvancedCommercePartner> partners) {
-        this.partners = partners != null ? new ArrayList<>(HelperValidationUtils.validateItems(partners)) : null;
+        validatePartners(partners);
+        this.partners = partners != null ? new ArrayList<>(partners) : null;
         return this;
     }
 
@@ -129,30 +150,22 @@ public class AdvancedCommerceOneTimeChargeItem extends AbstractAdvancedCommerceI
      * @see <a href="https://developer.apple.com/documentation/advancedcommerceapi/partner">Partner</a>
      **/
     public List<AdvancedCommercePartner> getPartners() {
-        return partners;
+        return partners != null ? Collections.unmodifiableList(partners) : null;
     }
 
     public void setPartners(List<AdvancedCommercePartner> partners) {
-        this.partners = partners != null ? new ArrayList<>(HelperValidationUtils.validateItems(partners)) : null;
+        validatePartners(partners);
+        this.partners = partners != null ? new ArrayList<>(partners) : null;
     }
 
-    public AdvancedCommerceOneTimeChargeItem taxCode(String taxCode) {
-        this.taxCode = taxCode;
-        return this;
-    }
-
-    /**
-     * A tax code that applies to a SKU.
-     *
-     * @return taxCode
-     * @see <a href="https://developer.apple.com/documentation/advancedcommerceapi/taxcode">taxCode</a>
-     **/
-    public String getTaxCode() {
-        return taxCode;
-    }
-
-    public void setTaxCode(String taxCode) {
-        this.taxCode = taxCode;
+    private void validatePartners(List<AdvancedCommercePartner> partners) {
+        if (partners != null) {
+            for (AdvancedCommercePartner partner : partners) {
+                if (partner == null) {
+                    throw new IllegalArgumentException("Item in the list cannot be null");
+                }
+            }
+        }
     }
 
     @Override
@@ -168,13 +181,13 @@ public class AdvancedCommerceOneTimeChargeItem extends AbstractAdvancedCommerceI
         }
         AdvancedCommerceOneTimeChargeItem advancedCommerceOneTimeChargeItem = (AdvancedCommerceOneTimeChargeItem) o;
         return Objects.equals(this.price, advancedCommerceOneTimeChargeItem.price) &&
-                Objects.equals(this.partners, advancedCommerceOneTimeChargeItem.partners) &&
-                Objects.equals(this.taxCode, advancedCommerceOneTimeChargeItem.taxCode);
+                Objects.equals(this.taxCode, advancedCommerceOneTimeChargeItem.taxCode) &&
+                Objects.equals(this.partners, advancedCommerceOneTimeChargeItem.partners);
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(super.hashCode(), price, partners, taxCode);
+        return Objects.hash(super.hashCode(), price, taxCode, partners);
     }
 
     @Override
@@ -184,8 +197,8 @@ public class AdvancedCommerceOneTimeChargeItem extends AbstractAdvancedCommerceI
                 ", description='" + getDescription() + '\'' +
                 ", displayName='" + getDisplayName() + '\'' +
                 ", price=" + price +
-                ", partners=" + partners +
                 ", taxCode='" + taxCode + '\'' +
+                ", partners=" + partners +
                 '}';
     }
 }

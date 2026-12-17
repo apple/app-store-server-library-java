@@ -16,6 +16,30 @@ public enum SendAttemptResult {
      **/
     SUCCESS("SUCCESS"),
     /**
+     * The App Store server detected a continual redirect.
+     **/
+    CIRCULAR_REDIRECT("CIRCULAR_REDIRECT"),
+    /**
+     * The App Store server received an invalid response from your server.
+     **/
+    INVALID_RESPONSE("INVALID_RESPONSE"),
+    /**
+     * The App Store server didn’t receive a valid HTTP response from your server.
+     **/
+    NO_RESPONSE("NO_RESPONSE"),
+    /**
+     * Another error occurred that prevented your server from receiving the notification.
+     **/
+    OTHER("OTHER"),
+    /**
+     * The App Store server’s connection to your server was closed while the send was in progress.
+     **/
+    PREMATURE_CLOSE("PREMATURE_CLOSE"),
+    /**
+     * A network error caused the notification attempt to fail.
+     **/
+    SOCKET_ISSUE("SOCKET_ISSUE"),
+    /**
      * The App Store server didn’t get a response from your server and timed out.
      **/
     TIMED_OUT("TIMED_OUT"),
@@ -24,37 +48,13 @@ public enum SendAttemptResult {
      **/
     TLS_ISSUE("TLS_ISSUE"),
     /**
-     * The App Store server detected a continual redirect.
-     **/
-    CIRCULAR_REDIRECT("CIRCULAR_REDIRECT"),
-    /**
-     * The App Store server didn’t receive a valid HTTP response from your server.
-     **/
-    NO_RESPONSE("NO_RESPONSE"),
-    /**
-     * A network error caused the notification attempt to fail.
-     **/
-    SOCKET_ISSUE("SOCKET_ISSUE"),
-    /**
-     * The App Store server doesn’t support the supplied charset.
-     **/
-    UNSUPPORTED_CHARSET("UNSUPPORTED_CHARSET"),
-    /**
-     * The App Store server received an invalid response from your server.
-     **/
-    INVALID_RESPONSE("INVALID_RESPONSE"),
-    /**
-     * The App Store server’s connection to your server was closed while the send was in progress.
-     **/
-    PREMATURE_CLOSE("PREMATURE_CLOSE"),
-    /**
      * The App Store server didn’t receive an HTTP 200 response from your server.
      **/
     UNSUCCESSFUL_HTTP_RESPONSE_CODE("UNSUCCESSFUL_HTTP_RESPONSE_CODE"),
     /**
-     * Another error occurred that prevented your server from receiving the notification.
+     * The App Store server doesn’t support the supplied charset.
      **/
-    OTHER("OTHER");
+    UNSUPPORTED_CHARSET("UNSUPPORTED_CHARSET");
 
     private final String value;
 

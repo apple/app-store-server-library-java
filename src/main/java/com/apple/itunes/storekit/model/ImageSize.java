@@ -16,13 +16,13 @@ public enum ImageSize {
      **/
     FULL_SIZE("FULL_SIZE"),
     /**
-     * 1024 x 1024 pixels, to use for bullet points only.
-     **/
-    BULLET_POINT("BULLET_POINT"),
-    /**
      * 5244 x 2950 pixels.
      **/
-    UNIVERSAL_ASSET("UNIVERSAL_ASSET");
+    UNIVERSAL_ASSET("UNIVERSAL_ASSET"),
+    /**
+     * 1024 x 1024 pixels, to use for bullet points only.
+     **/
+    BULLET_POINT("BULLET_POINT");
 
     private final String value;
 

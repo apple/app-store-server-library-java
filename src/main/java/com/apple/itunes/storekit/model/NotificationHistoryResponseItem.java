@@ -4,8 +4,10 @@ package com.apple.itunes.storekit.model;
 
 import com.fasterxml.jackson.annotation.JsonAnySetter;
 import com.fasterxml.jackson.annotation.JsonProperty;
+import com.fasterxml.jackson.annotation.JsonSetter;
 
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.List;
 import java.util.Map;
 import java.util.Objects;
@@ -30,6 +32,7 @@ public class NotificationHistoryResponseItem {
     }
 
     public NotificationHistoryResponseItem sendAttempts(List<SendAttemptItem> sendAttempts) {
+        validateSendAttempts(sendAttempts);
         this.sendAttempts = sendAttempts != null ? new ArrayList<>(sendAttempts) : null;
         return this;
     }
@@ -50,11 +53,23 @@ public class NotificationHistoryResponseItem {
      * @see <a href="https://developer.apple.com/documentation/appstoreserverapi/sendattemptitem">sendAttemptItem</a>
      **/
     public List<SendAttemptItem> getSendAttempts() {
-        return sendAttempts;
+        return sendAttempts != null ? Collections.unmodifiableList(sendAttempts) : null;
     }
 
+    @JsonSetter(SERIALIZED_NAME_SEND_ATTEMPTS)
     public void setSendAttempts(List<SendAttemptItem> sendAttempts) {
+        validateSendAttempts(sendAttempts);
         this.sendAttempts = sendAttempts != null ? new ArrayList<>(sendAttempts) : null;
+    }
+
+    private void validateSendAttempts(List<SendAttemptItem> sendAttempts) {
+        if (sendAttempts != null) {
+            for (SendAttemptItem sendAttempt : sendAttempts) {
+                if (sendAttempt == null) {
+                    throw new IllegalArgumentException("Item in the list cannot be null");
+                }
+            }
+        }
     }
 
     public NotificationHistoryResponseItem signedPayload(String signedPayload) {

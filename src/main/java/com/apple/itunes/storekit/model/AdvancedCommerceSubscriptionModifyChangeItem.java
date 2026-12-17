@@ -6,6 +6,7 @@ import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
 
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.List;
 import java.util.Objects;
 
@@ -58,6 +59,7 @@ public class AdvancedCommerceSubscriptionModifyChangeItem {
     private String transactionId;
 
     private static final int MINIMUM_FINAL_QUANTITY = 1;
+    private static final int MINIMUM_SEAT_PRICE_TIERS_COUNT = 1;
     private static final int MAXIMUM_SEAT_PRICE_TIERS_COUNT = 5;
 
     protected AdvancedCommerceSubscriptionModifyChangeItem() {
@@ -111,7 +113,8 @@ public class AdvancedCommerceSubscriptionModifyChangeItem {
     }
 
     public AdvancedCommerceSubscriptionModifyChangeItem bundleItems(List<AdvancedCommerceModifyBundleItem> bundleItems) {
-        this.bundleItems = bundleItems != null ? new ArrayList<>(HelperValidationUtils.validateItems(bundleItems)) : null;
+        validateBundleItems(bundleItems);
+        this.bundleItems = bundleItems != null ? new ArrayList<>(bundleItems) : null;
         return this;
     }
 
@@ -129,11 +132,22 @@ public class AdvancedCommerceSubscriptionModifyChangeItem {
      * @see <a href="https://developer.apple.com/documentation/advancedcommerceapi/modifybundleitem">ModifyBundleItem</a>
      **/
     public List<AdvancedCommerceModifyBundleItem> getBundleItems() {
-        return bundleItems;
+        return bundleItems != null ? Collections.unmodifiableList(bundleItems) : null;
     }
 
     public void setBundleItems(List<AdvancedCommerceModifyBundleItem> bundleItems) {
-        this.bundleItems = bundleItems != null ? new ArrayList<>(HelperValidationUtils.validateItems(bundleItems)) : null;
+        validateBundleItems(bundleItems);
+        this.bundleItems = bundleItems != null ? new ArrayList<>(bundleItems) : null;
+    }
+
+    private void validateBundleItems(List<AdvancedCommerceModifyBundleItem> bundleItems) {
+        if (bundleItems != null) {
+            for (AdvancedCommerceModifyBundleItem bundleItem : bundleItems) {
+                if (bundleItem == null) {
+                    throw new IllegalArgumentException("Item in the list cannot be null");
+                }
+            }
+        }
     }
 
     public AdvancedCommerceSubscriptionModifyChangeItem currentSku(String currentSku) {
@@ -239,7 +253,8 @@ public class AdvancedCommerceSubscriptionModifyChangeItem {
     }
 
     public AdvancedCommerceSubscriptionModifyChangeItem partners(List<AdvancedCommercePartner> partners) {
-        this.partners = partners != null ? new ArrayList<>(HelperValidationUtils.validateItems(partners)) : null;
+        validatePartners(partners);
+        this.partners = partners != null ? new ArrayList<>(partners) : null;
         return this;
     }
 
@@ -259,11 +274,22 @@ public class AdvancedCommerceSubscriptionModifyChangeItem {
      * @see <a href="https://developer.apple.com/documentation/advancedcommerceapi/partner">Partner</a>
      **/
     public List<AdvancedCommercePartner> getPartners() {
-        return partners;
+        return partners != null ? Collections.unmodifiableList(partners) : null;
     }
 
     public void setPartners(List<AdvancedCommercePartner> partners) {
-        this.partners = partners != null ? new ArrayList<>(HelperValidationUtils.validateItems(partners)) : null;
+        validatePartners(partners);
+        this.partners = partners != null ? new ArrayList<>(partners) : null;
+    }
+
+    private void validatePartners(List<AdvancedCommercePartner> partners) {
+        if (partners != null) {
+            for (AdvancedCommercePartner partner : partners) {
+                if (partner == null) {
+                    throw new IllegalArgumentException("Item in the list cannot be null");
+                }
+            }
+        }
     }
 
     public AdvancedCommerceSubscriptionModifyChangeItem period(AdvancedCommercePeriod period) {
@@ -316,7 +342,7 @@ public class AdvancedCommerceSubscriptionModifyChangeItem {
     }
 
     public AdvancedCommerceSubscriptionModifyChangeItem seatPriceTiers(List<AdvancedCommerceSeatPriceTier> seatPriceTiers) {
-        this.seatPriceTiers = seatPriceTiers != null ? new ArrayList<>(validateSeatPriceTiers(HelperValidationUtils.validateItems(seatPriceTiers))) : null;
+        this.seatPriceTiers = seatPriceTiers != null ? new ArrayList<>(validateSeatPriceTiers(seatPriceTiers)) : null;
         return this;
     }
 
@@ -339,17 +365,25 @@ public class AdvancedCommerceSubscriptionModifyChangeItem {
      * @see <a href="https://developer.apple.com/documentation/advancedcommerceapi/seatpricetier">SeatPriceTier</a>
      **/
     public List<AdvancedCommerceSeatPriceTier> getSeatPriceTiers() {
-        return seatPriceTiers;
+        return seatPriceTiers != null ? Collections.unmodifiableList(seatPriceTiers) : null;
     }
 
     public void setSeatPriceTiers(List<AdvancedCommerceSeatPriceTier> seatPriceTiers) {
-        this.seatPriceTiers = seatPriceTiers != null ? new ArrayList<>(validateSeatPriceTiers(HelperValidationUtils.validateItems(seatPriceTiers))) : null;
+        this.seatPriceTiers = seatPriceTiers != null ? new ArrayList<>(validateSeatPriceTiers(seatPriceTiers)) : null;
     }
 
     private List<AdvancedCommerceSeatPriceTier> validateSeatPriceTiers(List<AdvancedCommerceSeatPriceTier> seatPriceTiers) {
         if (seatPriceTiers != null) {
+            if (seatPriceTiers.size() < MINIMUM_SEAT_PRICE_TIERS_COUNT) {
+                throw new IllegalArgumentException("seatPriceTiers count is below the minimum allowed");
+            }
             if (seatPriceTiers.size() > MAXIMUM_SEAT_PRICE_TIERS_COUNT) {
                 throw new IllegalArgumentException("seatPriceTiers count exceeds the maximum allowed");
+            }
+            for (AdvancedCommerceSeatPriceTier seatPriceTier : seatPriceTiers) {
+                if (seatPriceTier == null) {
+                    throw new IllegalArgumentException("Item in the list cannot be null");
+                }
             }
         }
         return seatPriceTiers;
@@ -380,7 +414,7 @@ public class AdvancedCommerceSubscriptionModifyChangeItem {
     }
 
     /**
-     * A unique identifier that the App Store generates for a transaction.
+     * The transaction identifier of the subscription to change.
      *
      * @return transactionId
      * @see <a href="https://developer.apple.com/documentation/advancedcommerceapi/transactionid">transactionId</a>

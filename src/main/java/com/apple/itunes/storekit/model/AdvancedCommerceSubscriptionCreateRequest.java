@@ -6,6 +6,7 @@ import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
 
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.List;
 import java.util.Objects;
 
@@ -148,7 +149,7 @@ public class AdvancedCommerceSubscriptionCreateRequest extends AbstractAdvancedC
      * @see <a href="https://developer.apple.com/documentation/advancedcommerceapi/subscriptioncreateitem">SubscriptionCreateItem</a>
      **/
     public List<AdvancedCommerceSubscriptionCreateItem> getItems() {
-        return items;
+        return Collections.unmodifiableList(items);
     }
 
     public void setItems(List<AdvancedCommerceSubscriptionCreateItem> items) {
@@ -161,7 +162,7 @@ public class AdvancedCommerceSubscriptionCreateRequest extends AbstractAdvancedC
     }
 
     /**
-     * The duration of a single cycle of an auto-renewable subscription.
+     * The renewal period of the subscription.
      *
      * @return period
      * @see <a href="https://developer.apple.com/documentation/advancedcommerceapi/period">period</a>
@@ -227,7 +228,7 @@ public class AdvancedCommerceSubscriptionCreateRequest extends AbstractAdvancedC
     }
 
     /**
-     * A tax code that applies to a SKU.
+     * The tax code for the subscription.
      *
      * @return taxCode
      * @see <a href="https://developer.apple.com/documentation/advancedcommerceapi/taxcode">taxCode</a>

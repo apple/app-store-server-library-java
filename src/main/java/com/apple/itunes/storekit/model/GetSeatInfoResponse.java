@@ -4,8 +4,10 @@ package com.apple.itunes.storekit.model;
 
 import com.fasterxml.jackson.annotation.JsonAnySetter;
 import com.fasterxml.jackson.annotation.JsonProperty;
+import com.fasterxml.jackson.annotation.JsonSetter;
 
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.List;
 import java.util.Map;
 import java.util.Objects;
@@ -72,6 +74,7 @@ public class GetSeatInfoResponse {
     }
 
     public GetSeatInfoResponse assignedSeatClaimIds(List<UUID> assignedSeatClaimIds) {
+        validateAssignedSeatClaimIds(assignedSeatClaimIds);
         this.assignedSeatClaimIds = assignedSeatClaimIds != null ? new ArrayList<>(assignedSeatClaimIds) : null;
         return this;
     }
@@ -92,11 +95,23 @@ public class GetSeatInfoResponse {
      * @see <a href="https://developer.apple.com/documentation/appstoreserverapi/seatclaimid">seatClaimId</a>
      **/
     public List<UUID> getAssignedSeatClaimIds() {
-        return assignedSeatClaimIds;
+        return assignedSeatClaimIds != null ? Collections.unmodifiableList(assignedSeatClaimIds) : null;
     }
 
+    @JsonSetter(SERIALIZED_NAME_ASSIGNED_SEAT_CLAIM_IDS)
     public void setAssignedSeatClaimIds(List<UUID> assignedSeatClaimIds) {
+        validateAssignedSeatClaimIds(assignedSeatClaimIds);
         this.assignedSeatClaimIds = assignedSeatClaimIds != null ? new ArrayList<>(assignedSeatClaimIds) : null;
+    }
+
+    private void validateAssignedSeatClaimIds(List<UUID> assignedSeatClaimIds) {
+        if (assignedSeatClaimIds != null) {
+            for (UUID assignedSeatClaimId : assignedSeatClaimIds) {
+                if (assignedSeatClaimId == null) {
+                    throw new IllegalArgumentException("Item in the list cannot be null");
+                }
+            }
+        }
     }
 
     public GetSeatInfoResponse unknownFields(Map<String, Object> unknownFields) {

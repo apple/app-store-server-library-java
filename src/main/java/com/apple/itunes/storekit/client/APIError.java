@@ -1520,6 +1520,13 @@ public enum APIError {
     BUNDLE_MIGRATE_NOT_SUPPORTED(4000300L),
 
     /**
+     * An error that indicates the request includes a prorated price for a multiseat purchase.
+     *
+     * @see <a href="https://developer.apple.com/documentation/advancedcommerceapi/proratedpricenotallowedformultiseatsubscriptionerror">ProratedPriceNotAllowedForMultiSeatSubscriptionError</a>
+     **/
+    PRORATED_PRICE_NOT_ALLOWED_FOR_MULTI_SEAT_SUBSCRIPTION(4000301L),
+
+    /**
      * Unauthorized.
      *
      * @see <a href="https://developer.apple.com/documentation/advancedcommerceapi/unauthorizederror">UnauthorizedError</a>
@@ -1737,6 +1744,13 @@ public enum APIError {
     CHANGE_PRICE_OF_BUNDLE_ITEM_NOT_ALLOWED(4030035L),
 
     /**
+     * An error that indicates the requesting app isn’t the principal app of the subscription bundle or suite.
+     *
+     * @see <a href="https://developer.apple.com/documentation/retentionmessaging/forbiddenappnotbundleprincipalapperror">ForbiddenAppNotBundlePrincipalAppError</a>
+     **/
+    FORBIDDEN_APP_NOT_BUNDLE_PRINCIPAL_APP(4030036L),
+
+    /**
      * The subscription has already been cancelled.
      *
      * @see <a href="https://developer.apple.com/documentation/advancedcommerceapi/subscriptionalreadycancellederror">SubscriptionAlreadyCancelledError</a>
@@ -1756,6 +1770,20 @@ public enum APIError {
      * @see <a href="https://developer.apple.com/documentation/advancedcommerceapi/changemetadataofbundleitemnotallowederror">ChangeMetadataOfBundleItemNotAllowedError</a>
      **/
     CHANGE_METADATA_OF_BUNDLE_ITEM_NOT_ALLOWED(4030040L),
+
+    /**
+     * An error that indicates the request modifies an individual item of a bundle.
+     *
+     * @see <a href="https://developer.apple.com/documentation/advancedcommerceapi/modifyofbundleitemnotallowederror">ModifyOfBundleItemNotAllowedError</a>
+     **/
+    MODIFY_OF_BUNDLE_ITEM_NOT_ALLOWED(4030041L),
+
+    /**
+     * An error that indicates the migration would change how the group subscription’s invitations are hosted.
+     *
+     * @see <a href="https://developer.apple.com/documentation/advancedcommerceapi/migrationinvitationmodechangenotallowederror">MigrationInvitationModeChangeNotAllowedError</a>
+     **/
+    MIGRATION_INVITATION_MODE_CHANGE_NOT_ALLOWED(4030042L),
 
     /**
      * Not found.

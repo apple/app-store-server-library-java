@@ -4,8 +4,10 @@ package com.apple.itunes.storekit.model;
 
 import com.fasterxml.jackson.annotation.JsonAnySetter;
 import com.fasterxml.jackson.annotation.JsonProperty;
+import com.fasterxml.jackson.annotation.JsonSetter;
 
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.List;
 import java.util.Map;
 import java.util.Objects;
@@ -80,6 +82,7 @@ public class AdvancedCommerceTransactionInfo {
     }
 
     public AdvancedCommerceTransactionInfo items(List<AdvancedCommerceTransactionItem> items) {
+        validateItems(items);
         this.items = items != null ? new ArrayList<>(items) : null;
         return this;
     }
@@ -98,11 +101,23 @@ public class AdvancedCommerceTransactionInfo {
      * @see <a href="https://developer.apple.com/documentation/appstoreserverapi/advancedcommercetransactionitems">advancedCommerceTransactionItems</a>
      **/
     public List<AdvancedCommerceTransactionItem> getItems() {
-        return items;
+        return items != null ? Collections.unmodifiableList(items) : null;
     }
 
+    @JsonSetter(SERIALIZED_NAME_ITEMS)
     public void setItems(List<AdvancedCommerceTransactionItem> items) {
+        validateItems(items);
         this.items = items != null ? new ArrayList<>(items) : null;
+    }
+
+    private void validateItems(List<AdvancedCommerceTransactionItem> items) {
+        if (items != null) {
+            for (AdvancedCommerceTransactionItem item : items) {
+                if (item == null) {
+                    throw new IllegalArgumentException("Item in the list cannot be null");
+                }
+            }
+        }
     }
 
     public AdvancedCommerceTransactionInfo period(AdvancedCommercePeriod period) {

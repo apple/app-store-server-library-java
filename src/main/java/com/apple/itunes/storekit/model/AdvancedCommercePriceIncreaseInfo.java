@@ -4,8 +4,10 @@ package com.apple.itunes.storekit.model;
 
 import com.fasterxml.jackson.annotation.JsonAnySetter;
 import com.fasterxml.jackson.annotation.JsonProperty;
+import com.fasterxml.jackson.annotation.JsonSetter;
 
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.List;
 import java.util.Map;
 import java.util.Objects;
@@ -31,6 +33,7 @@ public class AdvancedCommercePriceIncreaseInfo {
     }
 
     public AdvancedCommercePriceIncreaseInfo dependentSKUs(List<String> dependentSKUs) {
+        validateDependentSKUs(dependentSKUs);
         this.dependentSKUs = dependentSKUs != null ? new ArrayList<>(dependentSKUs) : null;
         return this;
     }
@@ -49,11 +52,23 @@ public class AdvancedCommercePriceIncreaseInfo {
      * @see <a href="https://developer.apple.com/documentation/appstoreserverapi/advancedcommercepriceincreaseinfodependentsku">advancedCommercePriceIncreaseInfoDependentSKU</a>
      **/
     public List<String> getDependentSKUs() {
-        return dependentSKUs;
+        return dependentSKUs != null ? Collections.unmodifiableList(dependentSKUs) : null;
     }
 
+    @JsonSetter(SERIALIZED_NAME_DEPENDENT_SKUS)
     public void setDependentSKUs(List<String> dependentSKUs) {
+        validateDependentSKUs(dependentSKUs);
         this.dependentSKUs = dependentSKUs != null ? new ArrayList<>(dependentSKUs) : null;
+    }
+
+    private void validateDependentSKUs(List<String> dependentSKUs) {
+        if (dependentSKUs != null) {
+            for (String dependentSku : dependentSKUs) {
+                if (dependentSku == null) {
+                    throw new IllegalArgumentException("Item in the list cannot be null");
+                }
+            }
+        }
     }
 
     public AdvancedCommercePriceIncreaseInfo price(Long price) {

@@ -240,6 +240,27 @@ public class ConsistencyRulesTest {
     }
 
     @Test
+    public void testNoListHoldsANullElement() throws Exception {
+        // a decoded model: built, set, added to and decoded
+        Assertions.assertThrows(IllegalArgumentException.class, () -> new HistoryResponse().signedTransactions(Arrays.asList("a", null)));
+        Assertions.assertThrows(IllegalArgumentException.class, () -> new HistoryResponse().setSignedTransactions(Arrays.asList((String) null)));
+        Assertions.assertThrows(NullPointerException.class, () -> new HistoryResponse().addSignedTransaction(null));
+        Assertions.assertThrows(JsonMappingException.class,
+                () -> objectMapper.readValue("{\"signedTransactions\":[\"a\",null]}", HistoryResponse.class));
+        Assertions.assertEquals(List.of("a"),
+                objectMapper.readValue("{\"signedTransactions\":[\"a\"]}", HistoryResponse.class).getSignedTransactions());
+        Assertions.assertNull(objectMapper.readValue("{}", HistoryResponse.class).getSignedTransactions());
+
+        // a list with a per-element check, and an optional Advanced Commerce item list (empty is allowed, null is not)
+        Assertions.assertThrows(IllegalArgumentException.class,
+                () -> new AdvancedCommerceSubscriptionPriceChangeItemV1("sku").price(1000L).dependentSKUs(Arrays.asList("dependent", null)));
+        AdvancedCommerceSubscriptionModifyInAppRequestV1 modify = new AdvancedCommerceSubscriptionModifyInAppRequestV1(REQUEST_INFO, true, "123");
+        Assertions.assertThrows(IllegalArgumentException.class,
+                () -> modify.addItems(Arrays.asList((AdvancedCommerceSubscriptionModifyAddItem) null)));
+        Assertions.assertEquals(List.of(), modify.addItems(new ArrayList<>()).getAddItems());
+    }
+
+    @Test
     public void testModifyAddItemPriceIsBoxedAndRequired() throws Exception {
         Assertions.assertNotNull(AdvancedCommerceSubscriptionModifyAddItem.class.getConstructor(String.class, String.class, String.class, Long.class));
         Assertions.assertNotNull(AdvancedCommerceSubscriptionModifyAddItem.class.getMethod("price", Long.class));
@@ -572,11 +593,12 @@ public class ConsistencyRulesTest {
         Assertions.assertEquals(List.of(TokenType.ACQUISITION, TokenType.SERVICES, TokenType.CORE_TECHNOLOGY), List.of(TokenType.values()));
         Assertions.assertEquals(List.of(PurchasePlatform.MAC_OS, PurchasePlatform.IOS, PurchasePlatform.TV_OS, PurchasePlatform.VISION_OS),
                 List.of(PurchasePlatform.values()));
+        // the order the published pages list the values in
         List<Subtype> subtypes = List.of(Subtype.values());
-        Assertions.assertEquals(List.of(Subtype.UNREPORTED, Subtype.CREATED, Subtype.ACTIVE_TOKEN_REMINDER, Subtype.SEATS), subtypes.subList(subtypes.size() - 4, subtypes.size()));
+        Assertions.assertEquals(List.of(Subtype.SEATS, Subtype.SUMMARY, Subtype.UPGRADE, Subtype.UNREPORTED, Subtype.VOLUNTARY), subtypes.subList(subtypes.size() - 5, subtypes.size()));
         List<NotificationTypeV2> types = List.of(NotificationTypeV2.values());
-        Assertions.assertEquals(List.of(NotificationTypeV2.ONE_TIME_CHARGE, NotificationTypeV2.PRICE_CHANGE, NotificationTypeV2.METADATA_UPDATE,
-                NotificationTypeV2.MIGRATION, NotificationTypeV2.RESCIND_CONSENT, NotificationTypeV2.UNCLAIM_SEATS), types.subList(types.size() - 6, types.size()));
+        Assertions.assertEquals(List.of(NotificationTypeV2.RENEWAL_EXTENSION, NotificationTypeV2.RESCIND_CONSENT, NotificationTypeV2.REVOKE,
+                NotificationTypeV2.SUBSCRIBED, NotificationTypeV2.TEST, NotificationTypeV2.UNCLAIM_SEATS), types.subList(types.size() - 6, types.size()));
     }
 
     @Test

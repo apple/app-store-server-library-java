@@ -6,6 +6,7 @@ import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
 
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.List;
 import java.util.Objects;
 
@@ -49,6 +50,7 @@ public class AdvancedCommerceSubscriptionCreateItem extends AbstractAdvancedComm
     private String taxCode;
 
     private static final int MINIMUM_FINAL_QUANTITY = 1;
+    private static final int MINIMUM_SEAT_PRICE_TIERS_COUNT = 1;
     private static final int MAXIMUM_SEAT_PRICE_TIERS_COUNT = 5;
 
     protected AdvancedCommerceSubscriptionCreateItem() {
@@ -113,7 +115,8 @@ public class AdvancedCommerceSubscriptionCreateItem extends AbstractAdvancedComm
     }
 
     public AdvancedCommerceSubscriptionCreateItem bundleItems(List<AdvancedCommerceBundleItem> bundleItems) {
-        this.bundleItems = bundleItems != null ? new ArrayList<>(HelperValidationUtils.validateItems(bundleItems)) : null;
+        validateBundleItems(bundleItems);
+        this.bundleItems = bundleItems != null ? new ArrayList<>(bundleItems) : null;
         return this;
     }
 
@@ -131,11 +134,22 @@ public class AdvancedCommerceSubscriptionCreateItem extends AbstractAdvancedComm
      * @see <a href="https://developer.apple.com/documentation/advancedcommerceapi/bundleitem">BundleItem</a>
      **/
     public List<AdvancedCommerceBundleItem> getBundleItems() {
-        return bundleItems;
+        return bundleItems != null ? Collections.unmodifiableList(bundleItems) : null;
     }
 
     public void setBundleItems(List<AdvancedCommerceBundleItem> bundleItems) {
-        this.bundleItems = bundleItems != null ? new ArrayList<>(HelperValidationUtils.validateItems(bundleItems)) : null;
+        validateBundleItems(bundleItems);
+        this.bundleItems = bundleItems != null ? new ArrayList<>(bundleItems) : null;
+    }
+
+    private void validateBundleItems(List<AdvancedCommerceBundleItem> bundleItems) {
+        if (bundleItems != null) {
+            for (AdvancedCommerceBundleItem bundleItem : bundleItems) {
+                if (bundleItem == null) {
+                    throw new IllegalArgumentException("Item in the list cannot be null");
+                }
+            }
+        }
     }
 
     public AdvancedCommerceSubscriptionCreateItem finalQuantity(Integer finalQuantity) {
@@ -201,7 +215,8 @@ public class AdvancedCommerceSubscriptionCreateItem extends AbstractAdvancedComm
     }
 
     public AdvancedCommerceSubscriptionCreateItem partners(List<AdvancedCommercePartner> partners) {
-        this.partners = partners != null ? new ArrayList<>(HelperValidationUtils.validateItems(partners)) : null;
+        validatePartners(partners);
+        this.partners = partners != null ? new ArrayList<>(partners) : null;
         return this;
     }
 
@@ -221,11 +236,22 @@ public class AdvancedCommerceSubscriptionCreateItem extends AbstractAdvancedComm
      * @see <a href="https://developer.apple.com/documentation/advancedcommerceapi/partner">Partner</a>
      **/
     public List<AdvancedCommercePartner> getPartners() {
-        return partners;
+        return partners != null ? Collections.unmodifiableList(partners) : null;
     }
 
     public void setPartners(List<AdvancedCommercePartner> partners) {
-        this.partners = partners != null ? new ArrayList<>(HelperValidationUtils.validateItems(partners)) : null;
+        validatePartners(partners);
+        this.partners = partners != null ? new ArrayList<>(partners) : null;
+    }
+
+    private void validatePartners(List<AdvancedCommercePartner> partners) {
+        if (partners != null) {
+            for (AdvancedCommercePartner partner : partners) {
+                if (partner == null) {
+                    throw new IllegalArgumentException("Item in the list cannot be null");
+                }
+            }
+        }
     }
 
     public AdvancedCommerceSubscriptionCreateItem period(AdvancedCommercePeriod period) {
@@ -234,7 +260,7 @@ public class AdvancedCommerceSubscriptionCreateItem extends AbstractAdvancedComm
     }
 
     /**
-     * The duration of a single cycle of an auto-renewable subscription.
+     * The renewal period of the item.
      *
      * @return period
      * @see <a href="https://developer.apple.com/documentation/advancedcommerceapi/period">period</a>
@@ -297,7 +323,7 @@ public class AdvancedCommerceSubscriptionCreateItem extends AbstractAdvancedComm
     }
 
     public AdvancedCommerceSubscriptionCreateItem seatPriceTiers(List<AdvancedCommerceSeatPriceTier> seatPriceTiers) {
-        this.seatPriceTiers = seatPriceTiers != null ? new ArrayList<>(validateSeatPriceTiers(HelperValidationUtils.validateItems(seatPriceTiers))) : null;
+        this.seatPriceTiers = seatPriceTiers != null ? new ArrayList<>(validateSeatPriceTiers(seatPriceTiers)) : null;
         return this;
     }
 
@@ -320,17 +346,25 @@ public class AdvancedCommerceSubscriptionCreateItem extends AbstractAdvancedComm
      * @see <a href="https://developer.apple.com/documentation/advancedcommerceapi/seatpricetier">SeatPriceTier</a>
      **/
     public List<AdvancedCommerceSeatPriceTier> getSeatPriceTiers() {
-        return seatPriceTiers;
+        return seatPriceTiers != null ? Collections.unmodifiableList(seatPriceTiers) : null;
     }
 
     public void setSeatPriceTiers(List<AdvancedCommerceSeatPriceTier> seatPriceTiers) {
-        this.seatPriceTiers = seatPriceTiers != null ? new ArrayList<>(validateSeatPriceTiers(HelperValidationUtils.validateItems(seatPriceTiers))) : null;
+        this.seatPriceTiers = seatPriceTiers != null ? new ArrayList<>(validateSeatPriceTiers(seatPriceTiers)) : null;
     }
 
     private List<AdvancedCommerceSeatPriceTier> validateSeatPriceTiers(List<AdvancedCommerceSeatPriceTier> seatPriceTiers) {
         if (seatPriceTiers != null) {
+            if (seatPriceTiers.size() < MINIMUM_SEAT_PRICE_TIERS_COUNT) {
+                throw new IllegalArgumentException("seatPriceTiers count is below the minimum allowed");
+            }
             if (seatPriceTiers.size() > MAXIMUM_SEAT_PRICE_TIERS_COUNT) {
                 throw new IllegalArgumentException("seatPriceTiers count exceeds the maximum allowed");
+            }
+            for (AdvancedCommerceSeatPriceTier seatPriceTier : seatPriceTiers) {
+                if (seatPriceTier == null) {
+                    throw new IllegalArgumentException("Item in the list cannot be null");
+                }
             }
         }
         return seatPriceTiers;
@@ -342,7 +376,7 @@ public class AdvancedCommerceSubscriptionCreateItem extends AbstractAdvancedComm
     }
 
     /**
-     * A tax code that applies to a SKU.
+     * The tax code for the item.
      *
      * @return taxCode
      * @see <a href="https://developer.apple.com/documentation/advancedcommerceapi/taxcode">taxCode</a>

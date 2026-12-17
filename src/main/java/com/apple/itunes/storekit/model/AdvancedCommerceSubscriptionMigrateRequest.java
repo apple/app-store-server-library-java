@@ -6,6 +6,7 @@ import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
 
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.List;
 import java.util.Objects;
 
@@ -127,7 +128,7 @@ public class AdvancedCommerceSubscriptionMigrateRequest extends AdvancedCommerce
      * @see <a href="https://developer.apple.com/documentation/advancedcommerceapi/subscriptionmigrateitem">SubscriptionMigrateItem</a>
      **/
     public List<AdvancedCommerceSubscriptionMigrateItem> getItems() {
-        return items;
+        return Collections.unmodifiableList(items);
     }
 
     public void setItems(List<AdvancedCommerceSubscriptionMigrateItem> items) {
@@ -135,7 +136,8 @@ public class AdvancedCommerceSubscriptionMigrateRequest extends AdvancedCommerce
     }
 
     public AdvancedCommerceSubscriptionMigrateRequest renewalItems(List<AdvancedCommerceSubscriptionMigrateItem> renewalItems) {
-        this.renewalItems = renewalItems != null ? new ArrayList<>(HelperValidationUtils.validateItems(renewalItems)) : null;
+        validateRenewalItems(renewalItems);
+        this.renewalItems = renewalItems != null ? new ArrayList<>(renewalItems) : null;
         return this;
     }
 
@@ -155,11 +157,22 @@ public class AdvancedCommerceSubscriptionMigrateRequest extends AdvancedCommerce
      * @see <a href="https://developer.apple.com/documentation/advancedcommerceapi/subscriptionmigrateitem">SubscriptionMigrateItem</a>
      **/
     public List<AdvancedCommerceSubscriptionMigrateItem> getRenewalItems() {
-        return renewalItems;
+        return renewalItems != null ? Collections.unmodifiableList(renewalItems) : null;
     }
 
     public void setRenewalItems(List<AdvancedCommerceSubscriptionMigrateItem> renewalItems) {
-        this.renewalItems = renewalItems != null ? new ArrayList<>(HelperValidationUtils.validateItems(renewalItems)) : null;
+        validateRenewalItems(renewalItems);
+        this.renewalItems = renewalItems != null ? new ArrayList<>(renewalItems) : null;
+    }
+
+    private void validateRenewalItems(List<AdvancedCommerceSubscriptionMigrateItem> renewalItems) {
+        if (renewalItems != null) {
+            for (AdvancedCommerceSubscriptionMigrateItem renewalItem : renewalItems) {
+                if (renewalItem == null) {
+                    throw new IllegalArgumentException("Item in the list cannot be null");
+                }
+            }
+        }
     }
 
     public AdvancedCommerceSubscriptionMigrateRequest storefront(String storefront) {

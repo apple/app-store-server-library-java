@@ -7,6 +7,7 @@ import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.annotation.JsonSetter;
 
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.List;
 import java.util.Map;
 import java.util.Objects;
@@ -140,6 +141,7 @@ public class AdvancedCommerceTransactionItem {
     }
 
     public AdvancedCommerceTransactionItem partners(List<AdvancedCommercePartner> partners) {
+        validatePartners(partners);
         this.partners = partners != null ? new ArrayList<>(partners) : null;
         return this;
     }
@@ -158,11 +160,23 @@ public class AdvancedCommerceTransactionItem {
      * @see <a href="https://developer.apple.com/documentation/appstoreserverapi/advancedcommercepartners">advancedCommercePartners</a>
      **/
     public List<AdvancedCommercePartner> getPartners() {
-        return partners;
+        return partners != null ? Collections.unmodifiableList(partners) : null;
     }
 
+    @JsonSetter(SERIALIZED_NAME_PARTNERS)
     public void setPartners(List<AdvancedCommercePartner> partners) {
+        validatePartners(partners);
         this.partners = partners != null ? new ArrayList<>(partners) : null;
+    }
+
+    private void validatePartners(List<AdvancedCommercePartner> partners) {
+        if (partners != null) {
+            for (AdvancedCommercePartner partner : partners) {
+                if (partner == null) {
+                    throw new IllegalArgumentException("Item in the list cannot be null");
+                }
+            }
+        }
     }
 
     public AdvancedCommerceTransactionItem price(Long price) {
@@ -183,6 +197,7 @@ public class AdvancedCommerceTransactionItem {
     }
 
     public AdvancedCommerceTransactionItem refunds(List<AdvancedCommerceRefund> refunds) {
+        validateRefunds(refunds);
         this.refunds = refunds != null ? new ArrayList<>(refunds) : null;
         return this;
     }
@@ -201,11 +216,23 @@ public class AdvancedCommerceTransactionItem {
      * @see <a href="https://developer.apple.com/documentation/appstoreserverapi/advancedcommercerefunds">advancedCommerceRefunds</a>
      **/
     public List<AdvancedCommerceRefund> getRefunds() {
-        return refunds;
+        return refunds != null ? Collections.unmodifiableList(refunds) : null;
     }
 
+    @JsonSetter(SERIALIZED_NAME_REFUNDS)
     public void setRefunds(List<AdvancedCommerceRefund> refunds) {
+        validateRefunds(refunds);
         this.refunds = refunds != null ? new ArrayList<>(refunds) : null;
+    }
+
+    private void validateRefunds(List<AdvancedCommerceRefund> refunds) {
+        if (refunds != null) {
+            for (AdvancedCommerceRefund refund : refunds) {
+                if (refund == null) {
+                    throw new IllegalArgumentException("Item in the list cannot be null");
+                }
+            }
+        }
     }
 
     public AdvancedCommerceTransactionItem revocationDate(Long revocationDate) {
@@ -251,7 +278,7 @@ public class AdvancedCommerceTransactionItem {
      * @see <a href="https://developer.apple.com/documentation/appstoreserverapi/advancedcommerceseatpricetiers">advancedCommerceSeatPriceTiers</a>
      **/
     public List<AdvancedCommerceSeatPriceTier> getSeatPriceTiers() {
-        return seatPriceTiers;
+        return seatPriceTiers != null ? Collections.unmodifiableList(seatPriceTiers) : null;
     }
 
     @JsonSetter(SERIALIZED_NAME_SEAT_PRICE_TIERS)

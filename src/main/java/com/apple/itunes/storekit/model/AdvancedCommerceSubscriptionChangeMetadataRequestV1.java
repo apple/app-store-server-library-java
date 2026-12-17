@@ -6,6 +6,7 @@ import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
 
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.List;
 import java.util.Objects;
 
@@ -72,7 +73,8 @@ public class AdvancedCommerceSubscriptionChangeMetadataRequestV1 extends Advance
     }
 
     public AdvancedCommerceSubscriptionChangeMetadataRequestV1 items(List<AdvancedCommerceSubscriptionChangeMetadataItemV1> items) {
-        this.items = items != null ? new ArrayList<>(HelperValidationUtils.validateItems(items)) : null;
+        validateItems(items);
+        this.items = items != null ? new ArrayList<>(items) : null;
         return this;
     }
 
@@ -90,11 +92,22 @@ public class AdvancedCommerceSubscriptionChangeMetadataRequestV1 extends Advance
      * @see <a href="https://developer.apple.com/documentation/advancedcommerceapi/subscriptionchangemetadataitemv1">SubscriptionChangeMetadataItemV1</a>
      **/
     public List<AdvancedCommerceSubscriptionChangeMetadataItemV1> getItems() {
-        return items;
+        return items != null ? Collections.unmodifiableList(items) : null;
     }
 
     public void setItems(List<AdvancedCommerceSubscriptionChangeMetadataItemV1> items) {
-        this.items = items != null ? new ArrayList<>(HelperValidationUtils.validateItems(items)) : null;
+        validateItems(items);
+        this.items = items != null ? new ArrayList<>(items) : null;
+    }
+
+    private void validateItems(List<AdvancedCommerceSubscriptionChangeMetadataItemV1> items) {
+        if (items != null) {
+            for (AdvancedCommerceSubscriptionChangeMetadataItemV1 item : items) {
+                if (item == null) {
+                    throw new IllegalArgumentException("Item in the list cannot be null");
+                }
+            }
+        }
     }
 
     public AdvancedCommerceSubscriptionChangeMetadataRequestV1 storefront(String storefront) {
