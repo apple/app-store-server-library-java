@@ -31,13 +31,14 @@ jobs:
           ORG_GRADLE_PROJECT_mavenPassword: ${{ secrets.ORG_GRADLE_PROJECT_MAVENPASSWORD }}
           ORG_GRADLE_PROJECT_signingKey: ${{ secrets.ORG_GRADLE_PROJECT_SIGNINGKEY }}
           ORG_GRADLE_PROJECT_signingPassword: ${{ secrets.ORG_GRADLE_PROJECT_SIGNINGPASSWORD }}
-        run:  >
-          sudo -E env "PATH=$PATH" bash -c "ulimit -l 65536 && ulimit -a &&
-          ./gradlew properties --no-daemon --console=plain -q | grep -E '^version: [\.0-9]+\-SNAPSHOT$' &&
-          (./gradlew --no-daemon --parallel clean check &&
-          ./gradlew --no-daemon --parallel sign &&
-          ./gradlew --no-daemon --parallel publish
-          || exit 1) || exit 0"
+        # run as the runner user: the Ubuntu 26.04 sudo ignores -E, which dropped the ORG_GRADLE_PROJECT_* variables;
+        # publish only a -SNAPSHOT version
+        run: |
+          if ./gradlew properties --no-daemon --console=plain -q | grep -E '^version: [\.0-9]+\-SNAPSHOT$'; then
+            ./gradlew --no-daemon --parallel clean check
+            ./gradlew --no-daemon --parallel sign
+            ./gradlew --no-daemon --parallel publish
+          fi
       - name: Upload Test Results
         if: always()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
