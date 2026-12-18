@@ -1,5 +1,28 @@
 # Changelog
 
+## Version 6.0.0
+- Incorporate changes for App Store Server Notifications v2.17 [https://github.com/apple/app-store-server-library-java/pull/270]
+- Add the Retry-After header value to API exceptions [https://github.com/apple/app-store-server-library-java/pull/271]
+- Add a 30 second request timeout to the API client [https://github.com/apple/app-store-server-library-java/pull/269]
+- Decode JWS payloads as UTF-8 instead of the JVM default charset [https://github.com/apple/app-store-server-library-java/pull/266] from @matteobaccan
+- Add Advanced Commerce API client calls [https://github.com/apple/app-store-server-library-java/pull/286]
+- Incorporate changes for App Store Server API v1.22, and align the models with the documentation [https://github.com/apple/app-store-server-library-java/pull/293]
+  - Fields the documentation marks as required are now required: the no-arg constructors of the affected models are protected, the public constructors take the required fields, builders and setters reject null, and decoding fails when a required field is missing, which is a breaking change
+  - Constructors take base members, then required fields, then optional fields, each in the order of the documentation, which changes the parameter order of several constructors and is a breaking change
+  - APIError has one name per error code, and the five *_ERROR names are removed, which is a breaking change
+  - AdvancedCommerceRequestRefundItem.refundAmount and ErrorPayload.errorCode are now Long, and PerformanceTestResponse.requestId and the getPerformanceTestResults parameter are now UUID, which is a breaking change
+  - Deprecated members are removed, including the add...Item list methods (use add<Item>), uploadImage(UUID, byte[]), AdvancedCommerceRequestInfo.consistencyToken() and the currentSKU accessors, which is a breaking change
+  - Documented limits are checked when a request is built and when a response is decoded
+  - ReceiptUtility throws IllegalArgumentException for a malformed receipt instead of returning null or throwing other exceptions
+  - Path parameters are percent-encoded, and an empty, "." or ".." value is rejected before the request is sent
+- Incorporate changes for App Store Server API v1.23 through v1.25, Advanced Commerce API v1.3 and Retention Messaging API v1.6 [https://github.com/apple/app-store-server-library-java/pull/314] from @riyazpanjwani
+  - The Advanced Commerce API models use the V2 shapes under their existing names, the V1 shapes are new ...V1 types, and the V1 client calls are new ...V1 methods, which is a breaking change
+- Reject invalid x5c chain lengths before parsing [https://github.com/apple/app-store-server-library-java/pull/302] from @visheshupadhyay
+- Incorporate changes for App Store Server API v1.26, Retention Messaging API v1.7 and new Advanced Commerce API error codes [https://github.com/apple/app-store-server-library-java/pull/316]
+  - Optional lists may be empty, and lists reject null elements
+  - List fields store a copy of the list they are given, and list getters return a read-only view, which is a breaking change for code that modifies a returned list
+  - Enum cases follow the order of the documentation, which changes the values() order of ImageSize, NotificationTypeV2, RevocationReason, SendAttemptResult and Subtype
+
 ## Version 5.2.0
 - Move the default for model constructors from private to protected [https://github.com/apple/app-store-server-library-java/pull/255]
 
