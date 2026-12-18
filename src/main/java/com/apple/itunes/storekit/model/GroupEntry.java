@@ -4,8 +4,10 @@ package com.apple.itunes.storekit.model;
 
 import com.fasterxml.jackson.annotation.JsonAnySetter;
 import com.fasterxml.jackson.annotation.JsonProperty;
+import com.fasterxml.jackson.annotation.JsonSetter;
 
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.List;
 import java.util.Map;
 import java.util.Objects;
@@ -82,6 +84,7 @@ public class GroupEntry {
     }
 
     public GroupEntry roles(List<RoleEntry> roles) {
+        validateRoles(roles);
         this.roles = roles != null ? new ArrayList<>(roles) : null;
         return this;
     }
@@ -102,11 +105,23 @@ public class GroupEntry {
      * @see <a href="https://developer.apple.com/documentation/appstoreserverapi/roleentry">RoleEntry</a>
      **/
     public List<RoleEntry> getRoles() {
-        return roles;
+        return roles != null ? Collections.unmodifiableList(roles) : null;
     }
 
+    @JsonSetter(SERIALIZED_NAME_ROLES)
     public void setRoles(List<RoleEntry> roles) {
+        validateRoles(roles);
         this.roles = roles != null ? new ArrayList<>(roles) : null;
+    }
+
+    private void validateRoles(List<RoleEntry> roles) {
+        if (roles != null) {
+            for (RoleEntry role : roles) {
+                if (role == null) {
+                    throw new IllegalArgumentException("Item in the list cannot be null");
+                }
+            }
+        }
     }
 
     public GroupEntry unknownFields(Map<String, Object> unknownFields) {

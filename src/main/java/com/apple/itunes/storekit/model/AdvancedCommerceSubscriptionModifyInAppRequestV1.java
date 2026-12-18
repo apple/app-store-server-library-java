@@ -6,6 +6,7 @@ import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
 
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.List;
 import java.util.Objects;
 
@@ -100,7 +101,8 @@ public class AdvancedCommerceSubscriptionModifyInAppRequestV1 extends AbstractAd
     }
 
     public AdvancedCommerceSubscriptionModifyInAppRequestV1 addItems(List<AdvancedCommerceSubscriptionModifyAddItem> addItems) {
-        this.addItems = addItems != null ? new ArrayList<>(HelperValidationUtils.validateItems(addItems)) : null;
+        validateAddItems(addItems);
+        this.addItems = addItems != null ? new ArrayList<>(addItems) : null;
         return this;
     }
 
@@ -120,15 +122,27 @@ public class AdvancedCommerceSubscriptionModifyInAppRequestV1 extends AbstractAd
      * @see <a href="https://developer.apple.com/documentation/advancedcommerceapi/subscriptionmodifyadditem">SubscriptionModifyAddItem</a>
      **/
     public List<AdvancedCommerceSubscriptionModifyAddItem> getAddItems() {
-        return addItems;
+        return addItems != null ? Collections.unmodifiableList(addItems) : null;
     }
 
     public void setAddItems(List<AdvancedCommerceSubscriptionModifyAddItem> addItems) {
-        this.addItems = addItems != null ? new ArrayList<>(HelperValidationUtils.validateItems(addItems)) : null;
+        validateAddItems(addItems);
+        this.addItems = addItems != null ? new ArrayList<>(addItems) : null;
+    }
+
+    private void validateAddItems(List<AdvancedCommerceSubscriptionModifyAddItem> addItems) {
+        if (addItems != null) {
+            for (AdvancedCommerceSubscriptionModifyAddItem addItem : addItems) {
+                if (addItem == null) {
+                    throw new IllegalArgumentException("Item in the list cannot be null");
+                }
+            }
+        }
     }
 
     public AdvancedCommerceSubscriptionModifyInAppRequestV1 changeItems(List<AdvancedCommerceSubscriptionModifyChangeItemV1> changeItems) {
-        this.changeItems = changeItems != null ? new ArrayList<>(HelperValidationUtils.validateItems(changeItems)) : null;
+        validateChangeItems(changeItems);
+        this.changeItems = changeItems != null ? new ArrayList<>(changeItems) : null;
         return this;
     }
 
@@ -146,11 +160,22 @@ public class AdvancedCommerceSubscriptionModifyInAppRequestV1 extends AbstractAd
      * @see <a href="https://developer.apple.com/documentation/advancedcommerceapi/subscriptionmodifychangeitemv1">SubscriptionModifyChangeItemV1</a>
      **/
     public List<AdvancedCommerceSubscriptionModifyChangeItemV1> getChangeItems() {
-        return changeItems;
+        return changeItems != null ? Collections.unmodifiableList(changeItems) : null;
     }
 
     public void setChangeItems(List<AdvancedCommerceSubscriptionModifyChangeItemV1> changeItems) {
-        this.changeItems = changeItems != null ? new ArrayList<>(HelperValidationUtils.validateItems(changeItems)) : null;
+        validateChangeItems(changeItems);
+        this.changeItems = changeItems != null ? new ArrayList<>(changeItems) : null;
+    }
+
+    private void validateChangeItems(List<AdvancedCommerceSubscriptionModifyChangeItemV1> changeItems) {
+        if (changeItems != null) {
+            for (AdvancedCommerceSubscriptionModifyChangeItemV1 changeItem : changeItems) {
+                if (changeItem == null) {
+                    throw new IllegalArgumentException("Item in the list cannot be null");
+                }
+            }
+        }
     }
 
     public AdvancedCommerceSubscriptionModifyInAppRequestV1 currency(String currency) {
@@ -211,7 +236,8 @@ public class AdvancedCommerceSubscriptionModifyInAppRequestV1 extends AbstractAd
     }
 
     public AdvancedCommerceSubscriptionModifyInAppRequestV1 removeItems(List<AdvancedCommerceSubscriptionModifyRemoveItem> removeItems) {
-        this.removeItems = removeItems != null ? new ArrayList<>(HelperValidationUtils.validateItems(removeItems)) : null;
+        validateRemoveItems(removeItems);
+        this.removeItems = removeItems != null ? new ArrayList<>(removeItems) : null;
         return this;
     }
 
@@ -231,11 +257,22 @@ public class AdvancedCommerceSubscriptionModifyInAppRequestV1 extends AbstractAd
      * @see <a href="https://developer.apple.com/documentation/advancedcommerceapi/subscriptionmodifyremoveitem">SubscriptionModifyRemoveItem</a>
      **/
     public List<AdvancedCommerceSubscriptionModifyRemoveItem> getRemoveItems() {
-        return removeItems;
+        return removeItems != null ? Collections.unmodifiableList(removeItems) : null;
     }
 
     public void setRemoveItems(List<AdvancedCommerceSubscriptionModifyRemoveItem> removeItems) {
-        this.removeItems = removeItems != null ? new ArrayList<>(HelperValidationUtils.validateItems(removeItems)) : null;
+        validateRemoveItems(removeItems);
+        this.removeItems = removeItems != null ? new ArrayList<>(removeItems) : null;
+    }
+
+    private void validateRemoveItems(List<AdvancedCommerceSubscriptionModifyRemoveItem> removeItems) {
+        if (removeItems != null) {
+            for (AdvancedCommerceSubscriptionModifyRemoveItem removeItem : removeItems) {
+                if (removeItem == null) {
+                    throw new IllegalArgumentException("Item in the list cannot be null");
+                }
+            }
+        }
     }
 
     public AdvancedCommerceSubscriptionModifyInAppRequestV1 retainBillingCycle(Boolean retainBillingCycle) {

@@ -22,6 +22,10 @@ public class JWSTransactionDecodedPayload implements DecodedSignedData {
     private static final String SERIALIZED_NAME_APP_TRANSACTION_ID = "appTransactionId";
     private static final String SERIALIZED_NAME_BUNDLE_ID = "bundleId";
     private static final String SERIALIZED_NAME_BILLING_PLAN_TYPE = "billingPlanType";
+    private static final String SERIALIZED_NAME_BUNDLE_ORIGINAL_TRANSACTION_ID = "bundleOriginalTransactionId";
+    private static final String SERIALIZED_NAME_BUNDLE_PRODUCT_ID = "bundleProductId";
+    private static final String SERIALIZED_NAME_BUNDLE_SUBSCRIPTION_GROUP_IDENTIFIER = "bundleSubscriptionGroupIdentifier";
+    private static final String SERIALIZED_NAME_BUNDLE_TRANSACTION_ID = "bundleTransactionId";
     private static final String SERIALIZED_NAME_CURRENCY = "currency";
     private static final String SERIALIZED_NAME_COMMITMENT_INFO = "commitmentInfo";
     private static final String SERIALIZED_NAME_ENVIRONMENT = "environment";
@@ -64,6 +68,14 @@ public class JWSTransactionDecodedPayload implements DecodedSignedData {
     private String bundleId;
     @JsonProperty(SERIALIZED_NAME_BILLING_PLAN_TYPE)
     private String billingPlanType;
+    @JsonProperty(SERIALIZED_NAME_BUNDLE_ORIGINAL_TRANSACTION_ID)
+    private String bundleOriginalTransactionId;
+    @JsonProperty(SERIALIZED_NAME_BUNDLE_PRODUCT_ID)
+    private String bundleProductId;
+    @JsonProperty(SERIALIZED_NAME_BUNDLE_SUBSCRIPTION_GROUP_IDENTIFIER)
+    private String bundleSubscriptionGroupIdentifier;
+    @JsonProperty(SERIALIZED_NAME_BUNDLE_TRANSACTION_ID)
+    private String bundleTransactionId;
     @JsonProperty(SERIALIZED_NAME_CURRENCY)
     private String currency;
     @JsonProperty(SERIALIZED_NAME_COMMITMENT_INFO)
@@ -255,6 +267,82 @@ public class JWSTransactionDecodedPayload implements DecodedSignedData {
 
     public void setRawBillingPlanType(String rawBillingPlanType) {
         this.billingPlanType = rawBillingPlanType;
+    }
+
+    public JWSTransactionDecodedPayload bundleOriginalTransactionId(String bundleOriginalTransactionId) {
+        this.bundleOriginalTransactionId = bundleOriginalTransactionId;
+        return this;
+    }
+
+    /**
+     * The transaction identifier of the original purchase of the bundle that includes this product.
+     *
+     * @return bundleOriginalTransactionId
+     * @see <a href="https://developer.apple.com/documentation/appstoreserverapi/bundleoriginaltransactionid">bundleOriginalTransactionId</a>
+     **/
+    public String getBundleOriginalTransactionId() {
+        return bundleOriginalTransactionId;
+    }
+
+    public void setBundleOriginalTransactionId(String bundleOriginalTransactionId) {
+        this.bundleOriginalTransactionId = bundleOriginalTransactionId;
+    }
+
+    public JWSTransactionDecodedPayload bundleProductId(String bundleProductId) {
+        this.bundleProductId = bundleProductId;
+        return this;
+    }
+
+    /**
+     * The product identifier of the bundle that includes this product.
+     *
+     * @return bundleProductId
+     * @see <a href="https://developer.apple.com/documentation/appstoreserverapi/bundleproductid">bundleProductId</a>
+     **/
+    public String getBundleProductId() {
+        return bundleProductId;
+    }
+
+    public void setBundleProductId(String bundleProductId) {
+        this.bundleProductId = bundleProductId;
+    }
+
+    public JWSTransactionDecodedPayload bundleSubscriptionGroupIdentifier(String bundleSubscriptionGroupIdentifier) {
+        this.bundleSubscriptionGroupIdentifier = bundleSubscriptionGroupIdentifier;
+        return this;
+    }
+
+    /**
+     * The subscription group identifier of the bundle that includes this product.
+     *
+     * @return bundleSubscriptionGroupIdentifier
+     * @see <a href="https://developer.apple.com/documentation/appstoreserverapi/bundlesubscriptiongroupidentifier">bundleSubscriptionGroupIdentifier</a>
+     **/
+    public String getBundleSubscriptionGroupIdentifier() {
+        return bundleSubscriptionGroupIdentifier;
+    }
+
+    public void setBundleSubscriptionGroupIdentifier(String bundleSubscriptionGroupIdentifier) {
+        this.bundleSubscriptionGroupIdentifier = bundleSubscriptionGroupIdentifier;
+    }
+
+    public JWSTransactionDecodedPayload bundleTransactionId(String bundleTransactionId) {
+        this.bundleTransactionId = bundleTransactionId;
+        return this;
+    }
+
+    /**
+     * The unique identifier of the transaction for the bundle that includes this product.
+     *
+     * @return bundleTransactionId
+     * @see <a href="https://developer.apple.com/documentation/appstoreserverapi/bundletransactionid">bundleTransactionId</a>
+     **/
+    public String getBundleTransactionId() {
+        return bundleTransactionId;
+    }
+
+    public void setBundleTransactionId(String bundleTransactionId) {
+        this.bundleTransactionId = bundleTransactionId;
     }
 
     public JWSTransactionDecodedPayload currency(String currency) {
@@ -554,10 +642,10 @@ public class JWSTransactionDecodedPayload implements DecodedSignedData {
     }
 
     /**
-     * The subscription’s original transaction identifier, before you migrated the subscription.
+     * The previous subscription’s original transaction identifier from before it migrated to the current subscription group.
      *
      * @return previousOriginalTransactionId
-     * @see <a href="https://developer.apple.com/documentation/appstoreservernotifications/previousoriginaltransactionid">previousOriginalTransactionId</a>
+     * @see <a href="https://developer.apple.com/documentation/appstoreserverapi/previousoriginaltransactionid">previousOriginalTransactionId</a>
      **/
     public String getPreviousOriginalTransactionId() {
         return previousOriginalTransactionId;
@@ -974,6 +1062,10 @@ public class JWSTransactionDecodedPayload implements DecodedSignedData {
                 Objects.equals(this.appTransactionId, jWSTransactionDecodedPayload.appTransactionId) &&
                 Objects.equals(this.bundleId, jWSTransactionDecodedPayload.bundleId) &&
                 Objects.equals(this.billingPlanType, jWSTransactionDecodedPayload.billingPlanType) &&
+                Objects.equals(this.bundleOriginalTransactionId, jWSTransactionDecodedPayload.bundleOriginalTransactionId) &&
+                Objects.equals(this.bundleProductId, jWSTransactionDecodedPayload.bundleProductId) &&
+                Objects.equals(this.bundleSubscriptionGroupIdentifier, jWSTransactionDecodedPayload.bundleSubscriptionGroupIdentifier) &&
+                Objects.equals(this.bundleTransactionId, jWSTransactionDecodedPayload.bundleTransactionId) &&
                 Objects.equals(this.currency, jWSTransactionDecodedPayload.currency) &&
                 Objects.equals(this.commitmentInfo, jWSTransactionDecodedPayload.commitmentInfo) &&
                 Objects.equals(this.environment, jWSTransactionDecodedPayload.environment) &&
@@ -1010,7 +1102,7 @@ public class JWSTransactionDecodedPayload implements DecodedSignedData {
 
     @Override
     public int hashCode() {
-        return Objects.hash(additionalTransactionReason, appAccountToken, appTransactionId, bundleId, billingPlanType, currency, commitmentInfo, environment, expiresDate, inAppOwnershipType, isUpgraded, multiSeatInfo, offerDiscountType, offerIdentifier, offerPeriod, offerType, originalPurchaseDate, originalTransactionId, previousOriginalTransactionId, price, productId, purchaseDate, quantity, revocationDate, revocationPercentage, revocationReason, revocationType, signedDate, storefront, storefrontId, subscriptionGroupIdentifier, transactionId, transactionReason, type, webOrderLineItemId, advancedCommerceInfo, unknownFields);
+        return Objects.hash(additionalTransactionReason, appAccountToken, appTransactionId, bundleId, billingPlanType, bundleOriginalTransactionId, bundleProductId, bundleSubscriptionGroupIdentifier, bundleTransactionId, currency, commitmentInfo, environment, expiresDate, inAppOwnershipType, isUpgraded, multiSeatInfo, offerDiscountType, offerIdentifier, offerPeriod, offerType, originalPurchaseDate, originalTransactionId, previousOriginalTransactionId, price, productId, purchaseDate, quantity, revocationDate, revocationPercentage, revocationReason, revocationType, signedDate, storefront, storefrontId, subscriptionGroupIdentifier, transactionId, transactionReason, type, webOrderLineItemId, advancedCommerceInfo, unknownFields);
     }
 
     @Override
@@ -1021,6 +1113,10 @@ public class JWSTransactionDecodedPayload implements DecodedSignedData {
                 ", appTransactionId='" + appTransactionId + '\'' +
                 ", bundleId='" + bundleId + '\'' +
                 ", billingPlanType='" + billingPlanType + '\'' +
+                ", bundleOriginalTransactionId='" + bundleOriginalTransactionId + '\'' +
+                ", bundleProductId='" + bundleProductId + '\'' +
+                ", bundleSubscriptionGroupIdentifier='" + bundleSubscriptionGroupIdentifier + '\'' +
+                ", bundleTransactionId='" + bundleTransactionId + '\'' +
                 ", currency='" + currency + '\'' +
                 ", commitmentInfo=" + commitmentInfo +
                 ", environment='" + environment + '\'' +

@@ -4,8 +4,10 @@ package com.apple.itunes.storekit.model;
 
 import com.fasterxml.jackson.annotation.JsonAnySetter;
 import com.fasterxml.jackson.annotation.JsonProperty;
+import com.fasterxml.jackson.annotation.JsonSetter;
 
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.List;
 import java.util.Map;
 import java.util.Objects;
@@ -33,6 +35,7 @@ public class GetGroupMembersResponse {
     }
 
     public GetGroupMembersResponse members(List<GroupMemberEntry> members) {
+        validateMembers(members);
         this.members = members != null ? new ArrayList<>(members) : null;
         return this;
     }
@@ -53,11 +56,23 @@ public class GetGroupMembersResponse {
      * @see <a href="https://developer.apple.com/documentation/appstoreserverapi/groupmemberentry">GroupMemberEntry</a>
      **/
     public List<GroupMemberEntry> getMembers() {
-        return members;
+        return members != null ? Collections.unmodifiableList(members) : null;
     }
 
+    @JsonSetter(SERIALIZED_NAME_MEMBERS)
     public void setMembers(List<GroupMemberEntry> members) {
+        validateMembers(members);
         this.members = members != null ? new ArrayList<>(members) : null;
+    }
+
+    private void validateMembers(List<GroupMemberEntry> members) {
+        if (members != null) {
+            for (GroupMemberEntry member : members) {
+                if (member == null) {
+                    throw new IllegalArgumentException("Item in the list cannot be null");
+                }
+            }
+        }
     }
 
     public GetGroupMembersResponse paginationToken(String paginationToken) {

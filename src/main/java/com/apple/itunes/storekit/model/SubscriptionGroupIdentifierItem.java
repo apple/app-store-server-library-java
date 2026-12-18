@@ -4,8 +4,10 @@ package com.apple.itunes.storekit.model;
 
 import com.fasterxml.jackson.annotation.JsonAnySetter;
 import com.fasterxml.jackson.annotation.JsonProperty;
+import com.fasterxml.jackson.annotation.JsonSetter;
 
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.List;
 import java.util.Map;
 import java.util.Objects;
@@ -49,6 +51,7 @@ public class SubscriptionGroupIdentifierItem {
     }
 
     public SubscriptionGroupIdentifierItem lastTransactions(List<LastTransactionsItem> lastTransactions) {
+        validateLastTransactions(lastTransactions);
         this.lastTransactions = lastTransactions != null ? new ArrayList<>(lastTransactions) : null;
         return this;
     }
@@ -69,11 +72,23 @@ public class SubscriptionGroupIdentifierItem {
      * @see <a href="https://developer.apple.com/documentation/appstoreserverapi/lasttransactionsitem">lastTransactionsItem</a>
      **/
     public List<LastTransactionsItem> getLastTransactions() {
-        return lastTransactions;
+        return lastTransactions != null ? Collections.unmodifiableList(lastTransactions) : null;
     }
 
+    @JsonSetter(SERIALIZED_NAME_LAST_TRANSACTIONS)
     public void setLastTransactions(List<LastTransactionsItem> lastTransactions) {
+        validateLastTransactions(lastTransactions);
         this.lastTransactions = lastTransactions != null ? new ArrayList<>(lastTransactions) : null;
+    }
+
+    private void validateLastTransactions(List<LastTransactionsItem> lastTransactions) {
+        if (lastTransactions != null) {
+            for (LastTransactionsItem lastTransaction : lastTransactions) {
+                if (lastTransaction == null) {
+                    throw new IllegalArgumentException("Item in the list cannot be null");
+                }
+            }
+        }
     }
 
     public SubscriptionGroupIdentifierItem unknownFields(Map<String, Object> unknownFields) {

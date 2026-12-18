@@ -7,6 +7,7 @@ import com.fasterxml.jackson.annotation.JsonCreator;
 import com.fasterxml.jackson.annotation.JsonProperty;
 
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.List;
 import java.util.Map;
 import java.util.Objects;
@@ -29,10 +30,12 @@ public class AdvancedCommerceBundleItemsDetailsResponse {
     public AdvancedCommerceBundleItemsDetailsResponse(
             @JsonProperty(value = SERIALIZED_NAME_ITEMS, required = true) List<AdvancedCommerceBundleItemsDetailsItem> items
     ) {
+        validateItems(items);
         this.items = new ArrayList<>(Objects.requireNonNull(items));
     }
 
     public AdvancedCommerceBundleItemsDetailsResponse items(List<AdvancedCommerceBundleItemsDetailsItem> items) {
+        validateItems(items);
         this.items = new ArrayList<>(Objects.requireNonNull(items));
         return this;
     }
@@ -48,11 +51,22 @@ public class AdvancedCommerceBundleItemsDetailsResponse {
      * @see <a href="https://developer.apple.com/documentation/advancedcommerceapi/bundleitemsdetailsitem">BundleItemsDetailsItem</a>
      **/
     public List<AdvancedCommerceBundleItemsDetailsItem> getItems() {
-        return items;
+        return Collections.unmodifiableList(items);
     }
 
     public void setItems(List<AdvancedCommerceBundleItemsDetailsItem> items) {
+        validateItems(items);
         this.items = new ArrayList<>(Objects.requireNonNull(items));
+    }
+
+    private void validateItems(List<AdvancedCommerceBundleItemsDetailsItem> items) {
+        if (items != null) {
+            for (AdvancedCommerceBundleItemsDetailsItem item : items) {
+                if (item == null) {
+                    throw new IllegalArgumentException("Item in the list cannot be null");
+                }
+            }
+        }
     }
 
     public AdvancedCommerceBundleItemsDetailsResponse unknownFields(Map<String, Object> unknownFields) {

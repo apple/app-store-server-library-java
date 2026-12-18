@@ -4,8 +4,10 @@ package com.apple.itunes.storekit.model;
 
 import com.fasterxml.jackson.annotation.JsonAnySetter;
 import com.fasterxml.jackson.annotation.JsonProperty;
+import com.fasterxml.jackson.annotation.JsonSetter;
 
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.List;
 import java.util.Map;
 import java.util.Objects;
@@ -27,6 +29,7 @@ public class GetImageListResponse {
     }
 
     public GetImageListResponse imageIdentifiers(List<GetImageListResponseItem> imageIdentifiers) {
+        validateImageIdentifiers(imageIdentifiers);
         this.imageIdentifiers = imageIdentifiers != null ? new ArrayList<>(imageIdentifiers) : null;
         return this;
     }
@@ -47,11 +50,23 @@ public class GetImageListResponse {
      * @see <a href="https://developer.apple.com/documentation/retentionmessaging/getimagelistresponseitem">GetImageListResponseItem</a>
      **/
     public List<GetImageListResponseItem> getImageIdentifiers() {
-        return imageIdentifiers;
+        return imageIdentifiers != null ? Collections.unmodifiableList(imageIdentifiers) : null;
     }
 
+    @JsonSetter(SERIALIZED_NAME_IMAGE_IDENTIFIERS)
     public void setImageIdentifiers(List<GetImageListResponseItem> imageIdentifiers) {
+        validateImageIdentifiers(imageIdentifiers);
         this.imageIdentifiers = imageIdentifiers != null ? new ArrayList<>(imageIdentifiers) : null;
+    }
+
+    private void validateImageIdentifiers(List<GetImageListResponseItem> imageIdentifiers) {
+        if (imageIdentifiers != null) {
+            for (GetImageListResponseItem imageIdentifier : imageIdentifiers) {
+                if (imageIdentifier == null) {
+                    throw new IllegalArgumentException("Item in the list cannot be null");
+                }
+            }
+        }
     }
 
     public GetImageListResponse unknownFields(Map<String, Object> unknownFields) {

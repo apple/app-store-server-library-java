@@ -6,6 +6,7 @@ import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
 
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.List;
 import java.util.Objects;
 
@@ -116,13 +117,13 @@ public class AdvancedCommerceOneTimeChargeCreateRequest extends AbstractAdvanced
     }
 
     /**
-     * The details of a one-time charge product, including its display name, price, SKU, and metadata.
+     * The details of the products for purchase.
      *
      * @return items
      * @see <a href="https://developer.apple.com/documentation/advancedcommerceapi/onetimechargeitem">OneTimeChargeItem</a>
      **/
     public List<AdvancedCommerceOneTimeChargeItem> getItems() {
-        return items;
+        return Collections.unmodifiableList(items);
     }
 
     public void setItems(List<AdvancedCommerceOneTimeChargeItem> items) {
@@ -154,7 +155,7 @@ public class AdvancedCommerceOneTimeChargeCreateRequest extends AbstractAdvanced
     }
 
     /**
-     * The tax code for this product.
+     * The tax code for the products.
      *
      * @return taxCode
      * @see <a href="https://developer.apple.com/documentation/advancedcommerceapi/taxcode">taxCode</a>

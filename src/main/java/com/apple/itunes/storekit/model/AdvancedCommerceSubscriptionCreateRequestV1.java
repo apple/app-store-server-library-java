@@ -6,6 +6,7 @@ import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
 
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.List;
 import java.util.Objects;
 
@@ -166,7 +167,7 @@ public class AdvancedCommerceSubscriptionCreateRequestV1 extends AbstractAdvance
      * @see <a href="https://developer.apple.com/documentation/advancedcommerceapi/subscriptioncreateitemv1">SubscriptionCreateItemV1</a>
      **/
     public List<AdvancedCommerceSubscriptionCreateItemV1> getItems() {
-        return items;
+        return Collections.unmodifiableList(items);
     }
 
     public void setItems(List<AdvancedCommerceSubscriptionCreateItemV1> items) {

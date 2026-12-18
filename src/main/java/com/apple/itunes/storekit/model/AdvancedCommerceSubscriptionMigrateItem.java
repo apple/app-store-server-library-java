@@ -6,6 +6,7 @@ import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
 
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.List;
 import java.util.Objects;
 
@@ -23,9 +24,6 @@ public class AdvancedCommerceSubscriptionMigrateItem extends AbstractAdvancedCom
     private List<AdvancedCommerceMigrateBundleItem> bundleItems;
     @JsonProperty(SERIALIZED_NAME_PARTNERS)
     private List<AdvancedCommercePartner> partners;
-
-    private static final int MINIMUM_BUNDLE_ITEMS_COUNT = 2;
-    private static final int MAXIMUM_BUNDLE_ITEMS_COUNT = 15;
 
     protected AdvancedCommerceSubscriptionMigrateItem() {
         super();
@@ -89,7 +87,8 @@ public class AdvancedCommerceSubscriptionMigrateItem extends AbstractAdvancedCom
     }
 
     public AdvancedCommerceSubscriptionMigrateItem bundleItems(List<AdvancedCommerceMigrateBundleItem> bundleItems) {
-        this.bundleItems = bundleItems != null ? new ArrayList<>(validateBundleItems(HelperValidationUtils.validateItems(bundleItems))) : null;
+        validateBundleItems(bundleItems);
+        this.bundleItems = bundleItems != null ? new ArrayList<>(bundleItems) : null;
         return this;
     }
 
@@ -97,9 +96,6 @@ public class AdvancedCommerceSubscriptionMigrateItem extends AbstractAdvancedCom
         Objects.requireNonNull(bundleItem);
         if (this.bundleItems == null) {
             this.bundleItems = new ArrayList<>();
-        }
-        if (this.bundleItems.size() >= MAXIMUM_BUNDLE_ITEMS_COUNT) {
-            throw new IllegalArgumentException("bundleItems count exceeds the maximum allowed");
         }
         this.bundleItems.add(bundleItem);
         return this;
@@ -110,27 +106,27 @@ public class AdvancedCommerceSubscriptionMigrateItem extends AbstractAdvancedCom
      * @see <a href="https://developer.apple.com/documentation/advancedcommerceapi/migratebundleitem">MigrateBundleItem</a>
      **/
     public List<AdvancedCommerceMigrateBundleItem> getBundleItems() {
-        return bundleItems;
+        return bundleItems != null ? Collections.unmodifiableList(bundleItems) : null;
     }
 
     public void setBundleItems(List<AdvancedCommerceMigrateBundleItem> bundleItems) {
-        this.bundleItems = bundleItems != null ? new ArrayList<>(validateBundleItems(HelperValidationUtils.validateItems(bundleItems))) : null;
+        validateBundleItems(bundleItems);
+        this.bundleItems = bundleItems != null ? new ArrayList<>(bundleItems) : null;
     }
 
-    private List<AdvancedCommerceMigrateBundleItem> validateBundleItems(List<AdvancedCommerceMigrateBundleItem> bundleItems) {
+    private void validateBundleItems(List<AdvancedCommerceMigrateBundleItem> bundleItems) {
         if (bundleItems != null) {
-            if (bundleItems.size() < MINIMUM_BUNDLE_ITEMS_COUNT) {
-                throw new IllegalArgumentException("bundleItems count is below the minimum allowed");
-            }
-            if (bundleItems.size() > MAXIMUM_BUNDLE_ITEMS_COUNT) {
-                throw new IllegalArgumentException("bundleItems count exceeds the maximum allowed");
+            for (AdvancedCommerceMigrateBundleItem bundleItem : bundleItems) {
+                if (bundleItem == null) {
+                    throw new IllegalArgumentException("Item in the list cannot be null");
+                }
             }
         }
-        return bundleItems;
     }
 
     public AdvancedCommerceSubscriptionMigrateItem partners(List<AdvancedCommercePartner> partners) {
-        this.partners = partners != null ? new ArrayList<>(HelperValidationUtils.validateItems(partners)) : null;
+        validatePartners(partners);
+        this.partners = partners != null ? new ArrayList<>(partners) : null;
         return this;
     }
 
@@ -150,11 +146,22 @@ public class AdvancedCommerceSubscriptionMigrateItem extends AbstractAdvancedCom
      * @see <a href="https://developer.apple.com/documentation/advancedcommerceapi/partner">Partner</a>
      **/
     public List<AdvancedCommercePartner> getPartners() {
-        return partners;
+        return partners != null ? Collections.unmodifiableList(partners) : null;
     }
 
     public void setPartners(List<AdvancedCommercePartner> partners) {
-        this.partners = partners != null ? new ArrayList<>(HelperValidationUtils.validateItems(partners)) : null;
+        validatePartners(partners);
+        this.partners = partners != null ? new ArrayList<>(partners) : null;
+    }
+
+    private void validatePartners(List<AdvancedCommercePartner> partners) {
+        if (partners != null) {
+            for (AdvancedCommercePartner partner : partners) {
+                if (partner == null) {
+                    throw new IllegalArgumentException("Item in the list cannot be null");
+                }
+            }
+        }
     }
 
     @Override

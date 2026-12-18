@@ -4,8 +4,10 @@ package com.apple.itunes.storekit.model;
 
 import com.fasterxml.jackson.annotation.JsonAnySetter;
 import com.fasterxml.jackson.annotation.JsonProperty;
+import com.fasterxml.jackson.annotation.JsonSetter;
 
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.List;
 import java.util.Map;
 import java.util.Objects;
@@ -71,6 +73,7 @@ public class RefundHistoryResponse {
     }
 
     public RefundHistoryResponse signedTransactions(List<String> signedTransactions) {
+        validateSignedTransactions(signedTransactions);
         this.signedTransactions = signedTransactions != null ? new ArrayList<>(signedTransactions) : null;
         return this;
     }
@@ -91,11 +94,23 @@ public class RefundHistoryResponse {
      * @see <a href="https://developer.apple.com/documentation/appstoreserverapi/jwstransaction">JWSTransaction</a>
      **/
     public List<String> getSignedTransactions() {
-        return signedTransactions;
+        return signedTransactions != null ? Collections.unmodifiableList(signedTransactions) : null;
     }
 
+    @JsonSetter(SERIALIZED_NAME_SIGNED_TRANSACTIONS)
     public void setSignedTransactions(List<String> signedTransactions) {
+        validateSignedTransactions(signedTransactions);
         this.signedTransactions = signedTransactions != null ? new ArrayList<>(signedTransactions) : null;
+    }
+
+    private void validateSignedTransactions(List<String> signedTransactions) {
+        if (signedTransactions != null) {
+            for (String signedTransaction : signedTransactions) {
+                if (signedTransaction == null) {
+                    throw new IllegalArgumentException("Item in the list cannot be null");
+                }
+            }
+        }
     }
 
     public RefundHistoryResponse unknownFields(Map<String, Object> unknownFields) {

@@ -6,6 +6,7 @@ import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
 
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.List;
 import java.util.Objects;
 
@@ -142,7 +143,7 @@ public class UploadMessageRequestBody {
      * @see <a href="https://developer.apple.com/documentation/retentionmessaging/bulletpoint">BulletPoint</a>
      **/
     public List<BulletPoint> getBulletPoints() {
-        return bulletPoints;
+        return bulletPoints != null ? Collections.unmodifiableList(bulletPoints) : null;
     }
 
     public void setBulletPoints(List<BulletPoint> bulletPoints) {

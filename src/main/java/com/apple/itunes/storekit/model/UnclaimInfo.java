@@ -4,8 +4,10 @@ package com.apple.itunes.storekit.model;
 
 import com.fasterxml.jackson.annotation.JsonAnySetter;
 import com.fasterxml.jackson.annotation.JsonProperty;
+import com.fasterxml.jackson.annotation.JsonSetter;
 
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.List;
 import java.util.Map;
 import java.util.Objects;
@@ -127,6 +129,7 @@ public class UnclaimInfo {
     }
 
     public UnclaimInfo unclaimSeatIds(List<UUID> unclaimSeatIds) {
+        validateUnclaimSeatIds(unclaimSeatIds);
         this.unclaimSeatIds = unclaimSeatIds != null ? new ArrayList<>(unclaimSeatIds) : null;
         return this;
     }
@@ -147,11 +150,23 @@ public class UnclaimInfo {
      * @see <a href="https://developer.apple.com/documentation/appstoreservernotifications/unclaimseatids">unclaimSeatIds</a>
      **/
     public List<UUID> getUnclaimSeatIds() {
-        return unclaimSeatIds;
+        return unclaimSeatIds != null ? Collections.unmodifiableList(unclaimSeatIds) : null;
     }
 
+    @JsonSetter(SERIALIZED_NAME_UNCLAIM_SEAT_IDS)
     public void setUnclaimSeatIds(List<UUID> unclaimSeatIds) {
+        validateUnclaimSeatIds(unclaimSeatIds);
         this.unclaimSeatIds = unclaimSeatIds != null ? new ArrayList<>(unclaimSeatIds) : null;
+    }
+
+    private void validateUnclaimSeatIds(List<UUID> unclaimSeatIds) {
+        if (unclaimSeatIds != null) {
+            for (UUID unclaimSeatId : unclaimSeatIds) {
+                if (unclaimSeatId == null) {
+                    throw new IllegalArgumentException("Item in the list cannot be null");
+                }
+            }
+        }
     }
 
     public UnclaimInfo unknownFields(Map<String, Object> unknownFields) {

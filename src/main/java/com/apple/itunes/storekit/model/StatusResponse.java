@@ -4,8 +4,10 @@ package com.apple.itunes.storekit.model;
 
 import com.fasterxml.jackson.annotation.JsonAnySetter;
 import com.fasterxml.jackson.annotation.JsonProperty;
+import com.fasterxml.jackson.annotation.JsonSetter;
 
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.List;
 import java.util.Map;
 import java.util.Objects;
@@ -36,6 +38,7 @@ public class StatusResponse {
     }
 
     public StatusResponse data(List<SubscriptionGroupIdentifierItem> data) {
+        validateData(data);
         this.data = data != null ? new ArrayList<>(data) : null;
         return this;
     }
@@ -56,11 +59,23 @@ public class StatusResponse {
      * @see <a href="https://developer.apple.com/documentation/appstoreserverapi/subscriptiongroupidentifieritem">SubscriptionGroupIdentifierItem</a>
      **/
     public List<SubscriptionGroupIdentifierItem> getData() {
-        return data;
+        return data != null ? Collections.unmodifiableList(data) : null;
     }
 
+    @JsonSetter(SERIALIZED_NAME_DATA)
     public void setData(List<SubscriptionGroupIdentifierItem> data) {
+        validateData(data);
         this.data = data != null ? new ArrayList<>(data) : null;
+    }
+
+    private void validateData(List<SubscriptionGroupIdentifierItem> data) {
+        if (data != null) {
+            for (SubscriptionGroupIdentifierItem item : data) {
+                if (item == null) {
+                    throw new IllegalArgumentException("Item in the list cannot be null");
+                }
+            }
+        }
     }
 
     public StatusResponse environment(Environment environment) {

@@ -1127,13 +1127,14 @@ public class AdvancedCommerceModelsTest {
             () -> new AdvancedCommerceSubscriptionPriceChangeRequestV1(createRequestInfo(), List.of(new AdvancedCommerceSubscriptionPriceChangeItemV1("sku").price(1000L))).setItems(new ArrayList<>()));
 
         AdvancedCommerceSubscriptionModifyInAppRequestV1 modifyRequest = new AdvancedCommerceSubscriptionModifyInAppRequestV1(createRequestInfo(), true, "123");
-        Assertions.assertThrows(IllegalArgumentException.class, () -> modifyRequest.removeItems(new ArrayList<>()));
+        // an optional list may be empty (only a required list must be non-empty); no list takes a null element
+        Assertions.assertEquals(List.of(), modifyRequest.removeItems(new ArrayList<>()).getRemoveItems());
         Assertions.assertThrows(IllegalArgumentException.class, () -> modifyRequest.setRemoveItems(Arrays.asList((AdvancedCommerceSubscriptionModifyRemoveItem) null)));
         modifyRequest.setRemoveItems(null);
         Assertions.assertNull(modifyRequest.getRemoveItems());
 
         AdvancedCommerceSubscriptionChangeMetadataRequestV1 changeMetadataRequest = new AdvancedCommerceSubscriptionChangeMetadataRequestV1(createRequestInfo());
-        Assertions.assertThrows(IllegalArgumentException.class, () -> changeMetadataRequest.items(new ArrayList<>()));
+        Assertions.assertEquals(List.of(), changeMetadataRequest.items(new ArrayList<>()).getItems());
         Assertions.assertThrows(IllegalArgumentException.class, () -> changeMetadataRequest.setItems(Arrays.asList((AdvancedCommerceSubscriptionChangeMetadataItemV1) null)));
         changeMetadataRequest.setItems(null);
         Assertions.assertNull(changeMetadataRequest.getItems());
@@ -1145,13 +1146,15 @@ public class AdvancedCommerceModelsTest {
     @Test
     public void testAdvancedCommerceSubscriptionReactivateInAppRequestItemsValidation() {
         AdvancedCommerceSubscriptionReactivateInAppRequestV1 request = new AdvancedCommerceSubscriptionReactivateInAppRequestV1(createRequestInfo(), "transactionId");
-        Assertions.assertThrows(IllegalArgumentException.class, () -> request.items(new ArrayList<>()));
-        Assertions.assertThrows(IllegalArgumentException.class, () -> request.setItems(new ArrayList<>()));
         Assertions.assertThrows(IllegalArgumentException.class, () -> request.items(Arrays.asList((AdvancedCommerceSubscriptionReactivateItem) null)));
         Assertions.assertThrows(IllegalArgumentException.class, () -> request.setItems(Arrays.asList((AdvancedCommerceSubscriptionReactivateItem) null)));
 
         Assertions.assertNull(request.getItems());
         Assertions.assertFalse(createRequestObjectMapper().valueToTree(request).has("items"));
+        // optional: an empty list is allowed (only a required list must be non-empty)
+        Assertions.assertEquals(List.of(), request.items(new ArrayList<>()).getItems());
+        request.setItems(new ArrayList<>());
+        Assertions.assertEquals(List.of(), request.getItems());
         request.setItems(null);
         Assertions.assertNull(request.getItems());
 
@@ -1276,10 +1279,10 @@ public class AdvancedCommerceModelsTest {
 
         AdvancedCommerceSubscriptionMigrateItem migrateItem = new AdvancedCommerceSubscriptionMigrateItem("sku", "description", "display name");
         AdvancedCommerceMigrateBundleItem bundleItem = new AdvancedCommerceMigrateBundleItem("sku", "description", "display name", 1000L);
-        Assertions.assertThrows(IllegalArgumentException.class, () -> migrateItem.bundleItems(List.of(bundleItem)));
-        Assertions.assertEquals(2, migrateItem.bundleItems(List.of(bundleItem, bundleItem)).getBundleItems().size());
-        Assertions.assertEquals(15, migrateItem.bundleItems(Collections.nCopies(15, bundleItem)).getBundleItems().size());
-        Assertions.assertThrows(IllegalArgumentException.class, () -> migrateItem.bundleItems(Collections.nCopies(16, bundleItem)));
+        // the published pages give bundleItems no item count: any number of items, none null
+        Assertions.assertEquals(1, migrateItem.bundleItems(List.of(bundleItem)).getBundleItems().size());
+        Assertions.assertEquals(16, migrateItem.bundleItems(Collections.nCopies(16, bundleItem)).getBundleItems().size());
+        Assertions.assertThrows(IllegalArgumentException.class, () -> migrateItem.bundleItems(Arrays.asList(bundleItem, null)));
         Assertions.assertNull(migrateItem.bundleItems(null).getBundleItems());
     }
 }

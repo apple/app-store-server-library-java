@@ -7,6 +7,7 @@ import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.annotation.JsonSetter;
 
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.List;
 import java.util.Map;
 import java.util.Objects;
@@ -137,6 +138,7 @@ public class AdvancedCommerceRenewalItem {
     }
 
     public AdvancedCommerceRenewalItem partners(List<AdvancedCommercePartner> partners) {
+        validatePartners(partners);
         this.partners = partners != null ? new ArrayList<>(partners) : null;
         return this;
     }
@@ -155,11 +157,23 @@ public class AdvancedCommerceRenewalItem {
      * @see <a href="https://developer.apple.com/documentation/appstoreserverapi/advancedcommercepartners">advancedCommercePartners</a>
      **/
     public List<AdvancedCommercePartner> getPartners() {
-        return partners;
+        return partners != null ? Collections.unmodifiableList(partners) : null;
     }
 
+    @JsonSetter(SERIALIZED_NAME_PARTNERS)
     public void setPartners(List<AdvancedCommercePartner> partners) {
+        validatePartners(partners);
         this.partners = partners != null ? new ArrayList<>(partners) : null;
+    }
+
+    private void validatePartners(List<AdvancedCommercePartner> partners) {
+        if (partners != null) {
+            for (AdvancedCommercePartner partner : partners) {
+                if (partner == null) {
+                    throw new IllegalArgumentException("Item in the list cannot be null");
+                }
+            }
+        }
     }
 
     public AdvancedCommerceRenewalItem price(Long price) {
@@ -220,7 +234,7 @@ public class AdvancedCommerceRenewalItem {
      * @see <a href="https://developer.apple.com/documentation/appstoreserverapi/advancedcommerceseatpricetiers">advancedCommerceSeatPriceTiers</a>
      **/
     public List<AdvancedCommerceSeatPriceTier> getSeatRenewalPriceTiers() {
-        return seatRenewalPriceTiers;
+        return seatRenewalPriceTiers != null ? Collections.unmodifiableList(seatRenewalPriceTiers) : null;
     }
 
     @JsonSetter(SERIALIZED_NAME_SEAT_RENEWAL_PRICE_TIERS)

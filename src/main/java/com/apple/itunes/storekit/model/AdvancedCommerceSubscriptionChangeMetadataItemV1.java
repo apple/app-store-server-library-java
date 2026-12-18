@@ -6,6 +6,7 @@ import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
 
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.List;
 import java.util.Objects;
 
@@ -154,7 +155,8 @@ public class AdvancedCommerceSubscriptionChangeMetadataItemV1 {
     }
 
     public AdvancedCommerceSubscriptionChangeMetadataItemV1 partners(List<AdvancedCommercePartner> partners) {
-        this.partners = partners != null ? new ArrayList<>(HelperValidationUtils.validateItems(partners)) : null;
+        validatePartners(partners);
+        this.partners = partners != null ? new ArrayList<>(partners) : null;
         return this;
     }
 
@@ -174,11 +176,22 @@ public class AdvancedCommerceSubscriptionChangeMetadataItemV1 {
      * @see <a href="https://developer.apple.com/documentation/advancedcommerceapi/partner">Partner</a>
      **/
     public List<AdvancedCommercePartner> getPartners() {
-        return partners;
+        return partners != null ? Collections.unmodifiableList(partners) : null;
     }
 
     public void setPartners(List<AdvancedCommercePartner> partners) {
-        this.partners = partners != null ? new ArrayList<>(HelperValidationUtils.validateItems(partners)) : null;
+        validatePartners(partners);
+        this.partners = partners != null ? new ArrayList<>(partners) : null;
+    }
+
+    private void validatePartners(List<AdvancedCommercePartner> partners) {
+        if (partners != null) {
+            for (AdvancedCommercePartner partner : partners) {
+                if (partner == null) {
+                    throw new IllegalArgumentException("Item in the list cannot be null");
+                }
+            }
+        }
     }
 
     @Override

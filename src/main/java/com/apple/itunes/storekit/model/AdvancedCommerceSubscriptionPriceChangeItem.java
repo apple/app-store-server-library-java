@@ -6,6 +6,7 @@ import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
 
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.List;
 import java.util.Objects;
 
@@ -24,6 +25,7 @@ public class AdvancedCommerceSubscriptionPriceChangeItem extends AbstractAdvance
     @JsonProperty(SERIALIZED_NAME_SEAT_PRICE_TIERS)
     private List<AdvancedCommerceSeatPriceTier> seatPriceTiers;
 
+    private static final int MINIMUM_SEAT_PRICE_TIERS_COUNT = 1;
     private static final int MAXIMUM_SEAT_PRICE_TIERS_COUNT = 5;
 
     protected AdvancedCommerceSubscriptionPriceChangeItem() {
@@ -75,7 +77,7 @@ public class AdvancedCommerceSubscriptionPriceChangeItem extends AbstractAdvance
     }
 
     public AdvancedCommerceSubscriptionPriceChangeItem seatPriceTiers(List<AdvancedCommerceSeatPriceTier> seatPriceTiers) {
-        this.seatPriceTiers = seatPriceTiers != null ? new ArrayList<>(validateSeatPriceTiers(HelperValidationUtils.validateItems(seatPriceTiers))) : null;
+        this.seatPriceTiers = seatPriceTiers != null ? new ArrayList<>(validateSeatPriceTiers(seatPriceTiers)) : null;
         return this;
     }
 
@@ -98,17 +100,25 @@ public class AdvancedCommerceSubscriptionPriceChangeItem extends AbstractAdvance
      * @see <a href="https://developer.apple.com/documentation/advancedcommerceapi/seatpricetier">SeatPriceTier</a>
      **/
     public List<AdvancedCommerceSeatPriceTier> getSeatPriceTiers() {
-        return seatPriceTiers;
+        return seatPriceTiers != null ? Collections.unmodifiableList(seatPriceTiers) : null;
     }
 
     public void setSeatPriceTiers(List<AdvancedCommerceSeatPriceTier> seatPriceTiers) {
-        this.seatPriceTiers = seatPriceTiers != null ? new ArrayList<>(validateSeatPriceTiers(HelperValidationUtils.validateItems(seatPriceTiers))) : null;
+        this.seatPriceTiers = seatPriceTiers != null ? new ArrayList<>(validateSeatPriceTiers(seatPriceTiers)) : null;
     }
 
     private List<AdvancedCommerceSeatPriceTier> validateSeatPriceTiers(List<AdvancedCommerceSeatPriceTier> seatPriceTiers) {
         if (seatPriceTiers != null) {
+            if (seatPriceTiers.size() < MINIMUM_SEAT_PRICE_TIERS_COUNT) {
+                throw new IllegalArgumentException("seatPriceTiers count is below the minimum allowed");
+            }
             if (seatPriceTiers.size() > MAXIMUM_SEAT_PRICE_TIERS_COUNT) {
                 throw new IllegalArgumentException("seatPriceTiers count exceeds the maximum allowed");
+            }
+            for (AdvancedCommerceSeatPriceTier seatPriceTier : seatPriceTiers) {
+                if (seatPriceTier == null) {
+                    throw new IllegalArgumentException("Item in the list cannot be null");
+                }
             }
         }
         return seatPriceTiers;

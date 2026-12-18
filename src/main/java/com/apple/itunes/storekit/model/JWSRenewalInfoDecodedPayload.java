@@ -4,9 +4,11 @@ package com.apple.itunes.storekit.model;
 
 import com.fasterxml.jackson.annotation.JsonAnySetter;
 import com.fasterxml.jackson.annotation.JsonProperty;
+import com.fasterxml.jackson.annotation.JsonSetter;
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.List;
 import java.util.Map;
 import java.util.Objects;
@@ -22,6 +24,10 @@ public class JWSRenewalInfoDecodedPayload implements DecodedSignedData {
     private static final String SERIALIZED_NAME_APP_TRANSACTION_ID = "appTransactionId";
     private static final String SERIALIZED_NAME_AUTO_RENEW_PRODUCT_ID = "autoRenewProductId";
     private static final String SERIALIZED_NAME_AUTO_RENEW_STATUS = "autoRenewStatus";
+    private static final String SERIALIZED_NAME_BUNDLE_ORIGINAL_TRANSACTION_ID = "bundleOriginalTransactionId";
+    private static final String SERIALIZED_NAME_BUNDLE_PRODUCT_ID = "bundleProductId";
+    private static final String SERIALIZED_NAME_BUNDLE_SUBSCRIPTION_GROUP_IDENTIFIER = "bundleSubscriptionGroupIdentifier";
+    private static final String SERIALIZED_NAME_BUNDLE_TRANSACTION_ID = "bundleTransactionId";
     private static final String SERIALIZED_NAME_CURRENCY = "currency";
     private static final String SERIALIZED_NAME_COMMITMENT_INFO = "commitmentInfo";
     private static final String SERIALIZED_NAME_ELIGIBLE_WIN_BACK_OFFER_IDS = "eligibleWinBackOfferIds";
@@ -43,6 +49,7 @@ public class JWSRenewalInfoDecodedPayload implements DecodedSignedData {
     private static final String SERIALIZED_NAME_RENEWAL_PRICE = "renewalPrice";
     private static final String SERIALIZED_NAME_RENEWAL_QUANTITY = "renewalQuantity";
     private static final String SERIALIZED_NAME_SIGNED_DATE = "signedDate";
+    private static final String SERIALIZED_NAME_WILL_UNBUNDLE = "willUnbundle";
     private static final String SERIALIZED_NAME_ADVANCED_COMMERCE_INFO = "advancedCommerceInfo";
 
     @JsonProperty(SERIALIZED_NAME_APP_ACCOUNT_TOKEN)
@@ -53,6 +60,14 @@ public class JWSRenewalInfoDecodedPayload implements DecodedSignedData {
     private String autoRenewProductId;
     @JsonProperty(SERIALIZED_NAME_AUTO_RENEW_STATUS)
     private Integer autoRenewStatus;
+    @JsonProperty(SERIALIZED_NAME_BUNDLE_ORIGINAL_TRANSACTION_ID)
+    private String bundleOriginalTransactionId;
+    @JsonProperty(SERIALIZED_NAME_BUNDLE_PRODUCT_ID)
+    private String bundleProductId;
+    @JsonProperty(SERIALIZED_NAME_BUNDLE_SUBSCRIPTION_GROUP_IDENTIFIER)
+    private String bundleSubscriptionGroupIdentifier;
+    @JsonProperty(SERIALIZED_NAME_BUNDLE_TRANSACTION_ID)
+    private String bundleTransactionId;
     @JsonProperty(SERIALIZED_NAME_CURRENCY)
     private String currency;
     @JsonProperty(SERIALIZED_NAME_COMMITMENT_INFO)
@@ -99,6 +114,8 @@ public class JWSRenewalInfoDecodedPayload implements DecodedSignedData {
     @JsonProperty(SERIALIZED_NAME_SIGNED_DATE)
     @JsonDeserialize(using = XcodeCompatibleTimestampDeserializer.class)
     private Long signedDate;
+    @JsonProperty(SERIALIZED_NAME_WILL_UNBUNDLE)
+    private Boolean willUnbundle;
     @JsonProperty(SERIALIZED_NAME_ADVANCED_COMMERCE_INFO)
     private AdvancedCommerceRenewalInfo advancedCommerceInfo;
     @JsonAnySetter
@@ -194,6 +211,82 @@ public class JWSRenewalInfoDecodedPayload implements DecodedSignedData {
         this.autoRenewStatus = rawAutoRenewStatus;
     }
 
+    public JWSRenewalInfoDecodedPayload bundleOriginalTransactionId(String bundleOriginalTransactionId) {
+        this.bundleOriginalTransactionId = bundleOriginalTransactionId;
+        return this;
+    }
+
+    /**
+     * The transaction identifier of the original purchase of the bundle that includes this product.
+     *
+     * @return bundleOriginalTransactionId
+     * @see <a href="https://developer.apple.com/documentation/appstoreserverapi/bundleoriginaltransactionid">bundleOriginalTransactionId</a>
+     **/
+    public String getBundleOriginalTransactionId() {
+        return bundleOriginalTransactionId;
+    }
+
+    public void setBundleOriginalTransactionId(String bundleOriginalTransactionId) {
+        this.bundleOriginalTransactionId = bundleOriginalTransactionId;
+    }
+
+    public JWSRenewalInfoDecodedPayload bundleProductId(String bundleProductId) {
+        this.bundleProductId = bundleProductId;
+        return this;
+    }
+
+    /**
+     * The product identifier of the bundle that includes this product.
+     *
+     * @return bundleProductId
+     * @see <a href="https://developer.apple.com/documentation/appstoreserverapi/bundleproductid">bundleProductId</a>
+     **/
+    public String getBundleProductId() {
+        return bundleProductId;
+    }
+
+    public void setBundleProductId(String bundleProductId) {
+        this.bundleProductId = bundleProductId;
+    }
+
+    public JWSRenewalInfoDecodedPayload bundleSubscriptionGroupIdentifier(String bundleSubscriptionGroupIdentifier) {
+        this.bundleSubscriptionGroupIdentifier = bundleSubscriptionGroupIdentifier;
+        return this;
+    }
+
+    /**
+     * The subscription group identifier of the bundle that includes this product.
+     *
+     * @return bundleSubscriptionGroupIdentifier
+     * @see <a href="https://developer.apple.com/documentation/appstoreserverapi/bundlesubscriptiongroupidentifier">bundleSubscriptionGroupIdentifier</a>
+     **/
+    public String getBundleSubscriptionGroupIdentifier() {
+        return bundleSubscriptionGroupIdentifier;
+    }
+
+    public void setBundleSubscriptionGroupIdentifier(String bundleSubscriptionGroupIdentifier) {
+        this.bundleSubscriptionGroupIdentifier = bundleSubscriptionGroupIdentifier;
+    }
+
+    public JWSRenewalInfoDecodedPayload bundleTransactionId(String bundleTransactionId) {
+        this.bundleTransactionId = bundleTransactionId;
+        return this;
+    }
+
+    /**
+     * The unique identifier of the transaction for the bundle that includes this product.
+     *
+     * @return bundleTransactionId
+     * @see <a href="https://developer.apple.com/documentation/appstoreserverapi/bundletransactionid">bundleTransactionId</a>
+     **/
+    public String getBundleTransactionId() {
+        return bundleTransactionId;
+    }
+
+    public void setBundleTransactionId(String bundleTransactionId) {
+        this.bundleTransactionId = bundleTransactionId;
+    }
+
     public JWSRenewalInfoDecodedPayload currency(String currency) {
         this.currency = currency;
         return this;
@@ -233,6 +326,7 @@ public class JWSRenewalInfoDecodedPayload implements DecodedSignedData {
     }
 
     public JWSRenewalInfoDecodedPayload eligibleWinBackOfferIds(List<String> eligibleWinBackOfferIds) {
+        validateEligibleWinBackOfferIds(eligibleWinBackOfferIds);
         this.eligibleWinBackOfferIds = eligibleWinBackOfferIds != null ? new ArrayList<>(eligibleWinBackOfferIds) : null;
         return this;
     }
@@ -253,11 +347,23 @@ public class JWSRenewalInfoDecodedPayload implements DecodedSignedData {
      * @see <a href="https://developer.apple.com/documentation/appstoreserverapi/eligiblewinbackofferids">eligibleWinBackOfferIds</a>
      **/
     public List<String> getEligibleWinBackOfferIds() {
-        return eligibleWinBackOfferIds;
+        return eligibleWinBackOfferIds != null ? Collections.unmodifiableList(eligibleWinBackOfferIds) : null;
     }
 
+    @JsonSetter(SERIALIZED_NAME_ELIGIBLE_WIN_BACK_OFFER_IDS)
     public void setEligibleWinBackOfferIds(List<String> eligibleWinBackOfferIds) {
+        validateEligibleWinBackOfferIds(eligibleWinBackOfferIds);
         this.eligibleWinBackOfferIds = eligibleWinBackOfferIds != null ? new ArrayList<>(eligibleWinBackOfferIds) : null;
+    }
+
+    private void validateEligibleWinBackOfferIds(List<String> eligibleWinBackOfferIds) {
+        if (eligibleWinBackOfferIds != null) {
+            for (String eligibleWinBackOfferId : eligibleWinBackOfferIds) {
+                if (eligibleWinBackOfferId == null) {
+                    throw new IllegalArgumentException("Item in the list cannot be null");
+                }
+            }
+        }
     }
 
     public JWSRenewalInfoDecodedPayload environment(Environment environment) {
@@ -668,6 +774,25 @@ public class JWSRenewalInfoDecodedPayload implements DecodedSignedData {
         this.signedDate = signedDate;
     }
 
+    public JWSRenewalInfoDecodedPayload willUnbundle(Boolean willUnbundle) {
+        this.willUnbundle = willUnbundle;
+        return this;
+    }
+
+    /**
+     * A Boolean value that indicates the bundle doesn’t renew at the next renewal date, and the standalone subscription your app contributes to the bundle begins or resumes instead.
+     *
+     * @return willUnbundle
+     * @see <a href="https://developer.apple.com/documentation/appstoreserverapi/willunbundle">willUnbundle</a>
+     **/
+    public Boolean getWillUnbundle() {
+        return willUnbundle;
+    }
+
+    public void setWillUnbundle(Boolean willUnbundle) {
+        this.willUnbundle = willUnbundle;
+    }
+
     public JWSRenewalInfoDecodedPayload advancedCommerceInfo(AdvancedCommerceRenewalInfo advancedCommerceInfo) {
         this.advancedCommerceInfo = advancedCommerceInfo;
         return this;
@@ -718,6 +843,10 @@ public class JWSRenewalInfoDecodedPayload implements DecodedSignedData {
                 Objects.equals(this.appTransactionId, jWSRenewalInfoDecodedPayload.appTransactionId) &&
                 Objects.equals(this.autoRenewProductId, jWSRenewalInfoDecodedPayload.autoRenewProductId) &&
                 Objects.equals(this.autoRenewStatus, jWSRenewalInfoDecodedPayload.autoRenewStatus) &&
+                Objects.equals(this.bundleOriginalTransactionId, jWSRenewalInfoDecodedPayload.bundleOriginalTransactionId) &&
+                Objects.equals(this.bundleProductId, jWSRenewalInfoDecodedPayload.bundleProductId) &&
+                Objects.equals(this.bundleSubscriptionGroupIdentifier, jWSRenewalInfoDecodedPayload.bundleSubscriptionGroupIdentifier) &&
+                Objects.equals(this.bundleTransactionId, jWSRenewalInfoDecodedPayload.bundleTransactionId) &&
                 Objects.equals(this.currency, jWSRenewalInfoDecodedPayload.currency) &&
                 Objects.equals(this.commitmentInfo, jWSRenewalInfoDecodedPayload.commitmentInfo) &&
                 Objects.equals(this.eligibleWinBackOfferIds, jWSRenewalInfoDecodedPayload.eligibleWinBackOfferIds) &&
@@ -739,13 +868,14 @@ public class JWSRenewalInfoDecodedPayload implements DecodedSignedData {
                 Objects.equals(this.renewalPrice, jWSRenewalInfoDecodedPayload.renewalPrice) &&
                 Objects.equals(this.renewalQuantity, jWSRenewalInfoDecodedPayload.renewalQuantity) &&
                 Objects.equals(this.signedDate, jWSRenewalInfoDecodedPayload.signedDate) &&
+                Objects.equals(this.willUnbundle, jWSRenewalInfoDecodedPayload.willUnbundle) &&
                 Objects.equals(this.advancedCommerceInfo, jWSRenewalInfoDecodedPayload.advancedCommerceInfo) &&
                 Objects.equals(this.unknownFields, jWSRenewalInfoDecodedPayload.unknownFields);
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(appAccountToken, appTransactionId, autoRenewProductId, autoRenewStatus, currency, commitmentInfo, eligibleWinBackOfferIds, environment, expirationIntent, gracePeriodExpiresDate, isInBillingRetryPeriod, multiSeatInfo, offerDiscountType, offerIdentifier, offerPeriod, offerType, originalTransactionId, priceIncreaseStatus, productId, recentSubscriptionStartDate, renewalBillingPlanType, renewalDate, renewalPrice, renewalQuantity, signedDate, advancedCommerceInfo, unknownFields);
+        return Objects.hash(appAccountToken, appTransactionId, autoRenewProductId, autoRenewStatus, bundleOriginalTransactionId, bundleProductId, bundleSubscriptionGroupIdentifier, bundleTransactionId, currency, commitmentInfo, eligibleWinBackOfferIds, environment, expirationIntent, gracePeriodExpiresDate, isInBillingRetryPeriod, multiSeatInfo, offerDiscountType, offerIdentifier, offerPeriod, offerType, originalTransactionId, priceIncreaseStatus, productId, recentSubscriptionStartDate, renewalBillingPlanType, renewalDate, renewalPrice, renewalQuantity, signedDate, willUnbundle, advancedCommerceInfo, unknownFields);
     }
 
     @Override
@@ -755,6 +885,10 @@ public class JWSRenewalInfoDecodedPayload implements DecodedSignedData {
                 ", appTransactionId='" + appTransactionId + '\'' +
                 ", autoRenewProductId='" + autoRenewProductId + '\'' +
                 ", autoRenewStatus=" + autoRenewStatus +
+                ", bundleOriginalTransactionId='" + bundleOriginalTransactionId + '\'' +
+                ", bundleProductId='" + bundleProductId + '\'' +
+                ", bundleSubscriptionGroupIdentifier='" + bundleSubscriptionGroupIdentifier + '\'' +
+                ", bundleTransactionId='" + bundleTransactionId + '\'' +
                 ", currency='" + currency + '\'' +
                 ", commitmentInfo=" + commitmentInfo +
                 ", eligibleWinBackOfferIds=" + eligibleWinBackOfferIds +
@@ -776,6 +910,7 @@ public class JWSRenewalInfoDecodedPayload implements DecodedSignedData {
                 ", renewalPrice=" + renewalPrice +
                 ", renewalQuantity=" + renewalQuantity +
                 ", signedDate=" + signedDate +
+                ", willUnbundle=" + willUnbundle +
                 ", advancedCommerceInfo=" + advancedCommerceInfo +
                 ", unknownFields=" + unknownFields +
                 '}';

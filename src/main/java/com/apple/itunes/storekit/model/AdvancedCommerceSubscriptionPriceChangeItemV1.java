@@ -6,6 +6,7 @@ import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
 
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.List;
 import java.util.Objects;
 
@@ -74,7 +75,7 @@ public class AdvancedCommerceSubscriptionPriceChangeItemV1 extends AbstractAdvan
      * @see <a href="https://developer.apple.com/documentation/advancedcommerceapi/dependentsku">dependentSKU</a>
      **/
     public List<String> getDependentSKUs() {
-        return dependentSKUs;
+        return dependentSKUs != null ? Collections.unmodifiableList(dependentSKUs) : null;
     }
 
     public void setDependentSKUs(List<String> dependentSKUs) {
@@ -85,6 +86,9 @@ public class AdvancedCommerceSubscriptionPriceChangeItemV1 extends AbstractAdvan
     private void validateDependentSKUs(List<String> dependentSKUs) {
         if (dependentSKUs != null) {
             for (String sku : dependentSKUs) {
+                if (sku == null) {
+                    throw new IllegalArgumentException("Item in the list cannot be null");
+                }
                 HelperValidationUtils.validateSku(sku);
             }
         }

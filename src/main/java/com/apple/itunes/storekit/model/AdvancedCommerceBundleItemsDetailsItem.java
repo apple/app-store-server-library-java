@@ -7,6 +7,7 @@ import com.fasterxml.jackson.annotation.JsonCreator;
 import com.fasterxml.jackson.annotation.JsonProperty;
 
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.List;
 import java.util.Map;
 import java.util.Objects;
@@ -38,6 +39,7 @@ public class AdvancedCommerceBundleItemsDetailsItem {
             @JsonProperty(value = SERIALIZED_NAME_IS_UNBUNDLEABLE, required = true) Boolean isUnbundleable
     ) {
         this.sku = HelperValidationUtils.validateSku(Objects.requireNonNull(sku));
+        validateBundleItems(bundleItems);
         this.bundleItems = new ArrayList<>(Objects.requireNonNull(bundleItems));
         this.isUnbundleable = Objects.requireNonNull(isUnbundleable);
     }
@@ -62,6 +64,7 @@ public class AdvancedCommerceBundleItemsDetailsItem {
     }
 
     public AdvancedCommerceBundleItemsDetailsItem bundleItems(List<AdvancedCommerceBundleItemsDetailsBundleItem> bundleItems) {
+        validateBundleItems(bundleItems);
         this.bundleItems = new ArrayList<>(Objects.requireNonNull(bundleItems));
         return this;
     }
@@ -77,11 +80,22 @@ public class AdvancedCommerceBundleItemsDetailsItem {
      * @see <a href="https://developer.apple.com/documentation/advancedcommerceapi/bundleitemsdetailsbundleitem">BundleItemsDetailsBundleItem</a>
      **/
     public List<AdvancedCommerceBundleItemsDetailsBundleItem> getBundleItems() {
-        return bundleItems;
+        return Collections.unmodifiableList(bundleItems);
     }
 
     public void setBundleItems(List<AdvancedCommerceBundleItemsDetailsBundleItem> bundleItems) {
+        validateBundleItems(bundleItems);
         this.bundleItems = new ArrayList<>(Objects.requireNonNull(bundleItems));
+    }
+
+    private void validateBundleItems(List<AdvancedCommerceBundleItemsDetailsBundleItem> bundleItems) {
+        if (bundleItems != null) {
+            for (AdvancedCommerceBundleItemsDetailsBundleItem bundleItem : bundleItems) {
+                if (bundleItem == null) {
+                    throw new IllegalArgumentException("Item in the list cannot be null");
+                }
+            }
+        }
     }
 
     public AdvancedCommerceBundleItemsDetailsItem isUnbundleable(Boolean isUnbundleable) {
